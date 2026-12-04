@@ -8,33 +8,41 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:24px}
-body{margin:0;background:#fff}
-a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+body{margin:0;background:#F5F2EA}
+a{color:inherit;text-decoration:none}a:hover{color:#C2410C}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-@media (max-width:760px){.wrap{padding:0 20px}}
+@media (max-width:760px){.wrap{padding:0 20px}.sec-img{flex-basis:100%!important;width:100%!important;height:200px!important}}
+
+.lbl{font-family:IBM Plex Mono,monospace !important;text-transform:uppercase;letter-spacing:0.1em;font-size:12px !important;font-weight:500 !important;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:9px;height:9px;background:#F06A1F;flex:0 0 auto}
+.grid-paper{background-image:linear-gradient(rgba(22,25,29,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,25,29,0.07) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.grid-ink{background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{letter-spacing:-0.02em}
+@media (max-width:760px){h1{font-size:44px !important;line-height:1.04 !important}}
+a[style*="background: #C2410C"]:hover{background:#9A3412 !important;color:#fff !important}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
+<div style="font-family: IBM Plex Sans, system-ui, sans-serif; color: #16191D; background: #F5F2EA; width: 100%">
 <dc-import name="Header" active="projects" hint-size="100%,84px"></dc-import>
 
-<section style="background: #F3F7FA">
+<section class="grid-paper" style="background-color: #EDE8DD">
 <div class="wrap" style="padding-top: 80px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 600px; min-width: 0">
-<div style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 16px">Projects &amp; Clients</div>
-<h1 style="font-family: Sora, sans-serif; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 20px; color: #0E2133; font-weight: 700">Plants that run 24/7, for clients who make money with them.</h1>
-<p style="font-size: 18px; line-height: 1.65; color: #4A5A69; margin: 0; max-width: 680px">A sampling of the cogeneration plants and building systems we have designed, and the owners behind them. Our CHP plants with LEED-oriented MEP design regularly help clients reach LEED Gold and Silver.</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 28px; padding: 18px 20px; background: #fff; border: 1px solid #DDE6EE; border-radius: 16px; max-width: 680px">
-<div style="flex: 1 1 260px; font-size: 15px; line-height: 1.5; color: #4A5A69"><strong style="color: #0E2133">Hear it from our clients.</strong> Facility managers and owners walk through their plants on video.</div>
-<a href="Stories.dc.html" style="display: inline-flex; align-items: center; gap: 10px; background: #236FA1; color: #fff; font-weight: 700; padding: 14px 22px; border-radius: 99px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>Watch client stories &amp; testimonials</a>
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #C2410C; margin-bottom: 16px">Projects &amp; Clients</div>
+<h1 style="font-family: Space Grotesk, sans-serif; font-size: 56px; line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 20px; color: #16191D; font-weight: 700">Plants that run 24/7, for clients who make money with them.</h1>
+<p style="font-size: 18px; line-height: 1.65; color: #4A4E54; margin: 0; max-width: 680px">A sampling of the cogeneration plants and building systems we have designed, and the owners behind them. Our CHP plants with LEED-oriented MEP design regularly help clients reach LEED Gold and Silver.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 28px; padding: 18px 20px; background: #FFFDF8; border: 1px solid #D8D1C3; border-radius: 2px; max-width: 680px">
+<div style="flex: 1 1 260px; font-size: 15px; line-height: 1.5; color: #4A4E54"><strong style="color: #16191D">Hear it from our clients.</strong> Facility managers and owners walk through their plants on video.</div>
+<a href="Stories.dc.html" style="display: inline-flex; align-items: center; gap: 10px; background: #C2410C; color: #fff; font-weight: 700; padding: 14px 22px; border-radius: 2px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>Watch client stories &amp; testimonials</a>
 </div>
 </div>
 <div style="display: flex; gap: 40px; flex-wrap: wrap">
-<div><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #236FA1">$60M+</div><div style="font-size: 14px; color: #4A5A69">saved by our clients each year</div></div>
-<div><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #236FA1">100+</div><div style="font-size: 14px; color: #4A5A69">on-site power generation plants designed &amp; operating</div></div>
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700; color: #C2410C">$60M+</div><div style="font-size: 14px; color: #4A4E54">saved by our clients each year</div></div>
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700; color: #C2410C">100+</div><div style="font-size: 14px; color: #4A4E54">on-site power generation plants designed &amp; operating</div></div>
 </div>
 </div>
 </section>
@@ -45,46 +53,46 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <button type="button" data-filter="{{f.label}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
 </sc-for>
 </div>
-<h2 style="font-family: Sora, sans-serif; font-size: 30px; margin: 0 0 24px; color: #0E2133; font-weight: 700">Featured projects</h2>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 30px; margin: 0 0 24px; color: #16191D; font-weight: 700">Featured projects</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
 <sc-for list="{{projects}}" as="p" hint-placeholder-count="12">
-<div data-cat="{{p.c}}" style="display: flex; flex-direction: column; border: 1px solid #E3E9EF; border-radius: 16px; overflow: hidden; background: #fff">
+<div data-cat="{{p.c}}" style="display: flex; flex-direction: column; border: 1px solid #D8D1C3; border-radius: 2px; overflow: hidden; background: #FFFDF8">
 <sc-if value="{{p.img}}" hint-placeholder-val="{{ true }}"><img src="{{p.img}}" alt="{{p.t}}" style="width: 100%; height: 200px; object-fit: cover; display: block"></sc-if>
-<sc-if value="{{p.noimg}}" hint-placeholder-val="{{ false }}"><div style="height: 200px; background: #E8F0F7; display: flex; align-items: flex-end; padding: 20px; box-sizing: border-box"><span style="font-family: Sora, sans-serif; font-size: 40px; font-weight: 700; color: #497BAA">{{p.kw}}</span></div></sc-if>
+<sc-if value="{{p.noimg}}" hint-placeholder-val="{{ false }}"><div style="height: 200px; background: #F6E4D5; display: flex; align-items: flex-end; padding: 20px; box-sizing: border-box"><span style="font-family: Space Grotesk, sans-serif; font-size: 40px; font-weight: 700; color: #7A6E5E">{{p.kw}}</span></div></sc-if>
 <div style="padding: 22px 24px 26px">
-<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #236FA1">{{p.tag}}</div>
-<h3 style="font-family: Sora, sans-serif; font-size: 19px; margin: 8px 0 8px; color: #0E2133; font-weight: 600">{{p.t}}</h3>
-<p style="font-size: 14px; line-height: 1.6; color: #4A5A69; margin: 0">{{p.d}}</p>
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #C2410C">{{p.tag}}</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 19px; margin: 8px 0 8px; color: #16191D; font-weight: 600">{{p.t}}</h3>
+<p style="font-size: 14px; line-height: 1.6; color: #4A4E54; margin: 0">{{p.d}}</p>
 </div>
 </div>
 </sc-for>
 </div>
 <sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
-<h2 data-more-head="1" style="font-family: Sora, sans-serif; font-size: 30px; margin: 64px 0 24px; color: #0E2133; font-weight: 700">More of our clients</h2>
+<h2 data-more-head="1" style="font-family: Space Grotesk, sans-serif; font-size: 30px; margin: 64px 0 24px; color: #16191D; font-weight: 700">More of our clients</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px">
 <sc-for list="{{more}}" as="c" hint-placeholder-count="8">
-<div data-cat="{{c.c}}" data-more="1" style="border-radius: 14px; overflow: hidden; border: 1px solid #E3E9EF; background: #fff">
+<div data-cat="{{c.c}}" data-more="1" style="border-radius: 2px; overflow: hidden; border: 1px solid #D8D1C3; background: #FFFDF8">
 <img src="{{c.img}}" alt="{{c.n}}" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block">
-<div style="padding: 14px 16px 16px"><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #236FA1">{{c.tag}}</div><h3 style="font-family: Sora, sans-serif; font-size: 16px; margin: 6px 0 0; color: #0E2133; font-weight: 600">{{c.n}}</h3></div>
+<div style="padding: 14px 16px 16px"><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #C2410C">{{c.tag}}</div><h3 style="font-family: Space Grotesk, sans-serif; font-size: 16px; margin: 6px 0 0; color: #16191D; font-weight: 600">{{c.n}}</h3></div>
 </div>
 </sc-for>
 </div>
 </sc-if>
 </section>
 
-<section style="background: #F3F7FA; padding: 96px 0">
+<section style="background: #EDE8DD; padding: 96px 0">
 <div class="wrap">
-<h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">How you can make money with a cogeneration plant</h2>
-<p style="font-size: 17px; color: #4A5A69; margin: 0 0 48px; max-width: 720px; line-height: 1.6">Every type of owner benefits differently. Here is how it works for each.</p>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 12px; color: #16191D; font-weight: 700">How you can make money with a cogeneration plant</h2>
+<p style="font-size: 17px; color: #4A4E54; margin: 0 0 48px; max-width: 720px; line-height: 1.6">Every type of owner benefits differently. Here is how it works for each.</p>
 <div style="display: flex; flex-direction: column; gap: 20px">
 <sc-for list="{{sectors}}" as="s" hint-placeholder-count="6">
-<div style="display: flex; flex-wrap: wrap; background: #fff; border: 1px solid #E3E9EF; border-radius: 18px; overflow: hidden">
-<img src="{{s.img}}" alt="{{s.alt}}" style="flex: 1 1 260px; max-width: 100%; min-height: 240px; object-fit: cover; display: block">
+<div style="display: flex; flex-wrap: wrap; background: #FFFDF8; border: 1px solid #D8D1C3; border-radius: 2px; overflow: hidden">
+<img class="sec-img" src="{{s.img}}" alt="{{s.alt}}" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
 <div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
-<div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">{{s.n}}</div>
-<h3 style="font-family: Sora, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">{{s.t}}</h3>
-<p style="font-size: 16px; line-height: 1.7; color: #4A5A69; margin: 0 0 14px">{{s.d}}</p>
-<div style="font-size: 14px; font-weight: 600; color: #236FA1">{{s.ex}}</div>
+<div style="font-family: Space Grotesk, sans-serif; font-size: 14px; font-weight: 700; color: #7A6E5E; margin-bottom: 10px">{{s.n}}</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 24px; margin: 0 0 12px; color: #16191D; font-weight: 700">{{s.t}}</h3>
+<p style="font-size: 16px; line-height: 1.7; color: #4A4E54; margin: 0 0 14px">{{s.d}}</p>
+<div style="font-size: 14px; font-weight: 600; color: #C2410C">{{s.ex}}</div>
 </div>
 </div>
 </sc-for>
@@ -93,9 +101,9 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 </section>
 
 <section class="wrap" style="padding-top: 80px; padding-bottom: 80px">
-<div style="background: #236FA1; border-radius: 24px; padding: 48px 56px; color: #fff; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
-<div><h2 style="font-family: Sora, sans-serif; font-size: 30px; margin: 0 0 8px; font-weight: 700">Hear it from them</h2><p style="font-size: 16px; color: #D6E6F3; margin: 0">Facility managers walk you through the plants we designed, on video.</p></div>
-<a href="Stories.dc.html" style="background: #fff; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 99px">Watch Client Stories</a>
+<div style="background: #16191D; border-radius: 2px; padding: 48px 56px; color: #fff; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div><h2 style="font-family: Space Grotesk, sans-serif; font-size: 30px; margin: 0 0 8px; font-weight: 700">Hear it from them</h2><p style="font-size: 16px; color: #E0DACE; margin: 0">Facility managers walk you through the plants we designed, on video.</p></div>
+<a href="Stories.dc.html" style="background: #FFFDF8; color: #16191D; font-weight: 700; padding: 16px 26px; border-radius: 2px">Watch Client Stories</a>
 </div>
 </section>
 
@@ -131,8 +139,8 @@ const C = [
 { c: 'Other', n: 'Geneva', tag: 'CHP PLANT', img: 'assets/530ab089ef4318a59ae22c8e305c1d21.jpg' }
 ];
 const cats = ['All', 'Residential', 'Health Care', 'Education', 'Industrial', 'Commercial'];
-const on = 'background: #236FA1; color: #fff; border: 1px solid #236FA1; border-radius: 99px; padding: 11px 20px; font: 500 14px Inter, sans-serif; cursor: pointer; min-height: 44px';
-const off = 'background: #fff; color: #0E2133; border: 1px solid #C9D6E2; border-radius: 99px; padding: 11px 20px; font: 500 14px Inter, sans-serif; cursor: pointer; min-height: 44px';
+const on = 'background: #16191D; color: #fff; border: 1px solid #C2410C; border-radius: 2px; padding: 11px 20px; font: 500 14px IBM Plex Sans, sans-serif; cursor: pointer; min-height: 44px';
+const off = 'background: #FFFDF8; color: #16191D; border: 1px solid #CBC3B3; border-radius: 2px; padding: 11px 20px; font: 500 14px IBM Plex Sans, sans-serif; cursor: pointer; min-height: 44px';
 return {
 filters: cats.map((c) => ({ label: c, style: c === sel ? on : off, pick: () => this.setState({ f: c }) })),
 projects: P.filter((x) => sel === 'All' || x.c === sel).map((p) => ({ ...p, noimg: !p.img })),

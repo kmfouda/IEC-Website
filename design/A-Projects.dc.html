@@ -15,7 +15,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#fff}
 a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-@media (max-width:760px){.wrap{padding:0 20px}}
+@media (max-width:760px){.wrap{padding:0 20px}.sec-img{flex-basis:100%!important;width:100%!important;height:200px!important}}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
@@ -79,7 +79,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <div style="display: flex; flex-direction: column; gap: 20px">
 <sc-for list="{{sectors}}" as="s" hint-placeholder-count="6">
 <div style="display: flex; flex-wrap: wrap; background: #fff; border: 1px solid #E3E9EF; border-radius: 18px; overflow: hidden">
-<img src="{{s.img}}" alt="{{s.alt}}" style="flex: 1 1 260px; max-width: 100%; min-height: 240px; object-fit: cover; display: block">
+<img class="sec-img" src="{{s.img}}" alt="{{s.alt}}" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
 <div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
 <div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">{{s.n}}</div>
 <h3 style="font-family: Sora, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">{{s.t}}</h3>
@@ -99,7 +99,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 </div>
 </section>
 
-<dc-import name="FooterA" hint-size="100%,760px"></dc-import>
+<dc-import name="FooterA" hint-size="100%,440px"></dc-import>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6990}}'>

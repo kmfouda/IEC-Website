@@ -8,94 +8,102 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff}
-a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+body{margin:0;background:#F5F2EA}
+a{color:inherit;text-decoration:none}a:hover{color:#C2410C}
 a[data-deck]:hover{background:rgba(255,255,255,0.1);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-.cmp-row{display:grid;grid-template-columns:1fr 1.2fr 1.4fr}.cmp-row>div{padding:16px 18px;border-bottom:1px solid #E3E9EF;font-size:15px}
+.cmp-row{display:grid;grid-template-columns:1fr 1.2fr 1.4fr}.cmp-row>div{padding:16px 18px;border-bottom:1px solid #D8D1C3;font-size:15px}
 @media (max-width:760px){.wrap{padding:0 20px}.cmp-row>div{padding:12px 10px;font-size:13px}}
+
+.lbl{font-family:IBM Plex Mono,monospace !important;text-transform:uppercase;letter-spacing:0.1em;font-size:12px !important;font-weight:500 !important;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:9px;height:9px;background:#F06A1F;flex:0 0 auto}
+.grid-paper{background-image:linear-gradient(rgba(22,25,29,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,25,29,0.07) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.grid-ink{background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{letter-spacing:-0.02em}
+@media (max-width:760px){h1{font-size:44px !important;line-height:1.04 !important}}
+a[style*="background: #C2410C"]:hover{background:#9A3412 !important;color:#fff !important}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
+<div style="font-family: IBM Plex Sans, system-ui, sans-serif; color: #16191D; background: #F5F2EA; width: 100%">
 <dc-import name="Header" active="datacenters" hint-size="100%,84px"></dc-import>
 
-<section style="background: #0E2133; color: #fff">
+<section class="grid-ink" style="background-color: #16191D; color: #fff">
 <div class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 560px; min-width: 0">
-<div style="font-size: 13px; font-weight: 600; color: #8CC4EE; margin-bottom: 16px">Data Centers · Plato5X</div>
-<h1 style="font-family: Sora, sans-serif; font-size: 54px; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 20px; font-weight: 700">The self-sufficient utility platform for AI.</h1>
-<p style="font-size: 18px; line-height: 1.65; color: #C3D2DF; margin: 0; max-width: 660px">Plato5X (patent pending) is a closed-loop power and resource system. On-site cogeneration delivers power and cooling to the white space, while the water and CO₂ from combustion are recovered and sold, so the data center never waits on the grid.</p>
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #F06A1F; margin-bottom: 16px">Data Centers · Plato5X</div>
+<h1 style="font-family: Space Grotesk, sans-serif; font-size: 58px; line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 20px; font-weight: 700">The self-sufficient utility platform for AI.</h1>
+<p style="font-size: 18px; line-height: 1.65; color: #C8C2B6; margin: 0; max-width: 660px">Plato5X (patent pending) is a closed-loop power and resource system. On-site cogeneration delivers power and cooling to the white space, while the water and CO₂ from combustion are recovered and sold, so the data center never waits on the grid.</p>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="Contact.dc.html" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 17px 28px; border-radius: 99px; white-space: nowrap">Discuss a Site</a>
-<a href="assets/Plato5X-System-Deck.pdf" target="_blank" rel="noopener" data-deck style="border: 1.5px solid rgba(255,255,255,0.55); color: #fff; font-weight: 700; padding: 15.5px 26px; border-radius: 99px; white-space: nowrap">Plato5X deck ↗</a>
+<a href="Contact.dc.html" style="background: #F06A1F; color: #16191D; font-weight: 700; padding: 17px 28px; border-radius: 2px; white-space: nowrap">Discuss a Site</a>
+<a href="assets/Plato5X-System-Deck.pdf" target="_blank" rel="noopener" data-deck style="border: 1.5px solid rgba(255,255,255,0.55); color: #fff; font-weight: 700; padding: 15.5px 26px; border-radius: 2px; white-space: nowrap">Plato5X deck ↗</a>
 </div>
 </div>
 <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; padding-bottom: 72px">
-<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Sora, sans-serif; font-size: 34px; font-weight: 700">5–200 MW</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">Standard 5 MW modules</div></div>
-<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Sora, sans-serif; font-size: 34px; font-weight: 700">~24 months</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">To power, no interconnection queue</div></div>
-<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Sora, sans-serif; font-size: 34px; font-weight: 700">~90%</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">of CO₂ captured and sold</div></div>
-<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Sora, sans-serif; font-size: 34px; font-weight: 700">~$0.08/kWh</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">Effective net power cost</div></div>
+<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Space Grotesk, sans-serif; font-size: 34px; font-weight: 700">5–200 MW</div><div style="font-size: 14px; color: #C8C2B6; margin-top: 4px">Standard 5 MW modules</div></div>
+<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Space Grotesk, sans-serif; font-size: 34px; font-weight: 700">~24 months</div><div style="font-size: 14px; color: #C8C2B6; margin-top: 4px">To power, no interconnection queue</div></div>
+<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Space Grotesk, sans-serif; font-size: 34px; font-weight: 700">~90%</div><div style="font-size: 14px; color: #C8C2B6; margin-top: 4px">of CO₂ captured and sold</div></div>
+<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Space Grotesk, sans-serif; font-size: 34px; font-weight: 700">~$0.08/kWh</div><div style="font-size: 14px; color: #C8C2B6; margin-top: 4px">Effective net power cost</div></div>
 </div>
 </section>
 
 <section class="wrap" style="padding-top: 96px; padding-bottom: 96px">
-<div style="font-size: 13px; font-weight: 600; color: #497BAA; margin-bottom: 12px">From resource drain to utility platform</div>
-<h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Conventional design vs. Plato5X</h2>
-<p style="font-size: 17px; color: #4A5A69; margin: 0 0 36px; max-width: 720px; line-height: 1.6">A conventional data center draws on scarce public resources: grid capacity, municipal water and the developer's capital. With Plato5X, the CHP system is the primary source. Its waste heat drives absorber chillers for cooling, and exhaust CO₂ is captured and sold.</p>
-<div style="border: 1px solid #E3E9EF; border-radius: 20px; padding: 24px; background: #fff">
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #7A6E5E; margin-bottom: 12px">From resource drain to utility platform</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 12px; color: #16191D; font-weight: 700">Conventional design vs. Plato5X</h2>
+<p style="font-size: 17px; color: #4A4E54; margin: 0 0 36px; max-width: 720px; line-height: 1.6">A conventional data center draws on scarce public resources: grid capacity, municipal water and the developer's capital. With Plato5X, the CHP system is the primary source. Its waste heat drives absorber chillers for cooling, and exhaust CO₂ is captured and sold.</p>
+<div style="border: 1px solid #D8D1C3; border-radius: 2px; padding: 24px; background: #FFFDF8">
 <dc-import name="Plato5XDiagram" hint-size="100%,560px"></dc-import>
 </div>
 </section>
 
-<section style="background: #F3F7FA; padding: 96px 0">
+<section style="background: #EDE8DD; padding: 96px 0">
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1.1 1 480px; min-width: 0">
-<div style="background: #fff; border: 1px solid #E3E9EF; border-radius: 20px; padding: 12px; overflow: hidden">
-<img src="assets/a59214065ab751e0461195f54aa3eb4c.jpg" alt="Isometric drawing of a Plato5X module with four outputs: power, cooling, water and carbon" style="display: block; width: 100%; height: auto; border-radius: 10px">
+<div style="background: #FFFDF8; border: 1px solid #D8D1C3; border-radius: 2px; padding: 12px; overflow: hidden">
+<img src="assets/a59214065ab751e0461195f54aa3eb4c.jpg" alt="Isometric drawing of a Plato5X module with four outputs: power, cooling, water and carbon" style="display: block; width: 100%; height: auto; border-radius: 2px">
 </div>
 </div>
 <div style="flex: 1 1 400px; min-width: 0">
-<div style="font-size: 13px; font-weight: 600; color: #497BAA; margin-bottom: 12px">How it works</div>
-<h2 style="font-family: Sora, sans-serif; font-size: 36px; line-height: 1.15; margin: 0 0 14px; color: #0E2133; font-weight: 700">A 4-step closed loop</h2>
-<p style="font-size: 16px; line-height: 1.65; color: #4A5A69; margin: 0 0 28px">Traditional waste streams become valuable products.</p>
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #7A6E5E; margin-bottom: 12px">How it works</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 36px; line-height: 1.15; margin: 0 0 14px; color: #16191D; font-weight: 700">A 4-step closed loop</h2>
+<p style="font-size: 16px; line-height: 1.65; color: #4A4E54; margin: 0 0 28px">Traditional waste streams become valuable products.</p>
 <sc-for list="{{loop}}" as="s" hint-placeholder-count="4">
-<div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #DDE6EE">
-<div style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: {{s.c}}; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Sora, sans-serif; font-weight: 700">{{s.n}}</div>
-<div><h3 style="font-family: Sora, sans-serif; font-size: 17px; margin: 0 0 4px; color: #0E2133; font-weight: 600">{{s.t}}</h3><p style="font-size: 15px; line-height: 1.55; color: #4A5A69; margin: 0">{{s.d}}</p></div>
+<div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #D8D1C3">
+<div style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%; background: {{s.c}}; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Space Grotesk, sans-serif; font-weight: 700">{{s.n}}</div>
+<div><h3 style="font-family: Space Grotesk, sans-serif; font-size: 17px; margin: 0 0 4px; color: #16191D; font-weight: 600">{{s.t}}</h3><p style="font-size: 15px; line-height: 1.55; color: #4A4E54; margin: 0">{{s.d}}</p></div>
 </div>
 </sc-for>
 </div>
 </div>
 </section>
 
-<section style="background: #0E2133; color: #fff; padding: 88px 0">
+<section style="background: #16191D; color: #fff; padding: 88px 0">
 <div class="wrap">
-<div style="font-size: 13px; font-weight: 600; color: #8CC4EE; margin-bottom: 12px">Water-neutral, carbon-captured</div>
-<h2 style="font-family: Sora, sans-serif; font-size: 36px; margin: 0 0 40px; font-weight: 700">Every 5 MW module, every day</h2>
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #F06A1F; margin-bottom: 12px">Water-neutral, carbon-captured</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 36px; margin: 0 0 40px; font-weight: 700">Every 5 MW module, every day</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px">
 <sc-for list="{{daily}}" as="d" hint-placeholder-count="3">
-<div style="border: 1px solid rgba(255,255,255,0.16); border-radius: 16px; padding: 26px; border-top: 4px solid {{d.c}}">
-<div style="font-family: Sora, sans-serif; font-size: 38px; font-weight: 700">{{d.v}}</div>
-<div style="font-size: 15px; line-height: 1.55; color: #C3D2DF; margin-top: 8px">{{d.t}}</div>
+<div style="border: 1px solid rgba(255,255,255,0.16); border-radius: 2px; padding: 26px; border-top: 4px solid {{d.c}}">
+<div style="font-family: Space Grotesk, sans-serif; font-size: 38px; font-weight: 700">{{d.v}}</div>
+<div style="font-size: 15px; line-height: 1.55; color: #C8C2B6; margin-top: 8px">{{d.t}}</div>
 </div>
 </sc-for>
 </div>
-<blockquote style="margin: 40px 0 0; padding: 0 0 0 22px; border-left: 3px solid #8CC4EE; font-size: 19px; line-height: 1.6; color: #E6EEF5; max-width: 860px">“Every 5 MW module produces enough water to fill nearly 24,000 standard water bottles every day while capturing 90% of carbon emissions.”<div style="font-size: 14px; color: #8CC4EE; margin-top: 10px; font-weight: 600">William Cristofaro, PE · President</div></blockquote>
+<blockquote style="margin: 40px 0 0; padding: 0 0 0 22px; border-left: 3px solid #F06A1F; font-size: 19px; line-height: 1.6; color: #ECE7DD; max-width: 860px">“Every 5 MW module produces enough water to fill nearly 24,000 standard water bottles every day while capturing 90% of carbon emissions.”<div style="font-size: 14px; color: #F06A1F; margin-top: 10px; font-weight: 600">William Cristofaro, PE · President</div></blockquote>
 </div>
 </section>
 
 <section class="wrap" style="padding-top: 96px; padding-bottom: 72px">
-<div style="font-size: 13px; font-weight: 600; color: #497BAA; margin-bottom: 12px">The infrastructure shift</div>
-<h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 32px; color: #0E2133; font-weight: 700">Grid-tied data center vs. Plato5X</h2>
-<div style="overflow-x: auto; border: 1px solid #E3E9EF; border-radius: 20px">
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #7A6E5E; margin-bottom: 12px">The infrastructure shift</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 32px; color: #16191D; font-weight: 700">Grid-tied data center vs. Plato5X</h2>
+<div style="overflow-x: auto; border: 1px solid #D8D1C3; border-radius: 2px">
 <div style="min-width: 560px">
-<div class="cmp-row" style="background: #F3F7FA; font-family: Sora, sans-serif; font-weight: 700"><div></div><div style="color: #4A5A69">Traditional grid-tied</div><div style="color: #fff; background: #236FA1">The Plato5X System</div></div>
+<div class="cmp-row" style="background: #EDE8DD; font-family: Space Grotesk, sans-serif; font-weight: 700"><div></div><div style="color: #4A4E54">Traditional grid-tied</div><div style="color: #fff; background: #16191D">The Plato5X System</div></div>
 <sc-for list="{{cmp}}" as="r" hint-placeholder-count="6">
-<div class="cmp-row"><div style="font-weight: 600; color: #0E2133">{{r.k}}</div><div style="color: #6B7A88">{{r.a}}</div><div style="font-weight: 700; color: #0E2133; background: #F5FAFE; box-shadow: inset 4px 0 0 {{r.c}}">{{r.b}}</div></div>
+<div class="cmp-row"><div style="font-weight: 600; color: #16191D">{{r.k}}</div><div style="color: #6A6E73">{{r.a}}</div><div style="font-weight: 700; color: #16191D; background: #FBF3EA; box-shadow: inset 4px 0 0 {{r.c}}">{{r.b}}</div></div>
 </sc-for>
 </div>
 </div>
@@ -103,32 +111,32 @@ a[data-deck]:hover{background:rgba(255,255,255,0.1);color:#fff}
 
 <section class="wrap" style="padding-bottom: 96px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px">
-<div style="border: 1px solid #E3E9EF; border-radius: 20px; padding: 32px">
-<div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #236FA1">65%+</div>
-<h3 style="font-family: Sora, sans-serif; font-size: 21px; margin: 8px 0 10px; color: #0E2133; font-weight: 600">Financed independently</h3>
-<p style="font-size: 15px; line-height: 1.65; color: #4A5A69; margin: 0">The central plant is often 65% or more of a data center's cost. The entire Plato5X system can be financed, built and operated separately from the white space, which sharply cuts the developer's upfront investment, capital risk and complexity.</p>
+<div style="border: 1px solid #D8D1C3; border-radius: 2px; padding: 32px">
+<div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700; color: #C2410C">65%+</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 21px; margin: 8px 0 10px; color: #16191D; font-weight: 600">Financed independently</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #4A4E54; margin: 0">The central plant is often 65% or more of a data center's cost. The entire Plato5X system can be financed, built and operated separately from the white space, which sharply cuts the developer's upfront investment, capital risk and complexity.</p>
 </div>
-<div style="border: 1px solid #E3E9EF; border-radius: 20px; padding: 32px">
-<div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #236FA1">~24 months</div>
-<h3 style="font-family: Sora, sans-serif; font-size: 21px; margin: 8px 0 10px; color: #0E2133; font-weight: 600">No interconnection queue</h3>
-<p style="font-size: 15px; line-height: 1.65; color: #4A5A69; margin: 0 0 18px">Grid-tied projects wait years for transmission upgrades, substations and the utility queue. Plato5X doesn't depend on local grid capacity and deploys in standard 5 MW increments, for edge sites and hyperscale campuses alike.</p>
-<div style="font-size: 12px; font-weight: 600; color: #6B7A88; margin-bottom: 6px">Grid-tied</div>
-<div style="height: 10px; border-radius: 99px; background: repeating-linear-gradient(90deg,#C94A3D 0 22px,#E3E9EF 22px 30px)"></div>
-<div style="font-size: 12px; font-weight: 600; color: #6B7A88; margin: 12px 0 6px">Plato5X</div>
-<div style="height: 10px; width: 46%; border-radius: 99px; background: linear-gradient(90deg,#E8A33A,#3E7CC4)"></div>
+<div style="border: 1px solid #D8D1C3; border-radius: 2px; padding: 32px">
+<div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700; color: #C2410C">~24 months</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 21px; margin: 8px 0 10px; color: #16191D; font-weight: 600">No interconnection queue</h3>
+<p style="font-size: 15px; line-height: 1.65; color: #4A4E54; margin: 0 0 18px">Grid-tied projects wait years for transmission upgrades, substations and the utility queue. Plato5X doesn't depend on local grid capacity and deploys in standard 5 MW increments, for edge sites and hyperscale campuses alike.</p>
+<div style="font-size: 12px; font-weight: 600; color: #6A6E73; margin-bottom: 6px">Grid-tied</div>
+<div style="height: 10px; border-radius: 2px; background: repeating-linear-gradient(90deg,#C94A3D 0 22px,#D8D1C3 22px 30px)"></div>
+<div style="font-size: 12px; font-weight: 600; color: #6A6E73; margin: 12px 0 6px">Plato5X</div>
+<div style="height: 10px; width: 46%; border-radius: 2px; background: linear-gradient(90deg,#E8A33A,#3E7CC4)"></div>
 </div>
 </div>
 </section>
 
-<section style="background: #F3F7FA; padding: 96px 0">
+<section style="background: #EDE8DD; padding: 96px 0">
 <div class="wrap">
-<h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 44px; color: #0E2133; font-weight: 700">Why Plato5X</h2>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 44px; color: #16191D; font-weight: 700">Why Plato5X</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
 <sc-for list="{{why}}" as="w" hint-placeholder-count="6">
-<div style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; padding: 28px">
-<div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 12px">{{w.n}}</div>
-<h3 style="font-family: Sora, sans-serif; font-size: 19px; margin: 0 0 10px; color: #0E2133; font-weight: 600">{{w.t}}</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">{{w.d}}</p>
+<div style="background: #FFFDF8; border: 1px solid #D8D1C3; border-radius: 2px; padding: 28px">
+<div style="font-family: Space Grotesk, sans-serif; font-size: 14px; font-weight: 700; color: #7A6E5E; margin-bottom: 12px">{{w.n}}</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 19px; margin: 0 0 10px; color: #16191D; font-weight: 600">{{w.t}}</h3>
+<p style="font-size: 15px; line-height: 1.6; color: #4A4E54; margin: 0">{{w.d}}</p>
 </div>
 </sc-for>
 </div>
@@ -137,22 +145,22 @@ a[data-deck]:hover{background:rgba(255,255,255,0.1);color:#fff}
 
 <section class="wrap" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px">
 <div style="flex: 1 1 380px; min-width: 0">
-<h2 style="font-family: Sora, sans-serif; font-size: 34px; line-height: 1.2; margin: 0 0 16px; color: #0E2133; font-weight: 700">Any data center, new or existing</h2>
-<p style="font-size: 16px; line-height: 1.7; color: #4A5A69; margin: 0">Not every project needs Plato5X. We design power and cooling for data centers of all sizes, greenfield or brownfield, starting with the economics.</p>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 34px; line-height: 1.2; margin: 0 0 16px; color: #16191D; font-weight: 700">Any data center, new or existing</h2>
+<p style="font-size: 16px; line-height: 1.7; color: #4A4E54; margin: 0">Not every project needs Plato5X. We design power and cooling for data centers of all sizes, greenfield or brownfield, starting with the economics.</p>
 </div>
 <div style="flex: 1.3 1 480px; min-width: 0; display: flex; flex-direction: column">
 <sc-for list="{{caps}}" as="c" hint-placeholder-count="4">
-<div style="border-top: 1px solid #E3E9EF; padding: 22px 0"><h3 style="font-size: 17px; margin: 0 0 6px; color: #0E2133; font-weight: 600">{{c.t}}</h3><p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">{{c.d}}</p></div>
+<div style="border-top: 1px solid #D8D1C3; padding: 22px 0"><h3 style="font-size: 17px; margin: 0 0 6px; color: #16191D; font-weight: 600">{{c.t}}</h3><p style="font-size: 15px; line-height: 1.6; color: #4A4E54; margin: 0">{{c.d}}</p></div>
 </sc-for>
 </div>
 </section>
 
 <section class="wrap" style="padding-bottom: 96px">
-<div style="background: #236FA1; border-radius: 24px; padding: 48px 56px; color: #fff; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
-<div><h2 style="font-family: Sora, sans-serif; font-size: 28px; margin: 0 0 8px; font-weight: 700">Sites under development</h2><p style="font-size: 16px; color: #D6E6F3; margin: 0">Florida: 400-acre, 9-building campus · Pennsylvania: 5 to 50 MW · more in progress</p></div>
+<div style="background: #16191D; border-radius: 2px; padding: 48px 56px; color: #fff; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div><h2 style="font-family: Space Grotesk, sans-serif; font-size: 28px; margin: 0 0 8px; font-weight: 700">Sites under development</h2><p style="font-size: 16px; color: #E0DACE; margin: 0">Florida: 400-acre, 9-building campus · Pennsylvania: 5 to 50 MW · more in progress</p></div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="Contact.dc.html" style="background: #fff; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 99px; white-space: nowrap">Talk to Our Engineers</a>
-<a href="assets/Plato5X-System-Deck.pdf" target="_blank" rel="noopener" data-deck style="border: 1.5px solid rgba(255,255,255,0.6); color: #fff; font-weight: 700; padding: 14.5px 24px; border-radius: 99px; white-space: nowrap">Plato5X deck ↗</a>
+<a href="Contact.dc.html" style="background: #FFFDF8; color: #16191D; font-weight: 700; padding: 16px 26px; border-radius: 2px; white-space: nowrap">Talk to Our Engineers</a>
+<a href="assets/Plato5X-System-Deck.pdf" target="_blank" rel="noopener" data-deck style="border: 1.5px solid rgba(255,255,255,0.6); color: #fff; font-weight: 700; padding: 14.5px 24px; border-radius: 2px; white-space: nowrap">Plato5X deck ↗</a>
 </div>
 </div>
 </section>

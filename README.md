@@ -6,7 +6,7 @@ Source files for the Integrated Energy Concepts Engineering, P.C. website redesi
 
 - `design/` holds the website pages exported from the Claude Design canvas ("Energy Concepts Website Redesign").
   - **Direction A** (the chosen direction): `Main.dc.html` (home) and the `A-*.dc.html` inside pages, with the shared `HeaderA.dc.html` and `FooterA.dc.html`.
-  - **Direction B** (alternative): `Light.dc.html` and the un-prefixed inside pages, with `Header.dc.html` and `Footer.dc.html`.
+  - **Direction B** (alternative, "drafting table" theme: paper, ink and safety orange; Space Grotesk, IBM Plex Sans and IBM Plex Mono): `Light.dc.html` and the un-prefixed inside pages, with `Header.dc.html` and `Footer.dc.html`.
   - `Plato5XDiagram.dc.html` is the data-center diagram component, shared by both directions.
   - `canvas.json` is the canvas layout index.
   - `assets/` holds the logos and photos. Image references in the pages point here.
