@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Energy Concepts (A) – Services</title>
+<title>Energy Concepts (A) | Services</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <section style="background: #F3F7FA; padding: 96px 0">
 <div class="wrap">
 <h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">How a CHP plant pays off for you</h2>
-<p style="font-size: 17px; color: #4A5A69; margin: 0 0 44px; max-width: 660px; line-height: 1.6">We build the business model around your situation — to save money, or to make it.</p>
+<p style="font-size: 17px; color: #4A5A69; margin: 0 0 44px; max-width: 660px; line-height: 1.6">We build the business model around your situation, to save money or to make it.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
 <sc-for list="{{sectors}}" as="s" hint-placeholder-count="6">
 <div style="background: #fff; border: 1px solid #E3E9EF; border-radius: 12px; padding: 28px">
@@ -76,15 +76,15 @@ class Component extends DCLogic {
 renderVals() {
 return {
 groups: [
-{ id: 'chp', n: '01', t: 'Cogeneration (CHP)', link: 'A-Cogeneration.dc.html', linkText: 'How CHP works & where it fits →', d: 'Combined heat and power plants produce electricity on site and put the waste heat to work for heating and cooling — typically running 24/7 under full automated control.', items: ['Economic and feasibility studies', 'Complete CHP plant design', 'Engines, turbines and micro-turbines', 'Fuel cell plants', 'Renewable plants: wind, PV, biomass and biogas', 'Integration with central boilers and chillers'] },
+{ id: 'chp', n: '01', t: 'Cogeneration (CHP)', link: 'A-Cogeneration.dc.html', linkText: 'How CHP works & where it fits →', d: 'Combined heat and power plants produce electricity on site and put the waste heat to work for heating and cooling, typically running 24/7 under full automated control.', items: ['Economic and feasibility studies', 'Complete CHP plant design', 'Engines, turbines and micro-turbines', 'Fuel cell plants', 'Renewable plants: wind, PV, biomass and biogas', 'Integration with central boilers and chillers'] },
 { id: 'microgrids', n: '02', t: 'Microgrids', link: 'A-Projects.dc.html', linkText: 'See microgrid & CHP projects →', d: 'Local grids that can disconnect from the utility and keep running through storms and outages, powered by CHP, batteries and solar. Our MicroGrid Operation Center supports projects in operation with real-time data and utility rates.', items: ['Full integration design per project', 'Utility protection devices', 'On-site solar and battery management', 'Grid services: energy, capacity, ancillary', 'Ongoing support from our Operation Center'] },
 { id: 'mep', n: '03', t: 'MEP Design', link: 'A-Projects.dc.html', linkText: 'See MEP projects →', d: 'Mechanical, HVAC, electrical and plumbing design for health care, schools, high-rise residential, commercial and industrial buildings across the Northeast.', items: ['Critical health care MEP: OR, ER, ICU, radiology', 'Hi-tech 24/7 manufacturing environments', 'Food-process industry systems', 'Central heating and chiller plants', 'Energy management and controls', 'LEED-certified MEP design'] },
-{ id: 'studies', n: '04', t: 'Energy Compliance', link: 'A-Compliance.dc.html', linkText: 'Energy Compliance: laws, FlexTech & NYC Energy Watch →', d: 'Energy audits, NYSERDA FlexTech studies and NYC Local Law compliance — LL97, LL87, LL88 and LL95 — backed by our free NYC Energy Watch tool.', items: ['ASHRAE energy audits and retro-commissioning', 'NYSERDA FlexTech cost-shared studies', 'LL97 emissions and penalty analysis', 'LL87 audits, LL88 lighting & submetering', 'LL95 energy grade improvement', 'Savings monitoring and measurement'] },
+{ id: 'studies', n: '04', t: 'Energy Compliance', link: 'A-Compliance.dc.html', linkText: 'Energy Compliance: laws, FlexTech & NYC Energy Watch →', d: 'Energy audits, NYSERDA FlexTech studies and NYC Local Law compliance (LL97, LL87, LL88 and LL95), backed by our free NYC Energy Watch tool.', items: ['ASHRAE energy audits and retro-commissioning', 'NYSERDA FlexTech cost-shared studies', 'LL97 emissions and penalty analysis', 'LL87 audits, LL88 lighting & submetering', 'LL95 energy grade improvement', 'Savings monitoring and measurement'] },
 { id: 'hv', n: '05', t: 'Electrical & High Voltage', link: 'A-Projects.dc.html', linkText: 'See our projects →', d: 'Utility-grade distribution design and the safety studies that keep people and equipment protected.', items: ['High voltage design, 4,160 V to 34.5 kV', 'Distribution and compliance studies', 'Power quality studies and remediation', 'Arc-flash and coordination studies', 'Lighting surveys and retrofit design'] },
-{ id: 'datacenters', n: '06', t: 'Data Center Design', link: 'A-DataCenters.dc.html', linkText: 'Explore Plato5X →', d: 'Power and cooling for data centers of all sizes — utility-connected, hybrid or fully on-site — including Plato5X, our modular off-grid data center plan built on cogeneration and carbon capture.', items: ['Strategic planning & economic analysis', 'On-site power from 5 MW CHP blocks', 'Non-electric absorption cooling', 'Carbon capture integration', 'Greenfield or brownfield retrofit'] }
+{ id: 'datacenters', n: '06', t: 'Data Center Design', link: 'A-DataCenters.dc.html', linkText: 'Explore Plato5X →', d: 'Power and cooling for data centers of all sizes, whether utility-connected, hybrid or fully on-site, including Plato5X, our modular off-grid data center plan built on cogeneration and carbon capture.', items: ['Strategic planning & economic analysis', 'On-site power from 5 MW CHP blocks', 'Non-electric absorption cooling', 'Carbon capture integration', 'Greenfield or brownfield retrofit'] }
 ],
 sectors: [
-{ t: 'Real Estate Developers', d: 'Install a CHP plant and bill tenants for electricity, heat and cooling — raising net profit per square foot by up to 50% or more.' },
+{ t: 'Real Estate Developers', d: 'Install a CHP plant and bill tenants for electricity, heat and cooling, raising net profit per square foot by up to 50% or more.' },
 { t: 'Industrial & Commercial', d: 'Cut energy cost to stay competitive. NYC facilities can add ECSP and tax-abatement grants.' },
 { t: 'Co-ops & Condos', d: 'Pair CHP with boiler and chiller upgrades so the savings can cover the loan for the whole infrastructure project.' },
 { t: 'Colleges & Universities', d: 'Large, 24/7 campuses get reliable savings and a cleaner footprint to show students.' },
