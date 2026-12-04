@@ -79,7 +79,7 @@ body{margin:0}
 function route(){var h=location.hash||'#p-home';var pg=document.getElementById(h.slice(1));
 if(pg&&pg.classList.contains('pg')){document.querySelectorAll('.pg').forEach(function(s){s.hidden=s!==pg});window.scrollTo({top:0,left:0,behavior:'instant'});if(pg.id==='p-calculator')fitCalc();return;}
 var cur=document.querySelector('.pg:not([hidden])');var t=cur&&cur.querySelector('[id="'+h.slice(1)+'"]');if(t)t.scrollIntoView({behavior:'smooth'});}
-function fitCalc(){var f=document.getElementById('calc-frame');try{var d=f.contentDocument;if(d&&d.documentElement){var hh=d.documentElement.scrollHeight;if(hh>200)f.style.height=(hh+20)+'px';}}catch(e){}}
+function fitCalc(){var f=document.getElementById('calc-frame');try{var d=f.contentDocument;if(d&&d.documentElement){var b=d.body,cs=d.defaultView.getComputedStyle(b);var hh=Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))+8;if(hh>200&&Math.abs((parseFloat(f.style.height)||0)-hh)>2)f.style.height=hh+'px';}}catch(e){}}
 document.addEventListener('click',function(e){
  var t=e.target;if(!t.closest)return;
  var dk=t.closest('[data-deck]');
