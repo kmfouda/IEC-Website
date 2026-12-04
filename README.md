@@ -17,3 +17,7 @@ Source files for the Integrated Energy Concepts Engineering, P.C. website redesi
 
 - Design canvas: https://claude.ai/artifact/F3fLen9LpyRSwMPmEJsbCo
 - CHP Savings Calculator: https://claude.ai/artifact/N8LaQrpbFFv6dqrUTmo6hw
+
+## Shareable site
+
+`site/` is a standalone copy of the Direction A website plus the calculator. Each page has its images built in and opens directly in a browser, and the pages link to each other. Start with `site/index.html`.
