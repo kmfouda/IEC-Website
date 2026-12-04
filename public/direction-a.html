@@ -25,6 +25,10 @@ body{margin:0}
 @keyframes flow{to{stroke-dashoffset:-56}}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:24px}
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#8CC4EE}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:24px}
 body{margin:0;background:#fff}
 a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
@@ -33,14 +37,6 @@ html{scroll-behavior:smooth}
 [id]{scroll-margin-top:24px}
 body{margin:0}
 a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
-.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
-.dash{stroke-dasharray:6 8;animation:flow 2.4s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-56}}
-@media (max-width:760px){.wrap{padding:0 20px}.hide-sm{display:none !important}}
-html{scroll-behavior:smooth}
-[id]{scroll-margin-top:24px}
-body{margin:0}
-a{color:inherit;text-decoration:none}a:hover{color:#236FA1} footer a:hover{color:#8CC4EE}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
 .dash{stroke-dasharray:6 8;animation:flow 2.4s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-56}}
@@ -60,6 +56,12 @@ a[data-deck]:hover{background:rgba(255,255,255,0.1);color:#fff}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
 .cmp-row{display:grid;grid-template-columns:1fr 1.2fr 1.4fr}.cmp-row>div{padding:16px 18px;border-bottom:1px solid #E3E9EF;font-size:15px}
 @media (max-width:760px){.wrap{padding:0 20px}.cmp-row>div{padding:12px 10px;font-size:13px}}
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:24px}
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+@media (max-width:760px){.wrap{padding:0 20px}.sec-img{flex-basis:100%!important;width:100%!important;height:200px!important}}
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:24px}
 body{margin:0;background:#fff}
@@ -405,25 +407,23 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 </section>
 
 
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
-</div>
-</section>
 
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
+
 </div>
 </section><section class="pg" id="p-services" hidden="">
 
@@ -652,27 +652,21 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 
 </div>
 </section><section class="pg" id="p-cogen" hidden="">
@@ -954,27 +948,21 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 
 </div>
 </section><section class="pg" id="p-datacenters" hidden="">
@@ -1241,27 +1229,21 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 
 </div>
 </section><section class="pg" id="p-compliance" hidden="">
@@ -1463,27 +1445,21 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 
 </div>
 </section><section class="pg" id="p-projects" hidden="">
@@ -1718,7 +1694,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="display: flex; flex-direction: column; gap: 20px">
 
 <div style="display: flex; flex-wrap: wrap; background: #fff; border: 1px solid #E3E9EF; border-radius: 18px; overflow: hidden">
-<img src="assets/d3542c25d65e23f982f535d855d240c1.jpg" alt="The Aurum, a mixed-use residential building in Harlem" style="flex: 1 1 260px; max-width: 100%; min-height: 240px; object-fit: cover; display: block">
+<img class="sec-img" src="assets/d3542c25d65e23f982f535d855d240c1.jpg" alt="The Aurum, a mixed-use residential building in Harlem" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
 <div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
 <div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">01</div>
 <h3 style="font-family: Sora, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Real estate developers</h3>
@@ -1728,7 +1704,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 </div>
 
 <div style="display: flex; flex-wrap: wrap; background: #fff; border: 1px solid #E3E9EF; border-radius: 18px; overflow: hidden">
-<img src="assets/868eda010fa09301a4dd18fa5b251610.jpg" alt="4C Foods products" style="flex: 1 1 260px; max-width: 100%; min-height: 240px; object-fit: cover; display: block">
+<img class="sec-img" src="assets/868eda010fa09301a4dd18fa5b251610.jpg" alt="4C Foods products" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
 <div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
 <div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">02</div>
 <h3 style="font-family: Sora, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Industrial &amp; commercial businesses</h3>
@@ -1738,7 +1714,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 </div>
 
 <div style="display: flex; flex-wrap: wrap; background: #fff; border: 1px solid #E3E9EF; border-radius: 18px; overflow: hidden">
-<img src="assets/328c2b036210b95b9ac2edaad5398829.jpg" alt="The Americana co-op" style="flex: 1 1 260px; max-width: 100%; min-height: 240px; object-fit: cover; display: block">
+<img class="sec-img" src="assets/328c2b036210b95b9ac2edaad5398829.jpg" alt="The Americana co-op" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
 <div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
 <div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">03</div>
 <h3 style="font-family: Sora, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Co-ops &amp; condominiums</h3>
@@ -1748,7 +1724,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 </div>
 
 <div style="display: flex; flex-wrap: wrap; background: #fff; border: 1px solid #E3E9EF; border-radius: 18px; overflow: hidden">
-<img src="assets/fe984122feb73c03beba519d12922e30.jpg" alt="Hudson Valley Community College" style="flex: 1 1 260px; max-width: 100%; min-height: 240px; object-fit: cover; display: block">
+<img class="sec-img" src="assets/fe984122feb73c03beba519d12922e30.jpg" alt="Hudson Valley Community College" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
 <div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
 <div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">04</div>
 <h3 style="font-family: Sora, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Colleges &amp; universities</h3>
@@ -1758,7 +1734,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 </div>
 
 <div style="display: flex; flex-wrap: wrap; background: #fff; border: 1px solid #E3E9EF; border-radius: 18px; overflow: hidden">
-<img src="assets/daf54a26a74defb59bbc5b67e5acde40.jpg" alt="Fonda-Fultonville school campus" style="flex: 1 1 260px; max-width: 100%; min-height: 240px; object-fit: cover; display: block">
+<img class="sec-img" src="assets/daf54a26a74defb59bbc5b67e5acde40.jpg" alt="Fonda-Fultonville school campus" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
 <div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
 <div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">05</div>
 <h3 style="font-family: Sora, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Public schools</h3>
@@ -1768,7 +1744,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 </div>
 
 <div style="display: flex; flex-wrap: wrap; background: #fff; border: 1px solid #E3E9EF; border-radius: 18px; overflow: hidden">
-<img src="assets/dfd415649716472bf77ef4309bfe9b5a.jpg" alt="Clifton Springs Hospital" style="flex: 1 1 260px; max-width: 100%; min-height: 240px; object-fit: cover; display: block">
+<img class="sec-img" src="assets/dfd415649716472bf77ef4309bfe9b5a.jpg" alt="Clifton Springs Hospital" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
 <div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
 <div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">06</div>
 <h3 style="font-family: Sora, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Health care facilities</h3>
@@ -1790,27 +1766,21 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 
 </div>
 </section><section class="pg" id="p-stories" hidden="">
@@ -1928,27 +1898,21 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 
 </div>
 </section><section class="pg" id="p-about" hidden="">
@@ -2040,7 +2004,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="border: 1px solid #E3E9EF; border-radius: 12px; padding: 30px">
 <div style="width: 64px; height: 64px; border-radius: 99px; background: #E8F0F7; color: #236FA1; font-family: Sora, sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center">KF</div>
 <h3 style="font-family: Sora, sans-serif; font-size: 20px; margin: 20px 0 4px; color: #0E2133; font-weight: 600">Khaled Fouda <span style="font-family: Inter, sans-serif; font-size: 13px; font-weight: 500; color: #5E6E7D; letter-spacing: 0.02em">LEED AP, CEM</span></h3>
-<div style="font-size: 14px; font-weight: 600; color: #236FA1; margin-bottom: 14px">Energy Engineer</div>
+<div style="font-size: 14px; font-weight: 600; color: #236FA1; margin-bottom: 14px">Senior Energy Engineer</div>
 <p style="font-size: 15px; line-height: 1.65; color: #4A5A69; margin: 0 0 18px"><span data-since="2011">15</span> years of experience designing HVAC, cogeneration, fire alarm, lighting and power distribution. Leads energy feasibility and microgrid studies, NYSERDA FlexTech projects and LEED energy modeling.</p>
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
 <a href="mailto:kfouda@nrg-concepts.com" style="font-size: 14px; font-weight: 600; color: #236FA1">kfouda@nrg-concepts.com</a>
@@ -2060,27 +2024,21 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 
 </div>
 </section><section class="pg" id="p-contact" hidden="">
@@ -2137,27 +2095,21 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 
 </div>
 </section><section class="pg" id="p-calculator" hidden="">
@@ -2553,25 +2505,19 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
 </html>
 "></iframe>
 
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
-
-<section id="contact" class="wrap" style="padding-top: 120px; padding-bottom: 120px; text-align: center">
-<h2 style="font-family: Sora, sans-serif; font-size: 50px; line-height: 1.1; margin: 0 0 20px; color: #0E2133; font-weight: 700">Let's engineer your next project.</h2>
-<p style="font-size: 18px; color: #4A5A69; margin: 0 auto 38px; max-width: 620px; line-height: 1.6">From a feasibility study to a full CHP plant or data center, talk to an engineer, not a salesperson.</p>
-<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
-<a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 17px 28px; border-radius: 6px">Start a Project Inquiry</a>
-<a href="tel:585-272-4650" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 17px 28px; border-radius: 6px">Call 585-272-4650</a>
+<footer style="font-family: Inter, system-ui, sans-serif; background: #0E2133; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 28px; padding-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,0.12)">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 34px; margin: 0 0 8px; color: #fff; font-weight: 700">People think it's magic.</h2><p style="font-size: 17px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 6px">Start a Project</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 6px">585-272-4650</a></div>
 </div>
-</section>
-
-<footer style="background: #0E2133">
-<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding-top: 56px; padding-bottom: 40px; font-size: 14px; color: #93A7BA">
-<div style="flex: 1 1 280px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 50px; width: auto"><p style="line-height: 1.6; margin: 16px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Offices in Rochester and Brooklyn, New York</p></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers</a><a href="#p-compliance">Energy Compliance</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Videos</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Tools</span><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="tel:585-272-4650">585-272-4650</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; padding: 48px 0; font-size: 14px">
+<div style="flex: 1 1 260px"><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 48px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; margin-top: 18px; border-radius: 6px; background: rgba(255,255,255,0.08)" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg></a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Services</span><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Company</span><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="color: #fff; font-weight: 600">Free tools</span><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
 </div>
-<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #6F8498">© 2026 Integrated Energy Concepts Engineering, P.C. · People think it's magic, we call it Engineering!</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.12); padding: 22px 0 30px; font-size: 13px; color: #93A7BA">© 2026 Integrated Energy Concepts Engineering, P.C.</div>
+</div>
 </footer>
-</div>
 </section></body></html>

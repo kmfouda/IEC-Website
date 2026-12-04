@@ -8,65 +8,73 @@
 <body>
 <x-dc>
 <helmet>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 html{scroll-behavior:smooth}
 [id]{scroll-margin-top:24px}
-body{margin:0;background:#fff}
-a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+body{margin:0;background:#F5F2EA}
+a{color:inherit;text-decoration:none}a:hover{color:#C2410C}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
 @media (max-width:760px){.wrap{padding:0 20px}}
+
+.lbl{font-family:IBM Plex Mono,monospace !important;text-transform:uppercase;letter-spacing:0.1em;font-size:12px !important;font-weight:500 !important;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:9px;height:9px;background:#F06A1F;flex:0 0 auto}
+.grid-paper{background-image:linear-gradient(rgba(22,25,29,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(22,25,29,0.07) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.grid-ink{background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{letter-spacing:-0.02em}
+@media (max-width:760px){h1{font-size:44px !important;line-height:1.04 !important}}
+a[style*="background: #C2410C"]:hover{background:#9A3412 !important;color:#fff !important}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
+<div style="font-family: IBM Plex Sans, system-ui, sans-serif; color: #16191D; background: #F5F2EA; width: 100%">
 <dc-import name="Header" active="compliance" hint-size="100%,84px"></dc-import>
 
-<section style="background: #F3F7FA">
+<section class="grid-paper" style="background-color: #EDE8DD">
 <div class="wrap" style="padding-top: 80px; padding-bottom: 72px">
-<div style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 16px">Energy Compliance</div>
-<h1 style="font-family: Sora, sans-serif; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 20px; color: #0E2133; font-weight: 700; max-width: 860px">Know where your building stands, and what to do next.</h1>
-<p style="font-size: 18px; line-height: 1.65; color: #4A5A69; margin: 0 0 32px; max-width: 700px">Energy audits, NYSERDA-funded studies and New York City Local Law compliance, from engineers who design the upgrades and file the reports.</p>
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #C2410C; margin-bottom: 16px">Energy Compliance</div>
+<h1 style="font-family: Space Grotesk, sans-serif; font-size: 56px; line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 20px; color: #16191D; font-weight: 700; max-width: 860px">Know where your building stands, and what to do next.</h1>
+<p style="font-size: 18px; line-height: 1.65; color: #4A4E54; margin: 0 0 32px; max-width: 700px">Energy audits, NYSERDA-funded studies and New York City Local Law compliance, from engineers who design the upgrades and file the reports.</p>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
-<a href="#laws" style="background: #fff; border: 1px solid #C9D6E2; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #0E2133">NYC Local Laws</a>
-<a href="#assess" style="background: #fff; border: 1px solid #C9D6E2; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #0E2133">Energy Assessments</a>
-<a href="#flextech" style="background: #fff; border: 1px solid #C9D6E2; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #0E2133">NYSERDA FlexTech</a>
-<a href="#watch" style="background: #fff; border: 1px solid #C9D6E2; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #0E2133">NYC Energy Watch</a>
+<a href="#laws" style="background: #FFFDF8; border: 1px solid #CBC3B3; border-radius: 2px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #16191D">NYC Local Laws</a>
+<a href="#assess" style="background: #FFFDF8; border: 1px solid #CBC3B3; border-radius: 2px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #16191D">Energy Assessments</a>
+<a href="#flextech" style="background: #FFFDF8; border: 1px solid #CBC3B3; border-radius: 2px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #16191D">NYSERDA FlexTech</a>
+<a href="#watch" style="background: #FFFDF8; border: 1px solid #CBC3B3; border-radius: 2px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #16191D">NYC Energy Watch</a>
 </div>
 </div>
 </section>
 
 <section id="laws" class="wrap" style="padding-top: 96px; padding-bottom: 96px">
-<h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">NYC building energy laws</h2>
-<p style="font-size: 17px; color: #4A5A69; margin: 0 0 44px; max-width: 720px; line-height: 1.6">Large New York City buildings face a stack of overlapping requirements. We handle each one and plan them together, so one upgrade can satisfy several laws.</p>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 12px; color: #16191D; font-weight: 700">NYC building energy laws</h2>
+<p style="font-size: 17px; color: #4A4E54; margin: 0 0 44px; max-width: 720px; line-height: 1.6">Large New York City buildings face a stack of overlapping requirements. We handle each one and plan them together, so one upgrade can satisfy several laws.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px">
 <sc-for list="{{laws}}" as="l" hint-placeholder-count="5">
-<div style="border: 1px solid #E3E9EF; border-radius: 16px; padding: 30px; background: #fff; display: flex; flex-direction: column; gap: 14px">
+<div style="border: 1px solid #D8D1C3; border-radius: 2px; padding: 30px; background: #FFFDF8; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; align-items: center; gap: 14px">
-<span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px; color: #fff; background: #236FA1; border-radius: 10px; padding: 8px 12px">{{l.code}}</span>
-<h3 style="font-family: Sora, sans-serif; font-size: 20px; margin: 0; color: #0E2133; font-weight: 600">{{l.t}}</h3>
+<span style="font-family: Space Grotesk, sans-serif; font-weight: 700; font-size: 18px; color: #fff; background: #16191D; border-radius: 2px; padding: 8px 12px">{{l.code}}</span>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 0; color: #16191D; font-weight: 600">{{l.t}}</h3>
 </div>
-<div style="font-size: 13px; font-weight: 600; color: #236FA1">{{l.who}}</div>
-<p style="font-size: 15px; line-height: 1.65; color: #4A5A69; margin: 0">{{l.d}}</p>
-<div style="background: #F3F7FA; border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.55; color: #1B2733"><span style="font-weight: 700; color: #0E2133">How we help: </span>{{l.h}}</div>
+<div style="font-size: 13px; font-weight: 600; color: #C2410C">{{l.who}}</div>
+<p style="font-size: 15px; line-height: 1.65; color: #4A4E54; margin: 0">{{l.d}}</p>
+<div style="background: #EDE8DD; border-radius: 2px; padding: 14px 16px; font-size: 14px; line-height: 1.55; color: #16191D"><span style="font-weight: 700; color: #16191D">How we help: </span>{{l.h}}</div>
 </div>
 </sc-for>
-<a href="https://nycenergy.watch" style="border-radius: 16px; padding: 30px; background: #0E2133; color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
-<div><div style="font-size: 13px; font-weight: 600; color: #8CC4EE; margin-bottom: 12px">Not sure which laws apply?</div><h3 style="font-family: Sora, sans-serif; font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 700">Look up your building on NYC Energy Watch</h3><p style="font-size: 15px; line-height: 1.6; color: #C3D2DF; margin: 0">Free. Enter an address and see its LL97, LL84 and LL95 standing in seconds.</p></div>
-<span style="align-self: flex-start; background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 14px 22px; border-radius: 99px">Check a building ↗</span>
+<a href="https://nycenergy.watch" style="border-radius: 2px; padding: 30px; background: #16191D; color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<div><div class="lbl" style="font-size: 13px; font-weight: 600; color: #F06A1F; margin-bottom: 12px">Not sure which laws apply?</div><h3 style="font-family: Space Grotesk, sans-serif; font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 700">Look up your building on NYC Energy Watch</h3><p style="font-size: 15px; line-height: 1.6; color: #C8C2B6; margin: 0">Free. Enter an address and see its LL97, LL84 and LL95 standing in seconds.</p></div>
+<span style="align-self: flex-start; background: #F06A1F; color: #16191D; font-weight: 700; padding: 14px 22px; border-radius: 2px">Check a building ↗</span>
 </a>
 </div>
-<p style="font-size: 13px; color: #5E6E7D; margin: 24px 0 0; line-height: 1.5">Summaries for general guidance only. Each building's requirements depend on its size, use and tax lot, so confirm with NYC DOB or a registered design professional.</p>
+<p style="font-size: 13px; color: #5C6066; margin: 24px 0 0; line-height: 1.5">Summaries for general guidance only. Each building's requirements depend on its size, use and tax lot, so confirm with NYC DOB or a registered design professional.</p>
 </section>
 
-<section id="assess" style="background: #F3F7FA; padding: 96px 0">
+<section id="assess" style="background: #EDE8DD; padding: 96px 0">
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px">
 <div style="flex: 1 1 380px; min-width: 0">
-<h2 style="font-family: Sora, sans-serif; font-size: 36px; line-height: 1.2; margin: 0 0 16px; color: #0E2133; font-weight: 700">Energy assessments that lead to projects</h2>
-<p style="font-size: 17px; line-height: 1.7; color: #4A5A69; margin: 0">Our audits aren't shelf reports. Because we also design CHP plants, central plants and electrification projects, every recommendation comes with a realistic cost, savings estimate and path to construction.</p>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 36px; line-height: 1.2; margin: 0 0 16px; color: #16191D; font-weight: 700">Energy assessments that lead to projects</h2>
+<p style="font-size: 17px; line-height: 1.7; color: #4A4E54; margin: 0">Our audits aren't shelf reports. Because we also design CHP plants, central plants and electrification projects, every recommendation comes with a realistic cost, savings estimate and path to construction.</p>
 </div>
 <div style="flex: 1.3 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; align-content: start">
 <sc-for list="{{assess}}" as="a" hint-placeholder-count="6">
-<div style="background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #E3E9EF"><h3 style="font-size: 16px; margin: 0 0 6px; color: #0E2133; font-weight: 600">{{a.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #4A5A69; margin: 0">{{a.d}}</p></div>
+<div style="background: #FFFDF8; border-radius: 2px; padding: 20px; border: 1px solid #D8D1C3"><h3 style="font-size: 16px; margin: 0 0 6px; color: #16191D; font-weight: 600">{{a.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #4A4E54; margin: 0">{{a.d}}</p></div>
 </sc-for>
 </div>
 </div>
@@ -75,16 +83,16 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <section id="flextech" class="wrap" style="padding-top: 96px; padding-bottom: 96px">
 <div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <div style="flex: 1 1 400px; min-width: 0">
-<div style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 14px">NYSERDA FlexTech</div>
-<h2 style="font-family: Sora, sans-serif; font-size: 36px; line-height: 1.2; margin: 0 0 16px; color: #0E2133; font-weight: 700">Let New York State share the cost of your study</h2>
-<p style="font-size: 17px; line-height: 1.7; color: #4A5A69; margin: 0 0 20px">NYSERDA's Flexible Technical Assistance (FlexTech) program cost-shares objective, site-specific energy studies for commercial, industrial, institutional and multifamily buildings, up to $500,000 per study, with additional reimbursement available when recommended measures are installed.</p>
-<p style="font-size: 17px; line-height: 1.7; color: #4A5A69; margin: 0">Eligible studies include energy efficiency, CHP and clean heating and cooling, electrification and carbon-reduction planning. It’s the same work owners need for LL97.</p>
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #C2410C; margin-bottom: 14px">NYSERDA FlexTech</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 36px; line-height: 1.2; margin: 0 0 16px; color: #16191D; font-weight: 700">Let New York State share the cost of your study</h2>
+<p style="font-size: 17px; line-height: 1.7; color: #4A4E54; margin: 0 0 20px">NYSERDA's Flexible Technical Assistance (FlexTech) program cost-shares objective, site-specific energy studies for commercial, industrial, institutional and multifamily buildings, up to $500,000 per study, with additional reimbursement available when recommended measures are installed.</p>
+<p style="font-size: 17px; line-height: 1.7; color: #4A4E54; margin: 0">Eligible studies include energy efficiency, CHP and clean heating and cooling, electrification and carbon-reduction planning. It’s the same work owners need for LL97.</p>
 </div>
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
-<div style="display: flex; gap: 18px; align-items: flex-start; border: 1px solid #E3E9EF; border-radius: 14px; padding: 20px 22px">
-<span style="flex: none; width: 40px; height: 40px; border-radius: 99px; background: #E8F0F7; color: #236FA1; font-family: Sora, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.n}}</span>
-<div><h3 style="font-size: 16px; margin: 2px 0 4px; color: #0E2133; font-weight: 600">{{s.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #4A5A69; margin: 0">{{s.d}}</p></div>
+<div style="display: flex; gap: 18px; align-items: flex-start; border: 1px solid #D8D1C3; border-radius: 2px; padding: 20px 22px">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: #F6E4D5; color: #C2410C; font-family: Space Grotesk, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.n}}</span>
+<div><h3 style="font-size: 16px; margin: 2px 0 4px; color: #16191D; font-weight: 600">{{s.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #4A4E54; margin: 0">{{s.d}}</p></div>
 </div>
 </sc-for>
 </div>
@@ -92,25 +100,25 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 </section>
 
 <section id="watch" class="wrap" style="padding-bottom: 96px">
-<div style="background: #0E2133; border-radius: 24px; padding: 56px; color: #fff">
+<div style="background: #16191D; border-radius: 2px; padding: 56px; color: #fff">
 <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px">
 <div style="flex: 1 1 520px; min-width: 0">
-<div style="font-size: 13px; font-weight: 600; color: #8CC4EE; margin-bottom: 14px">Free tool · built by Energy Concepts</div>
-<h2 style="font-family: Sora, sans-serif; font-size: 40px; line-height: 1.15; margin: 0 0 16px; font-weight: 700">NYC Energy Watch</h2>
-<p style="font-size: 17px; line-height: 1.65; color: #C3D2DF; margin: 0">Most tools cover one law at a time. NYC Energy Watch puts a building's whole compliance picture on one page, free and in seconds, for any building in the five boroughs.</p>
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #F06A1F; margin-bottom: 14px">Free tool · built by Energy Concepts</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 40px; line-height: 1.15; margin: 0 0 16px; font-weight: 700">NYC Energy Watch</h2>
+<p style="font-size: 17px; line-height: 1.65; color: #C8C2B6; margin: 0">Most tools cover one law at a time. NYC Energy Watch puts a building's whole compliance picture on one page, free and in seconds, for any building in the five boroughs.</p>
 </div>
-<a href="https://nycenergy.watch" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 18px 28px; border-radius: 99px; font-size: 16px">Check a building ↗</a>
+<a href="https://nycenergy.watch" style="background: #F06A1F; color: #16191D; font-weight: 700; padding: 18px 28px; border-radius: 2px; font-size: 16px">Check a building ↗</a>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px">
 <sc-for list="{{watch}}" as="w" hint-placeholder-count="6">
-<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 22px"><h3 style="font-size: 16px; margin: 0 0 6px; color: #fff; font-weight: 600">{{w.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #C3D2DF; margin: 0">{{w.d}}</p></div>
+<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 2px; padding: 22px"><h3 style="font-size: 16px; margin: 0 0 6px; color: #fff; font-weight: 600">{{w.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #C8C2B6; margin: 0">{{w.d}}</p></div>
 </sc-for>
 <sc-for list="{{samples}}" as="b" hint-placeholder-count="2">
-<a href="{{b.url}}" style="display: flex; flex-direction: column; background: #fff; border-radius: 14px; overflow: hidden; color: #0E2133">
+<a href="{{b.url}}" style="display: flex; flex-direction: column; background: #FFFDF8; border-radius: 2px; overflow: hidden; color: #16191D">
 <img src="{{b.img}}" alt="{{b.n}}" style="width: 100%; height: 170px; object-fit: cover; display: block">
 <div style="padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 2px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #236FA1; background: #E8F0F7; border-radius: 6px; padding: 3px 8px">SAMPLE REPORT</span><span style="font-size: 18px; color: #236FA1" aria-hidden="true">↗</span></div>
-<div style="font-family: Sora, sans-serif; font-size: 17px; font-weight: 700; margin-top: 4px">{{b.n}}</div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #C2410C; background: #F6E4D5; border-radius: 2px; padding: 3px 8px">SAMPLE REPORT</span><span style="font-size: 18px; color: #C2410C" aria-hidden="true">↗</span></div>
+<div style="font-family: Space Grotesk, sans-serif; font-size: 17px; font-weight: 700; margin-top: 4px">{{b.n}}</div>
 </div>
 </a>
 </sc-for>
