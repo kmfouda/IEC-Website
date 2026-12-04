@@ -53,6 +53,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
 .assump label{font-size:11px;letter-spacing:.04em;text-transform:none}
 .assump input{background:var(--card);border:1px solid var(--bd);border-radius:10px;color:var(--text);padding:10px;font:400 15px Inter,sans-serif;min-height:44px;width:100%}
 .assump input:focus{outline:2px solid var(--lime);outline-offset:1px}
+.assump select{background:var(--card);border:1px solid var(--bd);border-radius:10px;color:var(--text);padding:10px;font:400 15px Inter,sans-serif;min-height:44px;width:100%}
+.src-note{margin:12px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
 .reset{margin-top:14px;background:none;border:1px solid var(--bd);color:var(--muted);border-radius:10px;padding:10px 14px;font:600 13px Inter,sans-serif;cursor:pointer;min-height:44px}
 
 .phead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
@@ -178,7 +180,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
   <header class="hero">
     <span class="pill" style="align-self:flex-start"><i></i>COGEN ONLINE</span>
     <h1>Every hour your cogen runs, it pays you</h1>
-    <div class="big" aria-live="polite"><span class="n" id="net">$17.60</span><span class="u">/hr</span></div>
+    <div class="big" aria-live="polite"><span class="n" id="net">$19.86</span><span class="u">/hr</span></div>
     <p class="lead" id="lead"></p>
   </header>
 
@@ -195,17 +197,19 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
     <details>
       <summary>Assumptions (edit to match your site)</summary>
       <div class="assump">
-        <div><label for="elec">Electric rate $/kWh</label><input id="elec" type="number" step="any" min="0" value="0.25"></div>
-        <div><label for="cgas">Cogen gas $/therm</label><input id="cgas" type="number" step="any" min="0" value="0.90"></div>
-        <div><label for="bgas">Boiler gas $/therm</label><input id="bgas" type="number" step="any" min="0" value="1.15"></div>
-        <div><label for="maint">Maintenance $/kWh</label><input id="maint" type="number" step="any" min="0" value="0.035"></div>
+        <div><label for="sector">Sector (sets default rates)</label><select id="sector"><option value="commercial" selected>Commercial</option><option value="industrial">Industrial</option><option value="residential">Residential</option></select></div>
+        <div><label for="elec">Electric rate $/kWh</label><input id="elec" type="number" step="any" min="0" value="0.329"></div>
+        <div><label for="cgas">Cogen gas $/therm</label><input id="cgas" type="number" step="any" min="0" value="1.09"></div>
+        <div><label for="bgas">Boiler gas $/therm</label><input id="bgas" type="number" step="any" min="0" value="1.21"></div>
+        <div><label for="maint">Maintenance $/kWh</label><input id="maint" type="number" step="any" min="0" value="0.045"></div>
         <div><label for="gin">Gas in, therms per kWh</label><input id="gin" type="number" step="any" min="0" value="0.12"></div>
         <div><label for="hout">Heat out, therms per kWh</label><input id="hout" type="number" step="any" min="0" value="0.06"></div>
-        <div><label for="rec">Heat recovered % (0–99)</label><input id="rec" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" value="80"></div>
+        <div><label for="rec">Heat recovered % (0–99)</label><input id="rec" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" value="50"></div>
         <div><label for="beff">Boiler efficiency % (1–99)</label><input id="beff" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" autocomplete="off" value="80"></div>
-        <div><label for="hrs">Run hours per year</label><input id="hrs" type="number" step="any" min="0" max="8760" value="8760"></div>
+        <div><label for="hrs">Run hours per year</label><input id="hrs" type="number" step="any" min="0" max="8760" value="8000"></div>
       </div>
-      <button class="reset" type="button" id="reset">Reset to one-pager values</button>
+      <p class="src-note" id="srcNote"></p>
+      <button class="reset" type="button" id="reset">Reset to EIA defaults</button>
     </details>
   </section>
 
@@ -253,14 +257,21 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
     <div class="tiles" id="phys" style="margin-top:16px"></div>
   </section>
 
-  <p class="note">Method: without cogen you buy the electricity from the utility and burn boiler gas for the heat. With cogen you pay for cogen gas and maintenance, and recovered heat avoids boiler gas (recovered therms divided by boiler efficiency). Net savings = cost avoided minus cost spent. Default values from <a href="https://nrg-concepts.com" target="_blank" rel="noopener">Energy Concepts</a>.</p>
+  <p class="note">Method: without cogen you buy the electricity from the utility and burn boiler gas for the heat. With cogen you pay for cogen gas and maintenance, and recovered heat avoids boiler gas (recovered therms divided by boiler efficiency). Net savings = cost avoided minus cost spent. Default electric rates are Con Edison averages from U.S. Energy Information Administration (EIA) utility data (commercial, residential) and Con Edison SC9 Rate I tariff (industrial); gas rates are EIA New York State averages. Other defaults from <a href="https://nrg-concepts.com" target="_blank" rel="noopener">Energy Concepts</a>.</p>
   <p class="note print-only" id="assumpPrint"></p>
 </div>
 
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var DEFAULTS={elec:0.25,cgas:0.90,bgas:1.15,maint:0.035,gin:0.12,hout:0.06,rec:80,beff:80,hrs:8760};
+  var SECTORS={
+    commercial:{elec:0.329,bgas:1.21,rec:50,note:'Commercial: electricity 32.9¢/kWh, Con Edison 2026 average (Jan–Sep) from EIA utility data (Form EIA-861M); gas $1.21/therm, EIA New York State 2026 average (Jan–Jul).'},
+    industrial:{elec:0.22,bgas:1.39,rec:80,note:'Industrial: electricity 22¢/kWh, a conservative effective rate for a steady, high-load-factor Con Edison SC9 Rate I customer (2026 tariff delivery charges plus supply); gas $1.39/therm, EIA New York State 2026 average (Jan–Jun). Industrial sites typically recover 80% of the heat.'},
+    residential:{elec:0.392,bgas:1.25,cgas:1.00,rec:50,note:'Residential: electricity 39.2¢/kWh, Con Edison 2026 average (Jan–Sep) from EIA utility data (Form EIA-861M); boiler gas $1.25/therm, Energy Concepts estimate for large multifamily buildings.'}
+  };
+  var BASE={maint:0.045,gin:0.12,hout:0.06,beff:80,hrs:8000};
+  function sectorDefaults(){var sc=SECTORS[$('sector').value]||SECTORS.commercial;var d={};for(var k in BASE)d[k]=BASE[k];d.elec=sc.elec;d.bgas=sc.bgas;d.cgas=sc.cgas!=null?sc.cgas.toFixed(2):(sc.bgas*0.90).toFixed(2);d.rec=sc.rec;return d}
+  function setNote(){var sc=SECTORS[$('sector').value]||SECTORS.commercial;$('srcNote').textContent='Default rates are based on Con Edison and U.S. EIA data. '+sc.note+' Replace them with your own utility rates for a site-specific estimate.'}
   var KWH_PER_THERM=29.3071, STACK_H=400;
   var usd=function(n,d){return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:d,maximumFractionDigits:d}).format(n)};
   var f1=function(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:1,minimumFractionDigits:1}).format(n)};
@@ -291,6 +302,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
     var yr=r.net*r.hrs;
     $('net').textContent=usd(r.net,2);
     var ratio=r.spent>0?(r.avoided/r.spent):0;
+    if(yr<0){$('lead').textContent='At these rates cogen would cost '+usd(-yr,0)+' more a year for '+n1(r.kw)+' kW at '+new Intl.NumberFormat('en-US').format(r.hrs)+' hours than buying power from the utility and heat from your boiler. Cheap electricity makes the numbers harder: check your own utility rates.'}else
     $('lead').textContent='That is '+usd(yr,0)+' a year for '+n1(r.kw)+' kW at '+new Intl.NumberFormat('en-US').format(r.hrs)+' hours. Switch it off and you buy the same power back from Con Edison, and the same heat from your boiler'+(ratio>0?', at '+ratio.toFixed(1)+'× the cost.':'.');
     $('pa').textContent=usd(r.avoided,2);
     $('pb').textContent=usd(r.spent,2);
@@ -325,7 +337,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
       tile('var(--coral)','THERMAL SAVED',f1(r.heatRec)+' ÷ '+r.eff.toFixed(2)+' × '+usd(r.bg,2),'+'+usd(r.thermSaved,2));
     $('netline').innerHTML=usd(r.avoided,2)+' avoided − '+usd(r.spent,2)+' spent = <b>'+usd(r.net,2)+' net every hour</b>';
 
-    $('assumpPrint').textContent='Assumptions used: '+n1(r.kw)+' kW cogen; electricity '+usd(r.e,2)+'/kWh; cogen gas '+usd(r.cg,2)+'/therm; boiler gas '+usd(r.bg,2)+'/therm; maintenance '+usd(r.m,3)+'/kWh; gas in '+num('gin')+' therms/kWh; heat out '+num('hout')+' therms/kWh; '+Math.round(r.rec*100)+'% heat recovered; '+Math.round(r.eff*100)+'% boiler efficiency; '+new Intl.NumberFormat('en-US').format(r.hrs)+' run hours per year. Printed '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})+'.';
+    $('assumpPrint').textContent='Assumptions used: '+$('sector').options[$('sector').selectedIndex].text+' sector; '+n1(r.kw)+' kW cogen; electricity '+usd(r.e,2)+'/kWh; cogen gas '+usd(r.cg,2)+'/therm; boiler gas '+usd(r.bg,2)+'/therm; maintenance '+usd(r.m,3)+'/kWh; gas in '+num('gin')+' therms/kWh; heat out '+num('hout')+' therms/kWh; '+Math.round(r.rec*100)+'% heat recovered; '+Math.round(r.eff*100)+'% boiler efficiency; '+new Intl.NumberFormat('en-US').format(r.hrs)+' run hours per year. Default rates based on Con Edison and EIA data. Printed '+new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})+'.';
     $('year').textContent=usd(yr,0);
     $('yearlbl').textContent='per year at '+new Intl.NumberFormat('en-US').format(r.hrs)+' hours';
     $('down').textContent=usd(r.net*168,0);
@@ -354,9 +366,10 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
   Array.prototype.forEach.call(document.querySelectorAll('[data-kw]'),function(b){
     b.addEventListener('click',function(){$('kw').value=b.getAttribute('data-kw');$('kwRange').value=b.getAttribute('data-kw');render()});
   });
-  $('reset').addEventListener('click',function(){
-    Object.keys(DEFAULTS).forEach(function(k){$(k).value=DEFAULTS[k]});render();
-  });
+  function applyDefaults(){var d=sectorDefaults();Object.keys(d).forEach(function(k){$(k).value=d[k]});setNote();render()}
+  $('reset').addEventListener('click',applyDefaults);
+  $('sector').addEventListener('change',function(){var d=sectorDefaults();['elec','bgas','cgas','rec'].forEach(function(k){$(k).value=d[k]});setNote();render()});
+  setNote();
   render();
 })();
 </script>
