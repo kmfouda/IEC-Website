@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:24px}
 body{margin:0}
 a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
@@ -26,13 +28,13 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <sc-for list="{{links}}" as="l" hint-placeholder-count="6"><a href="{{l.href}}" style="{{l.style}}">{{l.label}}</a></sc-for>
 </nav>
 <div style="display: flex; align-items: center; gap: 18px">
-<a href="tel:585-272-4650" class="hide-sm" style="font-size: 14px; color: #4A5A69">585-272-4650</a>
+
 <a href="A-Contact.dc.html" style="background: #236FA1; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 6px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Contact Us</a>
 </div>
 </div>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","cogen","datacenters","compliance","projects","clients","stories","about","contact"],"default":"home"},"$preview":{"width":1440,"height":84}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","cogen","datacenters","compliance","projects","calc","clients","stories","about","contact"],"default":"home"},"$preview":{"width":1440,"height":84}}'>
 class Component extends DCLogic {
 renderVals() {
 const a = this.props.active ?? 'home';

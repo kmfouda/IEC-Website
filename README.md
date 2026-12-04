@@ -11,6 +11,7 @@ Source files for the Integrated Energy Concepts Engineering, P.C. website redesi
   - `canvas.json` is the canvas layout index.
   - `assets/` holds the logos and photos. Image references in the pages point here.
   - These `.dc.html` files are Claude Design component pages. They use `<dc-import>`, `<sc-for>` and `{{ }}` template holes, so they need the Design runtime to render and are not plain static HTML yet.
+- `design/assets/Plato5X-System-Deck.pdf` is the Plato5X deck that the Data Centers page's "Plato5X deck" button opens.
 - `chp-calculator/index.html` is the CHP Savings Calculator, a single self-contained page (fonts and logo embedded). Open it directly in a browser.
 
 ## Live versions
@@ -18,6 +19,10 @@ Source files for the Integrated Energy Concepts Engineering, P.C. website redesi
 - Design canvas: https://claude.ai/artifact/F3fLen9LpyRSwMPmEJsbCo
 - CHP Savings Calculator: https://claude.ai/artifact/N8LaQrpbFFv6dqrUTmo6hw
 
-## Shareable site
+## Shareable previews
 
-`site/` is a standalone copy of the Direction A website plus the calculator. Each page has its images built in and opens directly in a browser, and the pages link to each other. Start with `site/index.html`.
+`previews/` holds the latest one-file versions of both directions (Direction A and Direction B). Each file has all pages, images, the calculator and the Plato5X deck built in, and works on phones. These are the files to send to coworkers.
+
+## Shareable site (older)
+
+`site/` is an earlier standalone copy of the Direction A website plus the calculator. It predates the latest changes; use `previews/` for the current version. Each page has its images built in and opens directly in a browser, and the pages link to each other. Start with `site/index.html`.

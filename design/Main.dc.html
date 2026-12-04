@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:24px}
 body{margin:0;background:#fff}
 a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 .wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
@@ -18,6 +20,11 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 @keyframes flow{to{stroke-dashoffset:-56}}
 .dash2{stroke-dasharray:6 8;animation:flow2 6s ease-in-out infinite alternate}
 @keyframes flow2{from{stroke-dashoffset:0}to{stroke-dashoffset:-140}}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(1)}42%{transform:scale(1.12)}70%{transform:scale(1)}100%{transform:scale(1)}}
+.beat-ring{transform-box:fill-box;transform-origin:center;animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.55}14%{opacity:.55}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion: reduce){.beat,.beat-ring{animation:none}.beat-ring{opacity:0}}
 @media (max-width:760px){.wrap{padding:0 20px}.hide-sm{display:none !important}}
 </style>
 </helmet>
@@ -31,7 +38,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <a href="A-Services.dc.html">Services</a><a href="A-Cogeneration.dc.html">Cogeneration</a><a href="A-DataCenters.dc.html">Data Centers</a><a href="A-Compliance.dc.html">Energy Compliance</a><a href="A-Projects.dc.html">Projects &amp; Clients</a><a href="A-About.dc.html">About</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 18px">
-<a href="tel:585-272-4650" class="hide-sm" style="font-size: 14px; color: #4A5A69">585-272-4650</a>
+
 <a href="A-Contact.dc.html" style="background: {{accent}}; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 6px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Contact Us</a>
 </div>
 </div>
@@ -63,9 +70,12 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <g><rect x="350" y="24" width="110" height="88" rx="14" fill="#fff" stroke="#D5E3F0"/><path d="M393 78 L402 40 L408 40 L417 78 M387 48 H423 M393 57 H417 M397 66 L410 48 M413 66 L400 48 M387 48 v5 M423 48 v5 M393 57 v5 M417 57 v5" stroke="#236FA1" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><text x="405" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E2133">Utility Grid</text></g>
 <g><rect x="350" y="176" width="110" height="88" rx="14" fill="#fff" stroke="#D5E3F0"/><rect x="388" y="191" width="34" height="42" rx="3" fill="#fff" stroke="#236FA1" stroke-width="2"/><rect x="395" y="198" width="7" height="6" rx="1" fill="#9EC3E6"/><rect x="395" y="208" width="7" height="6" rx="1" fill="#9EC3E6"/><rect x="395" y="218" width="7" height="6" rx="1" fill="#9EC3E6"/><rect x="408" y="198" width="7" height="6" rx="1" fill="#9EC3E6"/><rect x="408" y="208" width="7" height="6" rx="1" fill="#9EC3E6"/><rect x="408" y="218" width="7" height="6" rx="1" fill="#9EC3E6"/><rect x="402" y="225" width="6" height="8" fill="#236FA1"/><text x="405" y="254" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E2133">Building</text></g>
 
+<circle class="beat-ring" cx="240" cy="220" r="32" fill="none" stroke="{{accent}}" stroke-width="2"/>
+<g class="beat">
 <circle cx="240" cy="220" r="40" fill="#236FA1" opacity="0.14"/>
 <circle cx="240" cy="220" r="32" fill="{{accent}}"/>
 <path d="M245 202 L231 224 H241 L236 240 L251 216 H241 Z" fill="#fff"/>
+</g>
 <text x="240" y="280" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0E2133">Microgrid</text>
 <text x="240" y="294" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0E2133">Controller</text>
 </svg>
@@ -75,12 +85,12 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 
 <!-- STATS -->
 <section style="background: #236FA1">
-<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); padding-top: 44px; padding-bottom: 44px; gap: 24px">
-<div><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff">100+</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">CHP plants designed &amp; operating</div></div>
-<div><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff">$40M+</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">Saved by our clients every year</div></div>
-<div><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff">1999</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">Engineering since</div></div>
-<div><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff">24/7</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">MicroGrid Operation Center</div></div>
-<div><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff">5–200 MW</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">Plato5X data center scale</div></div>
+<div class="wrap stats-row" style="display: flex; flex-wrap: wrap; justify-content: space-between; padding-top: 44px; padding-bottom: 44px; gap: 28px 32px">
+<div style="flex: 0 1 auto; max-width: 220px"><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff; white-space: nowrap">100+</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">On-site power generation plants designed &amp; operating</div></div>
+<div style="flex: 0 1 auto; max-width: 220px"><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff; white-space: nowrap">$60M+</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">Saved by our clients every year</div></div>
+<div style="flex: 0 1 auto; max-width: 220px"><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff; white-space: nowrap">1999</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">Engineering since</div></div>
+<div style="flex: 0 1 auto; max-width: 220px"><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff; white-space: nowrap">24/7</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">MicroGrid Operation Center</div></div>
+<div style="flex: 0 1 auto; max-width: 220px"><div style="font-family: Sora, sans-serif; font-size: 44px; font-weight: 700; color: #fff; white-space: nowrap">5–200 MW</div><div style="font-size: 14px; color: #D6E6F3; margin-top: 6px">Plato5X data center scale</div></div>
 </div>
 </section>
 
@@ -97,7 +107,6 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <div style="border: 1px solid #E3E9EF; border-radius: 8px; padding: 18px; font-weight: 600; color: #0E2133">Innovation</div>
 <div style="border: 1px solid #E3E9EF; border-radius: 8px; padding: 18px; font-weight: 600; color: #0E2133">Integrity</div>
 <div style="border: 1px solid #E3E9EF; border-radius: 8px; padding: 18px; font-weight: 600; color: #0E2133">Performance</div>
-<div style="border: 1px solid #E3E9EF; border-radius: 8px; padding: 18px; font-weight: 600; color: #0E2133">Client Loyalty</div>
 </div>
 <a href="A-About.dc.html" style="display: inline-block; margin-top: 32px; color: #236FA1; font-weight: 600">Meet the team →</a>
 </div>
