@@ -1,0 +1,252 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-03T20:45:00Z"
+ },
+ "title": "Energy Concepts Website Redesign",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 6150,
+   "title": "Home \u00b7 Direction A (B colors)",
+   "expand": "fill"
+  },
+  "Light.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 3500,
+   "title": "Home \u00b7 Direction B",
+   "expand": "fill"
+  },
+  "Header.dc.html": {
+   "x": 3120,
+   "y": 0,
+   "w": 1440,
+   "h": 84,
+   "title": "Component \u00b7 Header"
+  },
+  "Footer.dc.html": {
+   "x": 3120,
+   "y": 204,
+   "w": 1440,
+   "h": 440,
+   "title": "Component \u00b7 Footer"
+  },
+  "Services.dc.html": {
+   "x": 0,
+   "y": 6480,
+   "w": 1440,
+   "h": 4150,
+   "title": "Services",
+   "expand": "fill"
+  },
+  "DataCenters.dc.html": {
+   "x": 3040,
+   "y": 6480,
+   "w": 1440,
+   "h": 3750,
+   "title": "Data Centers & Plato5X",
+   "expand": "fill"
+  },
+  "Projects.dc.html": {
+   "x": 6080,
+   "y": 6480,
+   "w": 1440,
+   "h": 6650,
+   "title": "Projects & Clients",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Stories.dc.html": {
+   "x": 7600,
+   "y": 6480,
+   "w": 1440,
+   "h": 2100,
+   "title": "Client Stories",
+   "expand": "fill"
+  },
+  "About.dc.html": {
+   "x": 9120,
+   "y": 6480,
+   "w": 1440,
+   "h": 2750,
+   "title": "About & Team",
+   "expand": "fill"
+  },
+  "Contact.dc.html": {
+   "x": 10640,
+   "y": 6480,
+   "w": 1440,
+   "h": 1450,
+   "title": "Contact",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HeaderA.dc.html": {
+   "x": 3120,
+   "y": 764,
+   "w": 1440,
+   "h": 84,
+   "title": "Component \u00b7 Header (A)"
+  },
+  "FooterA.dc.html": {
+   "x": 3120,
+   "y": 968,
+   "w": 1440,
+   "h": 760,
+   "title": "Component \u00b7 Footer (A)"
+  },
+  "A-Services.dc.html": {
+   "x": 0,
+   "y": 13650,
+   "w": 1440,
+   "h": 4490,
+   "title": "Services (A)",
+   "expand": "fill"
+  },
+  "A-DataCenters.dc.html": {
+   "x": 3040,
+   "y": 13650,
+   "w": 1440,
+   "h": 4090,
+   "title": "Data Centers & Plato5X (A)",
+   "expand": "fill"
+  },
+  "A-Projects.dc.html": {
+   "x": 6080,
+   "y": 13650,
+   "w": 1440,
+   "h": 6990,
+   "title": "Projects & Clients (A)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "A-Stories.dc.html": {
+   "x": 7600,
+   "y": 13650,
+   "w": 1440,
+   "h": 2440,
+   "title": "Client Stories (A)",
+   "expand": "fill"
+  },
+  "A-About.dc.html": {
+   "x": 9120,
+   "y": 13650,
+   "w": 1440,
+   "h": 3090,
+   "title": "About & Team (A)",
+   "expand": "fill"
+  },
+  "A-Contact.dc.html": {
+   "x": 10640,
+   "y": 13650,
+   "w": 1440,
+   "h": 1790,
+   "title": "Contact (A)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Cogeneration.dc.html": {
+   "x": 1520,
+   "y": 6480,
+   "w": 1440,
+   "h": 5400,
+   "title": "Cogeneration (CHP)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "A-Cogeneration.dc.html": {
+   "x": 1520,
+   "y": 13650,
+   "w": 1440,
+   "h": 5740,
+   "title": "Cogeneration (CHP) (A)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Compliance.dc.html": {
+   "x": 4560,
+   "y": 6480,
+   "w": 1440,
+   "h": 4200,
+   "title": "Energy Compliance",
+   "expand": "fill"
+  },
+  "A-Compliance.dc.html": {
+   "x": 4560,
+   "y": 13650,
+   "w": 1440,
+   "h": 4540,
+   "title": "Energy Compliance (A)",
+   "expand": "fill"
+  },
+  "Plato5XDiagram.dc.html": {
+   "x": 3120,
+   "y": 1848,
+   "w": 1200,
+   "h": 720,
+   "title": "Component \u00b7 Plato5X diagram"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Light.dc.html",
+  "Header.dc.html",
+  "Footer.dc.html",
+  "Services.dc.html",
+  "DataCenters.dc.html",
+  "Projects.dc.html",
+  "Stories.dc.html",
+  "About.dc.html",
+  "Contact.dc.html",
+  "HeaderA.dc.html",
+  "FooterA.dc.html",
+  "A-Services.dc.html",
+  "A-DataCenters.dc.html",
+  "A-Projects.dc.html",
+  "A-Stories.dc.html",
+  "A-About.dc.html",
+  "A-Contact.dc.html",
+  "Cogeneration.dc.html",
+  "A-Cogeneration.dc.html",
+  "Compliance.dc.html",
+  "A-Compliance.dc.html",
+  "Plato5XDiagram.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "Homepage \u00b7 Direction A vs Direction B",
+   "kind": "title1",
+   "maxW": 2960,
+   "w": 240
+  },
+  "t2": {
+   "x": 0,
+   "y": 6230,
+   "text": "Inside pages \u00b7 Direction B",
+   "kind": "title1",
+   "maxW": 12080,
+   "w": 240
+  },
+  "t3": {
+   "kind": "title1",
+   "maxW": 12080,
+   "text": "Inside pages \u00b7 Direction A (B colors)",
+   "w": 240,
+   "x": 0,
+   "y": 13370
+  }
+ },
+ "designSystems": [],
+ "attachments": {}
+}

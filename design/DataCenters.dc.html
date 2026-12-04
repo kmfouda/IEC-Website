@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy Concepts – Data Centers and Plato5X</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+@media (max-width:760px){.wrap{padding:0 20px}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
+<dc-import name="Header" active="datacenters" hint-size="100%,84px"></dc-import>
+
+<section style="background: #0E2133; color: #fff">
+<div class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 560px; min-width: 0">
+<div style="font-size: 13px; font-weight: 600; color: #8CC4EE; margin-bottom: 16px">Data Centers · Plato5X</div>
+<h1 style="font-family: Sora, sans-serif; font-size: 54px; line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 20px; font-weight: 700">Power for AI, without waiting on the grid.</h1>
+<p style="font-size: 18px; line-height: 1.65; color: #C3D2DF; margin: 0; max-width: 640px">Decades of power and cooling design for critical facilities — now packaged as Plato5X, a modular data center plan built on on-site cogeneration.</p>
+</div>
+<a href="Contact.dc.html" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 17px 28px; border-radius: 99px">Discuss a Site</a>
+</div>
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; padding-bottom: 72px">
+<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Sora, sans-serif; font-size: 34px; font-weight: 700">5–200 MW</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">Modular 5 MW building blocks</div></div>
+<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Sora, sans-serif; font-size: 34px; font-weight: 700">Up to 90%</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">of CO₂ captured</div></div>
+<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Sora, sans-serif; font-size: 34px; font-weight: 700">Off-grid</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">No utility connection required</div></div>
+<div style="border-top: 1px solid rgba(255,255,255,0.18); padding-top: 22px"><div style="font-family: Sora, sans-serif; font-size: 34px; font-weight: 700">100+</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">On-site power plants delivered</div></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Conventional design vs. Plato5X</h2>
+<p style="font-size: 17px; color: #4A5A69; margin: 0 0 36px; max-width: 700px; line-height: 1.6">The CHP system becomes the primary source. Its waste heat drives absorber chillers for cooling, and exhaust CO₂ is captured and sold.</p>
+<div style="border: 1px solid #E3E9EF; border-radius: 20px; padding: 24px; background: #fff">
+<dc-import name="Plato5XDiagram" hint-size="100%,560px"></dc-import>
+</div>
+</section>
+
+<section style="background: #F3F7FA; padding: 96px 0">
+<div class="wrap">
+<h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 44px; color: #0E2133; font-weight: 700">Why Plato5X</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px">
+<sc-for list="{{why}}" as="w" hint-placeholder-count="6">
+<div style="background: #fff; border: 1px solid #E3E9EF; border-radius: 16px; padding: 28px">
+<div style="font-family: Sora, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 12px">{{w.n}}</div>
+<h3 style="font-family: Sora, sans-serif; font-size: 19px; margin: 0 0 10px; color: #0E2133; font-weight: 600">{{w.t}}</h3>
+<p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">{{w.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="font-family: Sora, sans-serif; font-size: 34px; line-height: 1.2; margin: 0 0 16px; color: #0E2133; font-weight: 700">Any data center, new or existing</h2>
+<p style="font-size: 16px; line-height: 1.7; color: #4A5A69; margin: 0">Not every project needs Plato5X. We design power and cooling for data centers of all sizes, greenfield or brownfield, starting with the economics.</p>
+</div>
+<div style="flex: 1.3 1 480px; min-width: 0; display: flex; flex-direction: column">
+<sc-for list="{{caps}}" as="c" hint-placeholder-count="4">
+<div style="border-top: 1px solid #E3E9EF; padding: 22px 0"><h3 style="font-size: 17px; margin: 0 0 6px; color: #0E2133; font-weight: 600">{{c.t}}</h3><p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">{{c.d}}</p></div>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap" style="padding-bottom: 96px">
+<div style="background: #236FA1; border-radius: 24px; padding: 48px 56px; color: #fff; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div><h2 style="font-family: Sora, sans-serif; font-size: 28px; margin: 0 0 8px; font-weight: 700">Sites under development</h2><p style="font-size: 16px; color: #D6E6F3; margin: 0">Florida: 400-acre, 9-building campus · Pennsylvania: 5 to 50 MW · more in progress</p></div>
+<a href="Contact.dc.html" style="background: #fff; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 99px">Talk to Our Engineers</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3750}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+why: [
+{ n: '01', t: 'Available power', d: 'Electricity is made on site, so capacity is not limited by what the local utility can deliver.' },
+{ n: '02', t: 'Speed to occupancy', d: 'Identical 5 MW plants and 480 V equipment from multiple suppliers — no high-voltage gear to wait on.' },
+{ n: '03', t: 'Low carbon', d: 'Integral carbon capture turns exhaust into food-grade liquid CO₂ whose sales pay for the capture plant.' },
+{ n: '04', t: 'Good neighbor', d: 'Off-grid operation avoids raising utility rates for others; main equipment sits on the ground floor for low noise.' },
+{ n: '05', t: 'Low water & energy use', d: 'Recirculated cooling water and non-electric absorber cooling reduce electric demand.' },
+{ n: '06', t: 'High uptime', d: 'A network of cogen plants, UPS systems and backup generators under or beside the IT white space.' }
+],
+caps: [
+{ t: 'Strategic planning & economic analysis', d: 'Cost estimates and a clear path for greenfield construction or brownfield retrofit.' },
+{ t: 'Flexible power', d: 'Utility-connected, hybrid with on-site generation, or fully resilient natural-gas-based on-site power.' },
+{ t: 'Optimized cooling', d: 'Energy-efficient and non-electric cooling, in modular designs that scale with demand.' },
+{ t: 'Sustainability', d: 'High-efficiency cogeneration and carbon capture for lower cost and lower impact than utility power.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

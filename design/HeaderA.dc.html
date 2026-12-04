@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header (Direction A)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.dash{stroke-dasharray:6 8;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+@media (max-width:760px){.wrap{padding:0 20px}.hide-sm{display:none !important}}
+</style>
+</helmet>
+<header style="font-family: Inter, system-ui, sans-serif; width: 100%; border-bottom: 1px solid #E3E9EF; background: #fff">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px">
+<a href="Main.dc.html" style="display: flex; align-items: center"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts" style="height: 54px; width: auto"></a>
+<nav class="hide-sm" style="display: flex; gap: 22px; font-size: 14px; font-weight: 500; color: #4A5A69; flex-wrap: wrap">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6"><a href="{{l.href}}" style="{{l.style}}">{{l.label}}</a></sc-for>
+</nav>
+<div style="display: flex; align-items: center; gap: 18px">
+<a href="tel:585-272-4650" class="hide-sm" style="font-size: 14px; color: #4A5A69">585-272-4650</a>
+<a href="A-Contact.dc.html" style="background: #236FA1; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 6px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">Contact Us</a>
+</div>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","cogen","datacenters","compliance","projects","clients","stories","about","contact"],"default":"home"},"$preview":{"width":1440,"height":84}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'home';
+const L = [['services','Services','A-Services.dc.html'],['cogen','Cogeneration','A-Cogeneration.dc.html'],['datacenters','Data Centers','A-DataCenters.dc.html'],['compliance','Energy Compliance','A-Compliance.dc.html'],['projects','Projects & Clients','A-Projects.dc.html'],['about','About','A-About.dc.html'],];
+return { links: L.map(([k, label, href]) => ({ label, href, style: k === a ? 'color: #236FA1; font-weight: 600' : '' })) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy Concepts – Energy Compliance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+@media (max-width:760px){.wrap{padding:0 20px}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
+<dc-import name="Header" active="compliance" hint-size="100%,84px"></dc-import>
+
+<section style="background: #F3F7FA">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 72px">
+<div style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 16px">Energy Compliance</div>
+<h1 style="font-family: Sora, sans-serif; font-size: 52px; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 20px; color: #0E2133; font-weight: 700; max-width: 860px">Know where your building stands — and what to do next.</h1>
+<p style="font-size: 18px; line-height: 1.65; color: #4A5A69; margin: 0 0 32px; max-width: 700px">Energy audits, NYSERDA-funded studies and New York City Local Law compliance, from engineers who design the upgrades and file the reports.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<a href="#laws" style="background: #fff; border: 1px solid #C9D6E2; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #0E2133">NYC Local Laws</a>
+<a href="#assess" style="background: #fff; border: 1px solid #C9D6E2; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #0E2133">Energy Assessments</a>
+<a href="#flextech" style="background: #fff; border: 1px solid #C9D6E2; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #0E2133">NYSERDA FlexTech</a>
+<a href="#watch" style="background: #fff; border: 1px solid #C9D6E2; border-radius: 99px; padding: 10px 18px; font-size: 14px; font-weight: 500; color: #0E2133">NYC Energy Watch</a>
+</div>
+</div>
+</section>
+
+<section id="laws" class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<h2 style="font-family: Sora, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">NYC building energy laws</h2>
+<p style="font-size: 17px; color: #4A5A69; margin: 0 0 44px; max-width: 720px; line-height: 1.6">Large New York City buildings face a stack of overlapping requirements. We handle each one — and plan them together so one upgrade can satisfy several laws.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px">
+<sc-for list="{{laws}}" as="l" hint-placeholder-count="5">
+<div style="border: 1px solid #E3E9EF; border-radius: 16px; padding: 30px; background: #fff; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span style="font-family: Sora, sans-serif; font-weight: 700; font-size: 18px; color: #fff; background: #236FA1; border-radius: 10px; padding: 8px 12px">{{l.code}}</span>
+<h3 style="font-family: Sora, sans-serif; font-size: 20px; margin: 0; color: #0E2133; font-weight: 600">{{l.t}}</h3>
+</div>
+<div style="font-size: 13px; font-weight: 600; color: #236FA1">{{l.who}}</div>
+<p style="font-size: 15px; line-height: 1.65; color: #4A5A69; margin: 0">{{l.d}}</p>
+<div style="background: #F3F7FA; border-radius: 10px; padding: 14px 16px; font-size: 14px; line-height: 1.55; color: #1B2733"><span style="font-weight: 700; color: #0E2133">How we help: </span>{{l.h}}</div>
+</div>
+</sc-for>
+<a href="https://nycenergy.watch" style="border-radius: 16px; padding: 30px; background: #0E2133; color: #fff; display: flex; flex-direction: column; justify-content: space-between; gap: 20px">
+<div><div style="font-size: 13px; font-weight: 600; color: #8CC4EE; margin-bottom: 12px">Not sure which laws apply?</div><h3 style="font-family: Sora, sans-serif; font-size: 24px; line-height: 1.25; margin: 0 0 10px; font-weight: 700">Look up your building on NYC Energy Watch</h3><p style="font-size: 15px; line-height: 1.6; color: #C3D2DF; margin: 0">Free. Enter an address and see its LL97, LL84 and LL95 standing in seconds.</p></div>
+<span style="align-self: flex-start; background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 14px 22px; border-radius: 99px">Check a building ↗</span>
+</a>
+</div>
+<p style="font-size: 13px; color: #5E6E7D; margin: 24px 0 0; line-height: 1.5">Summaries for general guidance only. Each building's requirements depend on its size, use and tax lot — confirm with NYC DOB or a registered design professional.</p>
+</section>
+
+<section id="assess" style="background: #F3F7FA; padding: 96px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="font-family: Sora, sans-serif; font-size: 36px; line-height: 1.2; margin: 0 0 16px; color: #0E2133; font-weight: 700">Energy assessments that lead to projects</h2>
+<p style="font-size: 17px; line-height: 1.7; color: #4A5A69; margin: 0">Our audits aren't shelf reports. Because we also design CHP plants, central plants and electrification projects, every recommendation comes with a realistic cost, savings estimate and path to construction.</p>
+</div>
+<div style="flex: 1.3 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; align-content: start">
+<sc-for list="{{assess}}" as="a" hint-placeholder-count="6">
+<div style="background: #fff; border-radius: 12px; padding: 20px; border: 1px solid #E3E9EF"><h3 style="font-size: 16px; margin: 0 0 6px; color: #0E2133; font-weight: 600">{{a.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #4A5A69; margin: 0">{{a.d}}</p></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="flextech" class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 400px; min-width: 0">
+<div style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 14px">NYSERDA FlexTech</div>
+<h2 style="font-family: Sora, sans-serif; font-size: 36px; line-height: 1.2; margin: 0 0 16px; color: #0E2133; font-weight: 700">Let New York State share the cost of your study</h2>
+<p style="font-size: 17px; line-height: 1.7; color: #4A5A69; margin: 0 0 20px">NYSERDA's Flexible Technical Assistance (FlexTech) program cost-shares objective, site-specific energy studies for commercial, industrial, institutional and multifamily buildings — up to $500,000 per study, with additional reimbursement available when recommended measures are installed.</p>
+<p style="font-size: 17px; line-height: 1.7; color: #4A5A69; margin: 0">Eligible studies include energy efficiency, CHP and clean heating and cooling, electrification and carbon-reduction planning — the same work owners need for LL97.</p>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 18px; align-items: flex-start; border: 1px solid #E3E9EF; border-radius: 14px; padding: 20px 22px">
+<span style="flex: none; width: 40px; height: 40px; border-radius: 99px; background: #E8F0F7; color: #236FA1; font-family: Sora, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center">{{s.n}}</span>
+<div><h3 style="font-size: 16px; margin: 2px 0 4px; color: #0E2133; font-weight: 600">{{s.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #4A5A69; margin: 0">{{s.d}}</p></div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="watch" class="wrap" style="padding-bottom: 96px">
+<div style="background: #0E2133; border-radius: 24px; padding: 56px; color: #fff">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between; margin-bottom: 40px">
+<div style="flex: 1 1 520px; min-width: 0">
+<div style="font-size: 13px; font-weight: 600; color: #8CC4EE; margin-bottom: 14px">Free tool · built by Energy Concepts</div>
+<h2 style="font-family: Sora, sans-serif; font-size: 40px; line-height: 1.15; margin: 0 0 16px; font-weight: 700">NYC Energy Watch</h2>
+<p style="font-size: 17px; line-height: 1.65; color: #C3D2DF; margin: 0">Most tools cover one law at a time. NYC Energy Watch puts a building's whole compliance picture on one page — free, in seconds, for any building in the five boroughs.</p>
+</div>
+<a href="https://nycenergy.watch" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 18px 28px; border-radius: 99px; font-size: 16px">Check a building ↗</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px">
+<sc-for list="{{watch}}" as="w" hint-placeholder-count="6">
+<div style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 22px"><h3 style="font-size: 16px; margin: 0 0 6px; color: #fff; font-weight: 600">{{w.t}}</h3><p style="font-size: 14px; line-height: 1.55; color: #C3D2DF; margin: 0">{{w.d}}</p></div>
+</sc-for>
+<sc-for list="{{samples}}" as="b" hint-placeholder-count="2">
+<a href="{{b.url}}" style="display: flex; flex-direction: column; background: #fff; border-radius: 14px; overflow: hidden; color: #0E2133">
+<img src="{{b.img}}" alt="{{b.n}}" style="width: 100%; height: 118px; object-fit: cover; display: block">
+<div style="padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: #236FA1; background: #E8F0F7; border-radius: 6px; padding: 3px 8px">SAMPLE REPORT</span><span style="font-size: 18px; color: #236FA1" aria-hidden="true">↗</span></div>
+<div style="font-family: Sora, sans-serif; font-size: 17px; font-weight: 700; margin-top: 4px">{{b.n}}</div>
+<div style="font-size: 13px; color: #4A5A69">{{b.sub}}</div>
+</div>
+</a>
+</sc-for>
+</div>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+laws: [
+{ code: 'LL97', t: 'Building emissions limits', who: 'Most buildings over 25,000 gross sq ft', d: 'Sets annual greenhouse gas limits that began in 2024 and tighten in 2030 and each period after, toward net zero by 2050. Emissions over the limit carry a penalty of $268 per metric ton of CO₂e, every year.', h: 'Emissions and penalty projections, compliance pathways, decarbonization and CHP strategy, and annual reports filed by a registered design professional.' },
+{ code: 'LL87', t: 'Energy audits & retro-commissioning', who: 'Buildings over 50,000 gross sq ft · every 10 years', d: 'Requires an energy audit and retro-commissioning of base building systems, submitted as an Energy Efficiency Report. The filing year matches the last digit of the building’s tax block number.', h: 'ASHRAE-level audits, retro-commissioning of HVAC, hot water, lighting and controls, and the full EER filing.' },
+{ code: 'LL88', t: 'Lighting upgrades & submetering', who: 'Buildings over 25,000 gross sq ft', d: 'Requires lighting to meet the current NYC Energy Conservation Code and electrical submeters for large tenant spaces. The compliance deadline was January 1, 2025.', h: 'Lighting surveys, LED retrofit and controls design, submeter layouts and the compliance report — or a plan to catch up if you missed it.' },
+{ code: 'LL95', t: 'Building energy grades', who: 'Buildings covered by benchmarking', d: 'Building owners must post an energy letter grade (A to D, or F) with the ENERGY STAR score near each public entrance every year, based on benchmarking data.', h: 'Benchmarking data review, error correction and the targeted upgrades that move the score — and the grade on your door.' },
+{ code: 'LL84', t: 'Annual benchmarking', who: 'Buildings over 25,000 gross sq ft', d: 'Requires annual reporting of energy and water use through ENERGY STAR Portfolio Manager. This data drives both the LL95 grade and LL97 emissions.', h: 'Accurate annual filings and a reality check on the numbers before they turn into a grade or a penalty.' }
+],
+assess: [
+{ t: 'ASHRAE Level 1–3 audits', d: 'From a walk-through to an investment-grade analysis.' },
+{ t: 'Electrification & decarbonization', d: 'Heat pumps, heat recovery and a phased path to LL97 targets.' },
+{ t: 'Retro-commissioning', d: 'Low-cost fixes to controls, schedules and setpoints.' },
+{ t: 'Energy baselines', d: 'Utility data analysis and metering to know where energy goes.' },
+{ t: 'Measurement & verification', d: 'Proof that the savings showed up after construction.' }
+],
+steps: [
+{ n: '1', t: 'Scope the study', d: 'We define the scope and budget around your building and goals.' },
+{ n: '2', t: 'Apply to NYSERDA', d: 'We prepare the application. NYSERDA must approve it before study work begins.' },
+{ n: '3', t: 'Deliver the study', d: 'Site work, analysis and a report written to FlexTech requirements.' },
+{ n: '4', t: 'Receive the cost-share', d: 'NYSERDA pays its share once the final report is approved.' }
+],
+samples: [
+{ n: 'Rockefeller Center', sub: 'BBL 1012657501', url: 'https://nycenergy.watch/?bbl=1012657501', img: 'assets/e8113e864e4dff47ad3558f596f7ea47.jpg' },
+{ n: 'One Bryant Park', sub: 'Bank of America Tower · BBL 1009950033', url: 'https://nycenergy.watch/?bbl=1009950033', img: 'assets/ae64e6f97f2b7481b8359e06b0311cbc.jpg' }
+],
+watch: [
+{ t: 'Every law on one page', d: 'LL97 emissions, LL84 benchmarking and the LL95 grade for the same building, side by side.' },
+{ t: 'LL97 across every period', d: 'Emissions compared with the limits for each compliance period, so you see when trouble starts.' },
+{ t: 'Penalty exposure in dollars', d: 'Estimated annual penalties if nothing changes — the number owners and boards ask about first.' },
+{ t: 'Multi-year energy trends', d: 'Benchmarking history by fuel, so you can see what changed and why.' },
+{ t: 'Built on NYC Open Data', d: 'Pulled from the City’s own published filings for any building in the five boroughs.' },
+{ t: 'Free, from practicing engineers', d: 'Built by the engineers who design the fixes — so the next step is one call away.' }
+]
+};
+}
+}
+</script>
+</body>
+</html>

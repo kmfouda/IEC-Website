@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy Concepts – Homepage, Direction B</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+@media (max-width:760px){.wrap{padding:0 20px}.hide-sm{display:none !important}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #1B2733; background: #fff; width: 100%">
+
+<dc-import name="Header" active="home" hint-size="100%,84px"></dc-import>
+
+<section id="top" style="background: #F3F7FA">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 96px; padding-bottom: 96px">
+<div style="flex: 999 1 520px; min-width: 0">
+<div style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 22px">Integrated Energy Concepts Engineering, P.C.</div>
+<h1 style="font-family: Sora, sans-serif; font-size: 60px; line-height: 1.06; letter-spacing: -0.02em; margin: 0; color: #0E2133; font-weight: 700">Buildings that make their own power.</h1>
+<p style="font-size: 19px; line-height: 1.6; color: #4A5A69; margin: 26px 0 38px; max-width: 560px">Over 100 CHP plants, microgrids and MEP systems designed since 1999 — saving our clients more than $40 million every year.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap">
+<a href="Services.dc.html" style="background: #236FA1; color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 99px">Our Services</a>
+<a href="#watch" style="background: #fff; border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 16px 26px; border-radius: 99px">Check your building's LL97 →</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<img src="assets/1ece22efa77f355186ab5523a7dd21d2.jpg" alt="The Toren tower and its CHP plant" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block">
+<img src="assets/17363df6d92cae670d1d1b558bb333f4.jpg" alt="Red Hook Stores" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block; margin-top: 40px">
+<img src="assets/96b8b8141ed4f02325c3234ddc3a3f3a.jpg" alt="Wartburg Nursing Home" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block; margin-top: -40px">
+<img src="assets/7fa0634332432cfc9ae81e2c0b46b8fc.jpg" alt="Faxton St. Luke's Healthcare" style="width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 16px; display: block">
+</div>
+</div>
+</section>
+
+<section style="background: #236FA1; color: #fff">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-top: 40px; padding-bottom: 40px">
+<div><div style="font-family: Sora, sans-serif; font-size: 40px; font-weight: 700">100+</div><div style="font-size: 14px; color: #D6E6F3">CHP plants in operation</div></div>
+<div><div style="font-family: Sora, sans-serif; font-size: 40px; font-weight: 700">$40M+</div><div style="font-size: 14px; color: #D6E6F3">Client savings per year</div></div>
+<div><div style="font-family: Sora, sans-serif; font-size: 40px; font-weight: 700">24/7</div><div style="font-size: 14px; color: #D6E6F3">MicroGrid Operation Center</div></div>
+<div><div style="font-family: Sora, sans-serif; font-size: 40px; font-weight: 700">1999</div><div style="font-size: 14px; color: #D6E6F3">Rochester &amp; Brooklyn</div></div>
+</div>
+</section>
+
+<section id="services" class="wrap" style="padding-top: 110px; padding-bottom: 110px">
+<h2 style="font-family: Sora, sans-serif; font-size: 40px; margin: 0 0 14px; color: #0E2133; font-weight: 700">What we engineer</h2>
+<p style="font-size: 17px; color: #4A5A69; margin: 0 0 48px; max-width: 620px; line-height: 1.6">Alternative energy and building systems, designed together so each one makes the other work harder.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="6">
+<a href="{{s.href}}" style="display: block; border: 1px solid #E3E9EF; border-radius: 16px; padding: 30px; background: #fff">
+<div style="width: 10px; height: 10px; border-radius: 99px; background: #497BAA; margin-bottom: 20px"></div>
+<h3 style="font-family: Sora, sans-serif; font-size: 20px; margin: 0 0 10px; color: #0E2133; font-weight: 600">{{s.t}}</h3>
+<p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">{{s.d}}</p>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="projects" style="background: #F3F7FA; padding: 110px 0">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0">
+<div style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 16px">Featured · Data Centers</div>
+<h2 style="font-family: Sora, sans-serif; font-size: 40px; line-height: 1.15; margin: 0 0 18px; color: #0E2133; font-weight: 700">Plato5X: modular, off-grid power for AI</h2>
+<p style="font-size: 17px; line-height: 1.7; color: #4A5A69; margin: 0 0 28px">Identical 5 MW cogeneration plants stack from 5 to 200 MW, with up to 90% of CO₂ captured and sold as liquid CO₂. Sites in Florida and Pennsylvania are under development.</p>
+<a href="DataCenters.dc.html" style="color: #236FA1; font-weight: 600">Explore Plato5X →</a>
+</div>
+<div style="flex: 1.3 1 520px; min-width: 0; background: #fff; border-radius: 16px; padding: 16px; border: 1px solid #E3E9EF">
+<dc-import name="Plato5XDiagram" hint-size="100%,560px"></dc-import>
+</div>
+</div>
+</section>
+
+<section id="watch" class="wrap" style="padding-top: 110px; padding-bottom: 110px">
+<div style="background: #0E2133; border-radius: 24px; padding: 60px; color: #fff; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 460px; min-width: 0">
+<div style="font-size: 13px; font-weight: 600; color: #8CC4EE; margin-bottom: 14px">Free for NYC owners &amp; property managers</div>
+<h2 style="font-family: Sora, sans-serif; font-size: 40px; line-height: 1.15; margin: 0 0 16px; font-weight: 700">Is your building ready for Local Law 97?</h2>
+<p style="font-size: 17px; line-height: 1.65; color: #C3D2DF; margin: 0">NYC Energy Watch shows any building's LL97, LL84 and LL88 standing in seconds — built by the engineers at Energy Concepts.</p>
+</div>
+<a href="https://nycenergy.watch" style="background: #8CC4EE; color: #0E2133; font-weight: 700; padding: 18px 28px; border-radius: 99px; font-size: 16px">Open NYC Energy Watch ↗</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3500}}'>
+class Component extends DCLogic {
+renderVals() {
+const svc = [
+{ t: 'Cogeneration (CHP)', d: 'On-site power, heat and cooling plants — from feasibility study to 24/7 automated operation.', href: 'Cogeneration.dc.html' },
+{ t: 'MEP Design', d: 'Mechanical, HVAC, electrical and plumbing design for hospitals, schools, high-rises and industry.' },
+{ t: 'Microgrids', d: 'Grids that keep running through outages, supported by our MicroGrid Operation Center.' },
+{ t: 'Data Centers', d: 'Utility-integrated or fully on-site power with efficient, non-electric cooling.', href: 'DataCenters.dc.html' },
+{ t: 'Energy Compliance', d: 'Energy audits, NYSERDA FlexTech studies and LL97, LL87, LL88 and LL95 compliance.', href: 'Compliance.dc.html' },
+{ t: 'High Voltage & Arc Flash', d: '4,160 V to 34.5 kV distribution, power quality and arc-flash studies.' }
+];
+return { services: svc.map((x) => ({ ...x, href: x.href || 'Projects.dc.html' })) };
+}
+}
+</script>
+</body>
+</html>
