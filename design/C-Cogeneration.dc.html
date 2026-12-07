@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy Concepts (C) | Cogeneration (CHP)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:24px}
+body{margin:0;background:#F3F7FA}
+a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+.dash{stroke-dasharray:6 8;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+@media (max-width:760px){.wrap{padding:0 20px}}
+
+.lbl{font-family:IBM Plex Mono,monospace !important;text-transform:uppercase;letter-spacing:0.1em;font-size:12px !important;font-weight:500 !important;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:9px;height:9px;background:#4A90C8;flex:0 0 auto}
+.grid-paper{background-image:linear-gradient(rgba(14,33,51,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,33,51,0.07) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.grid-ink{background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{letter-spacing:-0.02em}
+@media (max-width:760px){h1{font-size:44px !important;line-height:1.04 !important}}
+a[style*="background: #236FA1"]:hover{background:#1A5680 !important;color:#fff !important}
+</style>
+</helmet>
+<div style="font-family: IBM Plex Sans, system-ui, sans-serif; color: #0E2133; background: #F3F7FA; width: 100%">
+<dc-import name="HeaderC" active="cogen" hint-size="100%,84px"></dc-import>
+
+<section class="grid-paper" style="background-color: #E8EFF5">
+<div class="wrap" style="padding-top: 88px; padding-bottom: 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1.3 1 520px; min-width: 0">
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 16px">Cogeneration (CHP)</div>
+<h1 style="font-family: Space Grotesk, sans-serif; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 20px; color: #0E2133; font-weight: 700">One fuel. Power and heat. Almost nothing wasted.</h1>
+<p style="font-size: 18px; line-height: 1.65; color: #4A5A69; margin: 0 0 34px; max-width: 620px">A combined heat and power plant makes electricity on site and puts the engine's heat to work for hot water, heating and even cooling. We have designed more than 100 of them, running 24/7 in hospitals, co-ops, schools and factories.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap">
+<a href="C-Contact.dc.html" style="background: #236FA1; color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 2px">Request a CHP Feasibility Review</a>
+<a href="#how" style="background: #FFFFFF; border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 16px 26px; border-radius: 2px">How CHP works</a>
+<a href="https://claude.ai/artifact/N8LaQrpbFFv6dqrUTmo6hw" style="background: #FFFFFF; border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; padding: 16px 26px; border-radius: 2px">Savings Calculator ↗</a>
+</div>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; background: #FFFFFF; border: 1px solid #DDE6EE; border-radius: 2px; padding: 32px">
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #4A5A69; margin-bottom: 18px">Total system efficiency</div>
+<div style="display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap">
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 72px; font-weight: 700; color: #236FA1; line-height: 1">80%</div><div style="font-size: 14px; color: #0E2133; font-weight: 600; margin-top: 6px">CHP plant</div></div>
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700; color: #9AA9B8; line-height: 1">52%</div><div style="font-size: 14px; color: #4A5A69; font-weight: 600; margin-top: 6px">Grid power + boiler</div></div>
+</div>
+<p style="font-size: 13px; line-height: 1.55; color: #5E6E7D; margin: 22px 0 0">U.S. EPA example of a 1 MW natural-gas engine CHP system delivering the same electricity and heat as the grid plus an on-site boiler.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Same energy delivered. A third less fuel.</h2>
+<p style="font-size: 17px; color: #4A5A69; margin: 0 0 44px; max-width: 720px; line-height: 1.6">Most power plants throw their heat away, and more is lost on the wires. CHP makes power where it's used and keeps the heat.</p>
+<div style="display: flex; flex-direction: column; gap: 30px">
+<div>
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px"><span style="font-weight: 700; color: #0E2133">Conventional: grid electricity + on-site boiler</span><span style="font-size: 14px; color: #4A5A69">155 units of fuel in</span></div>
+<div style="display: flex; height: 48px; border-radius: 2px; overflow: hidden; font-size: 13px; font-weight: 600">
+<div style="width: 51.6%; background: #0E2133; color: #fff; display: flex; align-items: center; padding-left: 14px">80 useful energy</div>
+<div style="width: 48.4%; background: repeating-linear-gradient(45deg, #DDE6EE 0 8px, #E8EFF5 8px 16px); color: #4A5A69; display: flex; align-items: center; padding-left: 14px">75 lost as waste heat &amp; line losses</div>
+</div>
+</div>
+<div>
+<div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px"><span style="font-weight: 700; color: #0E2133">Combined heat and power</span><span style="font-size: 14px; color: #4A5A69">100 units of fuel in</span></div>
+<div style="display: flex; width: 64.5%; min-width: 280px; height: 48px; border-radius: 2px; overflow: hidden; font-size: 13px; font-weight: 600">
+<div style="width: 80%; background: #0E2133; color: #fff; display: flex; align-items: center; padding-left: 14px">80 useful energy</div>
+<div style="width: 20%; background: repeating-linear-gradient(45deg, #DDE6EE 0 8px, #E8EFF5 8px 16px); color: #4A5A69; display: flex; align-items: center; justify-content: center">20</div>
+</div>
+</div>
+</div>
+<p style="font-size: 13px; color: #5E6E7D; margin: 22px 0 0">Bar lengths drawn to scale. Source: U.S. EPA CHP Partnership.</p>
+</section>
+
+<section id="calculator" class="wrap" style="padding-bottom: 96px">
+<div style="background: #0E2133; border-radius: 2px; padding: 48px 56px; color: #fff; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 520px; min-width: 0">
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #B8F23A; margin-bottom: 14px">Free tool · CHP Savings Calculator</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 36px; line-height: 1.15; margin: 0 0 14px; font-weight: 700">What would a CHP plant save you every hour?</h2>
+<p style="font-size: 17px; line-height: 1.65; color: #C3D2DF; margin: 0 0 22px">Enter a plant size and see the hourly, yearly and per-week-offline value, with live diagrams of where every dollar goes. Change the electric and gas rates to match your building, then print a two-page PDF.</p>
+<div style="display: flex; gap: 28px; flex-wrap: wrap">
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 30px; font-weight: 700; color: #B8F23A">$19.86/hr</div><div style="font-size: 13px; color: #C3D2DF">saved per 100 kW at default commercial rates</div></div>
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 30px; font-weight: 700">$158,860</div><div style="font-size: 13px; color: #C3D2DF">per year, running 8,000 hours</div></div>
+</div>
+</div>
+<a href="https://claude.ai/artifact/N8LaQrpbFFv6dqrUTmo6hw" style="background: #B8F23A; color: #0E2133; font-weight: 700; padding: 18px 28px; border-radius: 2px; font-size: 16px">Open the Calculator ↗</a>
+</div>
+</section>
+
+<section id="how" style="background: #E8EFF5; padding: 96px 0">
+<div class="wrap">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">How a CHP plant works</h2>
+<p style="font-size: 17px; color: #4A5A69; margin: 0 0 40px; max-width: 720px; line-height: 1.6">An engine or turbine turns a generator. Heat from the engine and its exhaust is recovered for the building, and an absorption chiller can turn that heat into cooling.</p>
+<div style="background: #FFFFFF; border: 1px solid #DDE6EE; border-radius: 2px; padding: 28px">
+<svg viewBox="0 0 1100 300" style="width: 100%; height: auto; display: block" role="img" aria-label="Fuel feeds an engine-generator; electricity goes to the building, recovered heat goes to hot water and heating, and through an absorption chiller to cooling">
+<g fill="none" stroke-width="3">
+<path class="dash" d="M190 150 H300" stroke="#2E9E6A"/>
+<path class="dash" d="M500 110 H620 V60 H760" stroke="#236FA1"/>
+<path class="dash" d="M500 190 H620 V240 H760" stroke="#E8892B"/>
+<path class="dash" d="M620 190 V150 H760" stroke="#E8892B"/>
+<path class="dash" d="M900 240 H960" stroke="#3B8FD9"/>
+</g>
+<g font-family="IBM Plex Sans, sans-serif" text-anchor="middle">
+<rect x="30" y="100" width="160" height="100" rx="14" fill="#fff" stroke="#BFE3CC" stroke-width="1.5"/>
+<path d="M110 152 c-10 -4 -9 -18 0 -32 c2 10 10 14 8 24 c-1 5 -4 8 -8 8 z" fill="#F2A33A"/>
+<text x="110" y="182" font-size="14" font-weight="700" fill="#0E2133">Fuel</text>
+<rect x="300" y="70" width="200" height="160" rx="16" fill="#E6F5EC" stroke="#2E9E6A" stroke-width="2"/>
+<circle cx="400" cy="132" r="30" fill="#fff" stroke="#2E9E6A" stroke-width="3"/>
+<path d="M382 132 q9 -18 18 0 t18 0" stroke="#2E9E6A" stroke-width="3" fill="none" stroke-linecap="round"/>
+<text x="400" y="190" font-size="15" font-weight="700" fill="#0E2133">Engine-generator</text>
+<text x="400" y="210" font-size="12" font-weight="500" fill="#4A5A69">+ heat recovery</text>
+<text x="560" y="98" font-size="12" font-weight="600" fill="#236FA1">Electricity</text>
+<text x="560" y="214" font-size="12" font-weight="600" fill="#B5651D">Recovered heat</text>
+<rect x="760" y="30" width="140" height="60" rx="12" fill="#fff" stroke="#DDE6EE"/><text x="830" y="66" font-size="14" font-weight="700" fill="#0E2133">Building power</text>
+<rect x="760" y="120" width="140" height="60" rx="12" fill="#fff" stroke="#F3CFA5"/><text x="830" y="156" font-size="14" font-weight="700" fill="#0E2133">Heat &amp; hot water</text>
+<rect x="760" y="210" width="140" height="60" rx="12" fill="#fff" stroke="#BFDDF5"/><text x="830" y="238" font-size="13" font-weight="700" fill="#0E2133">Absorption</text><text x="830" y="256" font-size="13" font-weight="700" fill="#0E2133">chiller</text>
+<rect x="960" y="210" width="110" height="60" rx="12" fill="#E3F2FC" stroke="#3B8FD9"/><text x="1015" y="246" font-size="14" font-weight="700" fill="#1D5F95">Cooling</text>
+</g>
+</svg>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 44px; color: #0E2133; font-weight: 700">Why owners choose CHP</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<sc-for list="{{benefits}}" as="b" hint-placeholder-count="4">
+<div style="border: 1px solid #DDE6EE; border-radius: 2px; padding: 28px">
+<div style="width: 44px; height: 44px; border-radius: 50%; background: #E8F0F7; color: #236FA1; font-family: Space Grotesk, sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 18px">{{b.n}}</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 19px; margin: 0 0 10px; color: #0E2133; font-weight: 600">{{b.t}}</h3>
+<p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">{{b.d}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #0E2133; color: #fff">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; padding-top: 56px; padding-bottom: 56px">
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700">100+</div><div style="font-size: 14px; color: #D6E6F3">On-site power generation plants designed and operating</div></div>
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700">$60M+</div><div style="font-size: 14px; color: #D6E6F3">Saved by our clients every year</div></div>
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700">Since 1994</div><div style="font-size: 14px; color: #D6E6F3">Clifton Springs Hospital plant, still running 24/7. Designed by William Cristofaro, PE</div></div>
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700; white-space: nowrap">30 kW–1.3 MW<span style="font-size: 28px">+</span></div><div style="font-size: 14px; color: #D6E6F3">Microturbines to multi-engine plants</div></div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">Is your building a good fit?</h2>
+<p style="font-size: 17px; color: #4A5A69; margin: 0 0 40px; max-width: 720px; line-height: 1.6">CHP pays off best where electricity and heat are both needed many hours a year. These are the buildings we know best.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px">
+<sc-for list="{{fits}}" as="f" hint-placeholder-count="6">
+<div style="display: flex; gap: 16px; align-items: center; border: 1px solid #DDE6EE; border-radius: 2px; padding: 14px; background: #FFFFFF">
+<sc-if value="{{f.img}}" hint-placeholder-val="{{ true }}"><img src="{{f.img}}" alt="{{f.p}}" style="width: 92px; height: 92px; border-radius: 50%; object-fit: cover; flex: none"></sc-if>
+<sc-if value="{{f.noimg}}" hint-placeholder-val="{{ false }}"><div style="width: 92px; height: 92px; border-radius: 50%; background: #E8F0F7; flex: none; display: flex; align-items: center; justify-content: center; font-family: Space Grotesk, sans-serif; font-weight: 700; font-size: 15px; color: #497BAA; text-align: center">{{f.kw}}</div></sc-if>
+<div><h3 style="font-family: Space Grotesk, sans-serif; font-size: 17px; margin: 0 0 4px; color: #0E2133; font-weight: 600">{{f.t}}</h3><p style="font-size: 14px; line-height: 1.5; color: #4A5A69; margin: 0">{{f.d}}</p><div style="font-size: 13px; font-weight: 600; color: #236FA1; margin-top: 6px">{{f.p}}</div></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #E8EFF5; padding: 96px 0">
+<div class="wrap">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 44px; color: #0E2133; font-weight: 700">From first study to 24/7 operation</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="6">
+<div style="background: #FFFFFF; border-radius: 2px; padding: 22px; border: 1px solid #DDE6EE; border-top: 4px solid #236FA1">
+<div style="font-family: Space Grotesk, sans-serif; font-size: 13px; font-weight: 700; color: #497BAA; margin-bottom: 10px">STEP {{s.n}}</div>
+<h3 style="font-size: 16px; margin: 0 0 6px; color: #0E2133; font-weight: 700">{{s.t}}</h3>
+<p style="font-size: 14px; line-height: 1.55; color: #4A5A69; margin: 0">{{s.d}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 320px; min-width: 0">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 36px; line-height: 1.2; margin: 0 0 14px; color: #0E2133; font-weight: 700">Common questions</h2>
+<p style="font-size: 16px; line-height: 1.6; color: #4A5A69; margin: 0">Don't see yours? <a href="C-Contact.dc.html" style="color: #236FA1; font-weight: 600">Ask an engineer →</a></p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: flex; flex-direction: column">
+<sc-for list="{{faqs}}" as="q" hint-placeholder-count="5">
+<div style="border-bottom: 1px solid #DDE6EE">
+<button type="button" data-faq="1" onClick="{{q.toggle}}" aria-expanded="{{q.open}}" style="width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 16px; background: none; border: 0; padding: 22px 0; font: 600 17px IBM Plex Sans, sans-serif; color: #0E2133; text-align: left; cursor: pointer; min-height: 44px">{{q.q}}<span data-faq-sign="1" style="font-size: 22px; color: #236FA1; flex: none">{{q.sign}}</span></button>
+<p data-faq-a="1" style="font-size: 15px; line-height: 1.7; color: #4A5A69; margin: 0 0 22px; max-width: 720px; display: {{q.disp}}">{{q.a}}</p>
+</div>
+</sc-for>
+</div>
+</section>
+
+<dc-import name="FooterC" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5400}}'>
+class Component extends DCLogic {
+renderVals() {
+const open = (this.state && this.state.open != null) ? this.state.open : 0;
+const faqs = [
+{ q: 'How long does a CHP plant last?', a: 'As long as it is properly maintained. The plant at Clifton Springs Hospital was first commissioned in 1994 and has run continuously, 24/7, ever since.' },
+{ q: 'Is my building a good fit?', a: 'The best candidates use electricity and heat (or cooling) together for many hours of the year: hospitals, nursing homes, multifamily buildings, campuses, pools and rinks, and industrial processes. A feasibility study compares your actual utility bills against a CHP plant sized to your loads.' },
+{ q: 'Will it keep running during a blackout?', a: 'It can. Designed with the right controls and switchgear, a CHP plant can disconnect from the grid and carry critical loads as part of a microgrid. We design that capability in from the start when resilience matters.' },
+{ q: 'Are there incentives for CHP?', a: 'Fewer than there used to be. NYSERDA closed its dedicated CHP incentive program in 2019, so today most plants are justified on their energy savings alone. Our feasibility study is built around that: real utility bills, real rates, and an honest payback.' },
+{ q: 'What does Energy Concepts actually do?', a: 'We are the engineers of record: feasibility and economics, full design of the plant and its integration with your boilers, chillers and electrical system, bidding and equipment selection, construction administration and commissioning, plus ongoing support from our MicroGrid Operation Center.' }
+];
+return {
+benefits: [
+{ n: '$', t: 'Lower energy costs', d: 'Making power on site and reusing its heat cuts the combined cost of electricity and heating fuel.' },
+{ n: '24/7', t: 'Reliability & resilience', d: 'Plants run around the clock and, with microgrid controls, can keep critical loads on when the grid goes down.' },
+{ n: 'CO₂', t: 'Lower total emissions', d: 'Using less fuel for the same energy means fewer emissions than separate grid power and an on-site boiler.' },
+{ n: '+', t: 'Infrastructure renewal', d: 'Pair CHP with boiler and chiller replacements so the savings help pay for the whole upgrade.' }
+],
+fits: [
+{ img: 'assets/7fa0634332432cfc9ae81e2c0b46b8fc.jpg', t: 'Hospitals & nursing homes', d: 'Highest energy use per square foot and a steady 24/7 load.', p: "Faxton St. Luke's · Wartburg" },
+{ img: 'assets/8bfac87e4923587ddf77fe72b68c6e45.jpg', t: 'Co-ops, condos & multifamily', d: 'Year-round hot water and heating; savings can fund central plant upgrades.', p: 'The Toren · The Americana · The Brevoort' },
+{ img: '', kw: '1.3 MW', t: 'Schools & campuses', d: 'Long hours and campus-wide heating loads make CHP a strong fit.', p: 'Fonda-Fultonville · Hudson Valley CC' },
+{ img: '', kw: '25 × 30 kW', t: 'Industrial & food processing', d: 'Process heat and long operating hours in high-cost NYC power.', p: 'Harbec Plastics · 4C Foods · Arrow Linen' },
+{ img: 'assets/17363df6d92cae670d1d1b558bb333f4.jpg', t: 'Commercial & mixed-use', d: 'Developers can bill tenants for power, heat and cooling.', p: 'Red Hook Stores' },
+{ img: '', kw: 'Rinks', t: 'Recreation, pools & ice rinks', d: 'Simultaneous heating and refrigeration loads are an ideal match.', p: 'Great Neck Park · City Ice Pavilion' }
+].map((f) => ({ ...f, noimg: !f.img })),
+steps: [
+{ n: '1', t: 'Feasibility', d: 'Load analysis and economics from your real utility data.' },
+{ n: '2', t: 'Permits & interconnection', d: 'Air permits, DOB filings and utility interconnection, handled for you.' },
+{ n: '3', t: 'Design', d: 'Plant, heat recovery and electrical integration drawings.' },
+{ n: '4', t: 'Bidding & equipment', d: 'Engines, turbines or fuel cells selected and bid.' },
+{ n: '5', t: 'Construction', d: 'Construction administration through installation.' },
+{ n: '6', t: 'Commissioning & support', d: 'Start-up, testing and 24/7 monitoring from our Operation Center.' }
+],
+faqs: faqs.map((f, i) => ({ ...f, open: i === open, sign: i === open ? '−' : '+', disp: i === open ? 'block' : 'none', toggle: () => this.setState({ open: i === open ? -1 : i }) }))
+};
+}
+}
+</script>
+</body>
+</html>

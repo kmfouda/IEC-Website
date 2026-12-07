@@ -194,6 +194,95 @@
    "w": 1200,
    "h": 720,
    "title": "Component \u00b7 Plato5X diagram"
+  },
+  "C-Home.dc.html": {
+   "x": 0,
+   "y": 21040,
+   "w": 1440,
+   "h": 3500,
+   "title": "Home \u00b7 Direction C",
+   "expand": "fill"
+  },
+  "C-Services.dc.html": {
+   "x": 1520,
+   "y": 21040,
+   "w": 1440,
+   "h": 4150,
+   "title": "Services \u00b7 C",
+   "expand": "fill"
+  },
+  "C-Cogeneration.dc.html": {
+   "x": 3040,
+   "y": 21040,
+   "w": 1440,
+   "h": 5400,
+   "title": "Cogeneration (CHP) \u00b7 C",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "C-DataCenters.dc.html": {
+   "x": 4560,
+   "y": 21040,
+   "w": 1440,
+   "h": 3750,
+   "title": "Data Centers & Plato5X \u00b7 C",
+   "expand": "fill"
+  },
+  "C-Compliance.dc.html": {
+   "x": 6080,
+   "y": 21040,
+   "w": 1440,
+   "h": 4200,
+   "title": "Energy Compliance \u00b7 C",
+   "expand": "fill"
+  },
+  "C-Projects.dc.html": {
+   "x": 7600,
+   "y": 21040,
+   "w": 1440,
+   "h": 6650,
+   "title": "Projects & Clients \u00b7 C",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "C-Stories.dc.html": {
+   "x": 9120,
+   "y": 21040,
+   "w": 1440,
+   "h": 2100,
+   "title": "Client Stories \u00b7 C",
+   "expand": "fill"
+  },
+  "C-About.dc.html": {
+   "x": 10640,
+   "y": 21040,
+   "w": 1440,
+   "h": 2750,
+   "title": "About & Team \u00b7 C",
+   "expand": "fill"
+  },
+  "C-Contact.dc.html": {
+   "x": 12160,
+   "y": 21040,
+   "w": 1440,
+   "h": 1450,
+   "title": "Contact \u00b7 C",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "HeaderC.dc.html": {
+   "x": 13680,
+   "y": 21040,
+   "w": 1440,
+   "h": 116,
+   "title": "Component \u00b7 Header (C)"
+  },
+  "FooterC.dc.html": {
+   "x": 13680,
+   "y": 21276,
+   "w": 1440,
+   "h": 560,
+   "title": "Component \u00b7 Footer (C)"
   }
  },
  "order": [
@@ -219,7 +308,18 @@
   "A-Cogeneration.dc.html",
   "Compliance.dc.html",
   "A-Compliance.dc.html",
-  "Plato5XDiagram.dc.html"
+  "Plato5XDiagram.dc.html",
+  "C-Home.dc.html",
+  "C-Services.dc.html",
+  "C-Cogeneration.dc.html",
+  "C-DataCenters.dc.html",
+  "C-Compliance.dc.html",
+  "C-Projects.dc.html",
+  "C-Stories.dc.html",
+  "C-About.dc.html",
+  "C-Contact.dc.html",
+  "HeaderC.dc.html",
+  "FooterC.dc.html"
  ],
  "notes": {
   "t1": {

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site header</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:24px}
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.hnav a:hover{color:#236FA1}
+.hcta:hover{background:#236FA1 !important}
+@media (max-width:760px){.hstrip-r{display:none !important}.hnav{gap:6px 16px !important}.hnav a{padding:6px 0 !important;box-shadow:none !important}}
+</style>
+</helmet>
+<header style="font-family: IBM Plex Sans, system-ui, sans-serif; width: 100%">
+<div style="background: #0E2133; color: #C3D2DF; font-family: IBM Plex Mono, monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase">
+<div style="max-width: 1240px; margin: 0 auto; padding: 9px 40px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<span><span style="color: #4A90C8">■</span>&nbsp; Integrated Energy Concepts Engineering, P.C.</span>
+<span class="hstrip-r">Rochester · Brooklyn · Since 1999</span>
+</div>
+</div>
+<div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
+<a href="C-Home.dc.html"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
+<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="6">
+<a href="{{l.href}}" style="{{l.style}}"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">{{l.n}}</span>{{l.label}}</a>
+</sc-for>
+</nav>
+<a class="hcta" href="C-Contact.dc.html" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","cogen","datacenters","compliance","projects","calc","clients","stories","about","contact"],"default":"home"},"$preview":{"width":1440,"height":116}}'>
+class Component extends DCLogic {
+renderVals() {
+const a = this.props.active ?? 'home';
+const L = [
+['services', 'Services', 'C-Services.dc.html'],
+['cogen', 'Cogeneration', 'C-Cogeneration.dc.html'],
+['datacenters', 'Data Centers', 'C-DataCenters.dc.html'],
+['compliance', 'Energy Compliance', 'C-Compliance.dc.html'],
+['projects', 'Projects & Clients', 'C-Projects.dc.html'],
+['about', 'About', 'C-About.dc.html'],
+];
+return { links: L.map(([k, label, href], i) => ({ label, href, n: '0' + (i + 1), style: k === a ? 'color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px' : 'padding: 29px 0' })) };
+}
+}
+</script>
+</body>
+</html>

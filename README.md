@@ -19,9 +19,13 @@ Source files for the Integrated Energy Concepts Engineering, P.C. website redesi
 - Design canvas: https://claude.ai/artifact/F3fLen9LpyRSwMPmEJsbCo
 - CHP Savings Calculator: https://claude.ai/artifact/N8LaQrpbFFv6dqrUTmo6hw
 
+## Direction C
+
+Direction C (`C-*.dc.html`, `HeaderC.dc.html`, `FooterC.dc.html`) uses Direction B's drafting-table layout with Direction A's brand blues.
+
 ## Netlify test site
 
-`public/` is the ready-to-host version of the site, and `netlify.toml` tells Netlify to publish it as-is (no build step). `public/index.html` is a landing page that links to `direction-a.html` and `direction-b.html`. Images and the Plato5X deck load from `public/assets/`. The test site is marked `noindex` so search engines skip it.
+`public/` is the ready-to-host version of the site, and `netlify.toml` tells Netlify to publish it as-is (no build step). `public/index.html` is a landing page that links to `direction-a.html`, `direction-b.html` and `direction-c.html`. Images and the Plato5X deck load from `public/assets/`. The test site is marked `noindex` so search engines skip it.
 
 ## Shareable previews
 
