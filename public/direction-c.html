@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Energy Concepts Website · Direction C (preview)</title>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Energy Concepts Website · Direction C (preview)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
@@ -15,6 +15,22 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 .grid-paper{background-image:linear-gradient(rgba(14,33,51,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,33,51,0.07) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
 .grid-ink{background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:32px 32px}
 h1,h2,h3{letter-spacing:-0.02em}
+.dash{stroke-dasharray:6 8;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+.dash2{stroke-dasharray:6 8;animation:flow2 6s ease-in-out infinite alternate}
+@keyframes flow2{from{stroke-dashoffset:0}to{stroke-dashoffset:-140}}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(1)}42%{transform:scale(1.12)}70%{transform:scale(1)}100%{transform:scale(1)}}
+.beat-ring{transform-box:fill-box;transform-origin:center;animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.55}14%{opacity:.55}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion: reduce){.beat,.beat-ring,.dash,.dash2{animation:none}.beat-ring{opacity:0}}
+.mg-a,.mg-b{opacity:0;animation:mga 12s linear infinite}
+.mg-b{animation-name:mgb}
+@keyframes mga{0%{opacity:0}8%{opacity:1}42%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes mgb{0%{opacity:0}50%{opacity:0}58%{opacity:1}92%{opacity:1}100%{opacity:0}}
+.dash2.batt{animation-delay:-6s}
+@media (prefers-reduced-motion: reduce){.mg-a,.mg-b{animation:none;opacity:0}}
+
 @media (max-width:760px){h1{font-size:44px !important;line-height:1.04 !important}}
 a[style*="background: #236FA1"]:hover{background:#1A5680 !important;color:#fff !important}
 html{scroll-behavior:smooth}
@@ -123,10 +139,13 @@ body{margin:0}
 .pg[hidden]{display:none}
 </style>
 <script>
-function route(){var h=location.hash||'#p-home';var pg=document.getElementById(h.slice(1));
-if(pg&&pg.classList.contains('pg')){document.querySelectorAll('.pg').forEach(function(s){s.hidden=s!==pg});window.scrollTo({top:0,left:0,behavior:'instant'});if(pg.id==='p-calculator')fitCalc();return;}
+var DEFAULT_PG='#p-home';
+function goSim(n){var f=document.getElementById('mg-frame');try{var s=f&&f.contentDocument&&f.contentDocument.getElementById('sim');if(s&&f.offsetHeight>900){var hd=document.querySelector('header');var off=(hd&&getComputedStyle(hd).position.match(/sticky|fixed/))?hd.offsetHeight+16:16;window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY+s.getBoundingClientRect().top-off,behavior:'smooth'});return;}}catch(e){}if(n<40)setTimeout(function(){goSim(n+1)},150);}
+function route(){var h=location.hash||DEFAULT_PG;var wantSim=(h==='#p-microgrid-sim'||h==='#sim');if(wantSim)h='#p-microgrid';var pg=document.getElementById(h.slice(1));if(wantSim&&pg){document.querySelectorAll('.pg').forEach(function(s){s.hidden=s!==pg});fitCalc();goSim(0);return;}
+if(pg&&pg.classList.contains('pg')){document.querySelectorAll('.pg').forEach(function(s){s.hidden=s!==pg});window.scrollTo({top:0,left:0,behavior:'instant'});if(pg.id==='p-calculator'||pg.id==='p-microgrid')fitCalc();return;}
 var cur=document.querySelector('.pg:not([hidden])');var t=cur&&cur.querySelector('[id="'+h.slice(1)+'"]');if(t)t.scrollIntoView({behavior:'smooth'});}
-function fitCalc(){var f=document.getElementById('calc-frame');try{var d=f.contentDocument;if(d&&d.documentElement){var b=d.body,cs=d.defaultView.getComputedStyle(b);var hh=Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))+8;if(hh>200&&Math.abs((parseFloat(f.style.height)||0)-hh)>2)f.style.height=hh+'px';}}catch(e){}}
+function fitCalc(){['calc-frame','mg-frame'].forEach(fitOne);}
+function fitOne(id){var f=document.getElementById(id);if(!f||!f.offsetParent)return;try{var d=f.contentDocument;if(d&&d.documentElement){var b=d.body,cs=d.defaultView.getComputedStyle(b);var hh=Math.ceil(b.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom))+8;if(hh>200&&Math.abs((parseFloat(f.style.height)||0)-hh)>2)f.style.height=hh+'px';}}catch(e){}}
 document.addEventListener('click',function(e){
  var t=e.target;if(!t.closest)return;
  var dk=t.closest('[data-deck]');
@@ -155,7 +174,7 @@ document.addEventListener('click',function(e){
  var sd=t.closest('[data-send]');
  if(sd){sd.textContent='Thank you — message received (preview only)';sd.disabled=true;sd.style.background='#2E9E6A';return;}
 });
-window.addEventListener('hashchange',route);document.addEventListener('DOMContentLoaded',function(){var y=new Date().getFullYear();document.querySelectorAll('[data-since]').forEach(function(e){var s=+e.getAttribute('data-since');if(s)e.textContent=String(y-s);});});document.addEventListener('DOMContentLoaded',function(){route();var f=document.getElementById('calc-frame');if(f){f.addEventListener('load',fitCalc);setInterval(function(){if(!document.getElementById('p-calculator').hidden)fitCalc()},800);}});
+window.addEventListener('hashchange',route);document.addEventListener('DOMContentLoaded',function(){var y=new Date().getFullYear();document.querySelectorAll('[data-since]').forEach(function(e){var s=+e.getAttribute('data-since');if(s)e.textContent=String(y-s);});});document.addEventListener('DOMContentLoaded',function(){route();var f=document.getElementById('calc-frame');if(f){f.addEventListener('load',fitCalc);setInterval(fitCalc,800);}});
 </script></head><body><section class="pg" id="p-home">
 
 <div style="font-family: IBM Plex Sans, system-ui, sans-serif; color: #0E2133; background: #F3F7FA; width: 100%">
@@ -172,22 +191,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -231,6 +252,56 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 
 <div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Founded</div><div style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600">1999</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">Rochester &amp; Brooklyn, New York</div></div>
 
+</div>
+</section>
+
+<section id="microgrid" style="border-bottom: 1px solid #0E2133">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: 56px; align-items: center; padding-top: 88px; padding-bottom: 88px">
+<div style="flex: 1 1 380px; min-width: 0">
+<div class="lbl" style="font-size: 13px; color: #236FA1; margin-bottom: 20px">How a microgrid works</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 40px; line-height: 1.08; letter-spacing: -0.03em; margin: 0 0 18px; color: #0E2133; font-weight: 600">Power from every direction, under one controller.</h2>
+<p style="font-size: 17px; line-height: 1.65; color: #4A5A69; margin: 0 0 28px">A microgrid ties on-site CHP, solar, batteries and the utility grid together. The controller decides, second by second, where the building's power comes from, and keeps it running when the grid goes down. Our MicroGrid Operation Center watches every plant 24/7.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #0E2133; font-family: IBM Plex Mono, monospace; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5A69; background: #FFFFFF">
+<div style="padding: 12px 14px; border-right: 1px solid #DDE6EE; display: flex; align-items: center; gap: 10px"><span style="width: 26px; border-top: 2px dashed #236FA1"></span>Electricity</div>
+<div style="padding: 12px 14px; display: flex; align-items: center; gap: 10px"><span style="width: 26px; border-top: 2px dashed #E8892B"></span>Recovered heat</div>
+</div>
+<a href="#p-microgrid-sim" style="display: inline-flex; margin-top: 22px; background: #236FA1; color: #fff; font-weight: 600; padding: 14px 22px; border-radius: 2px">Try the microgrid simulator →</a>
+</div>
+<div style="flex: 1 1 460px; min-width: 0">
+<div style="position: relative; border: 1px solid #0E2133; background: #FFFFFF; padding: 12px; max-width: 450px; margin: 0 auto">
+<div style="display: flex; justify-content: space-between; font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7A88; padding: 0 2px 10px"><span>Fig. 02</span><span>Microgrid · one-line concept</span></div>
+<svg viewBox="0 0 480 440" style="width: 100%; height: auto; display: block" role="img" aria-label="Microgrid diagram: natural gas fuels a CHP engine; solar panels, battery storage, a CHP engine and the utility grid connect to a microgrid controller that powers the building; power is imported from or exported to the grid, and the battery charges or discharges, and recovered heat from the CHP engine heats and cools the building">
+<defs><linearGradient id="mgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FAFF"></stop><stop offset="1" stop-color="#DDEEFB"></stop></linearGradient></defs>
+<rect x="0" y="0" width="480" height="440" rx="2" fill="url(#mgbg)" stroke="#CFE2F3"></rect>
+<g fill="none" stroke-width="2.5">
+<path class="dash" d="M130 68 H222 V188" stroke="#497BAA"></path><path class="dash2" d="M350 68 H258 V188" stroke="#497BAA"></path><path class="dash2 batt" d="M130 220 H206" stroke="#497BAA"></path><path class="dash" d="M274 220 H350" stroke="#497BAA"></path><path class="dash" d="M130 362 H186 V236 H212" stroke="#497BAA"></path><path class="dash" d="M130 398 H405 V264" stroke="#E8892B"></path>
+</g>
+<g class="ng"><rect x="30" y="281" width="90" height="26" rx="13" fill="#fff" stroke="#D5E3F0"></rect><path d="M46 300 c-5 -3 -5 -9 0 -13 c0 4 3 5 4 4 c1 -3 0 -6 -2 -8 c6 2 9 8 6 13 c-1 3 -4 4 -8 4 z" fill="#F2A33A"></path><text x="88" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0E2133">Natural Gas</text></g>
+<path class="dash" d="M75 307 V328" fill="none" stroke="#6F8498" stroke-width="2.5"></path>
+<g font-family="Inter, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">
+<text class="mg-a" x="304" y="58" fill="#236FA1">Import</text><text class="mg-b" x="304" y="58" fill="#2E9E6A">Export</text>
+<text class="mg-a" x="163" y="208" fill="#2E9E6A">Charging</text><text class="mg-b" x="163" y="208" fill="#236FA1">Discharging</text>
+</g>
+<text x="300" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#B5651D">Heating &amp; Cooling</text>
+<g><rect x="20" y="24" width="110" height="88" rx="14" fill="#fff" stroke="#D5E3F0"></rect><circle cx="97" cy="42" r="6" fill="#F2A33A"></circle><polygon points="51,66 91,66 99,46 59,46" fill="#DCEBF8" stroke="#236FA1" stroke-width="2" stroke-linejoin="round"></polygon><path d="M72.3 46 L64.3 66 M85.7 46 L77.7 66 M55 56 H95 M71 66 V74 M65 74 H77" stroke="#236FA1" stroke-width="1.6" fill="none"></path><text x="75" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E2133">Solar PV</text></g>
+<g><rect x="20" y="176" width="110" height="88" rx="14" fill="#fff" stroke="#D5E3F0"></rect><rect x="53" y="197" width="44" height="26" rx="5" fill="#fff" stroke="#236FA1" stroke-width="2"></rect><rect x="97" y="205" width="4" height="10" rx="1" fill="#236FA1"></rect><rect x="57" y="202" width="9" height="16" rx="2" fill="#2E9E6A"></rect><rect x="69" y="202" width="9" height="16" rx="2" fill="#2E9E6A"></rect><rect x="81" y="202" width="9" height="16" rx="2" fill="#2E9E6A"></rect><text x="75" y="254" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E2133">Battery Storage</text></g>
+<g><rect x="20" y="328" width="110" height="88" rx="14" fill="#fff" stroke="#D5E3F0"></rect><circle cx="75" cy="364" r="17" fill="#DCEBF8" stroke="#236FA1" stroke-width="2"></circle><path d="M65 364 q5 -10 10 0 t10 0" stroke="#236FA1" stroke-width="2.2" fill="none" stroke-linecap="round"></path><text x="75" y="406" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E2133">CHP Engine</text></g>
+<g><rect x="350" y="24" width="110" height="88" rx="14" fill="#fff" stroke="#D5E3F0"></rect><path d="M393 78 L402 40 L408 40 L417 78 M387 48 H423 M393 57 H417 M397 66 L410 48 M413 66 L400 48 M387 48 v5 M423 48 v5 M393 57 v5 M417 57 v5" stroke="#236FA1" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"></path><text x="405" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E2133">Utility Grid</text></g>
+<g><rect x="350" y="176" width="110" height="88" rx="14" fill="#fff" stroke="#D5E3F0"></rect><rect x="388" y="191" width="34" height="42" rx="3" fill="#fff" stroke="#236FA1" stroke-width="2"></rect><rect x="395" y="198" width="7" height="6" rx="1" fill="#9EC3E6"></rect><rect x="395" y="208" width="7" height="6" rx="1" fill="#9EC3E6"></rect><rect x="395" y="218" width="7" height="6" rx="1" fill="#9EC3E6"></rect><rect x="408" y="198" width="7" height="6" rx="1" fill="#9EC3E6"></rect><rect x="408" y="208" width="7" height="6" rx="1" fill="#9EC3E6"></rect><rect x="408" y="218" width="7" height="6" rx="1" fill="#9EC3E6"></rect><rect x="402" y="225" width="6" height="8" fill="#236FA1"></rect><text x="405" y="254" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E2133">Building</text></g>
+
+<circle class="beat-ring" cx="240" cy="220" r="32" fill="none" stroke="#236FA1" stroke-width="2"></circle>
+<g class="beat">
+<circle cx="240" cy="220" r="40" fill="#236FA1" opacity="0.14"></circle>
+<circle cx="240" cy="220" r="32" fill="#236FA1"></circle>
+<path d="M245 202 L231 224 H241 L236 240 L251 216 H241 Z" fill="#fff"></path>
+</g>
+<text x="240" y="280" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0E2133">Microgrid</text>
+<text x="240" y="294" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0E2133">Controller</text>
+</svg>
+<div aria-hidden="true" style="position: absolute; top: -9px; left: -9px; width: 16px; height: 16px; border-left: 2px solid #4A90C8; border-top: 2px solid #4A90C8"></div>
+<div aria-hidden="true" style="position: absolute; bottom: -9px; right: -9px; width: 16px; height: 16px; border-right: 2px solid #4A90C8; border-bottom: 2px solid #4A90C8"></div>
+</div>
+</div>
 </div>
 </section>
 
@@ -352,7 +423,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -374,22 +445,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -447,9 +520,9 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div id="microgrids" style="display: flex; flex-wrap: wrap; gap: 48px; padding: 48px 0; border-bottom: 1px solid #DDE6EE">
 <div style="flex: 1 1 340px; min-width: 0">
 <div style="font-family: Space Grotesk, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 12px">02</div>
-<h2 style="font-family: Space Grotesk, sans-serif; font-size: 30px; line-height: 1.2; margin: 0 0 14px; color: #0E2133; font-weight: 700"><a href="#p-projects">Microgrids <span style="color: #236FA1">→</span></a></h2>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 30px; line-height: 1.2; margin: 0 0 14px; color: #0E2133; font-weight: 700"><a href="#p-microgrid">Microgrids <span style="color: #236FA1">→</span></a></h2>
 <p style="font-size: 16px; line-height: 1.7; color: #4A5A69; margin: 0">Local grids that can disconnect from the utility and keep running through storms and outages, powered by CHP, batteries and solar. Our MicroGrid Operation Center supports projects in operation with real-time data and utility rates.</p>
-<a href="#p-projects" style="display: inline-block; margin-top: 18px; color: #236FA1; font-weight: 600">See microgrid &amp; CHP projects →</a>
+<a href="#p-microgrid" style="display: inline-block; margin-top: 18px; color: #236FA1; font-weight: 600">Why microgrids matter &amp; try the simulator →</a>
 </div>
 <div style="flex: 1.4 1 480px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; align-content: start">
 
@@ -613,7 +686,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -635,22 +708,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -926,7 +1001,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -948,22 +1023,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -1224,7 +1301,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -1246,22 +1323,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -1457,7 +1536,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -1479,22 +1558,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -1795,7 +1876,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -1817,22 +1898,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -1944,7 +2027,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -1966,22 +2049,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -2087,7 +2172,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -2109,22 +2194,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -2175,7 +2262,7 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>
@@ -2194,22 +2281,24 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
 <div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
 <a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
-<nav class="hnav" style="display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
 
-<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">01</span>Services</a>
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
 
-<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">02</span>Cogeneration</a>
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
 
-<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">03</span>Data Centers</a>
+<a href="#p-microgrid" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
 
-<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">04</span>Energy Compliance</a>
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
 
-<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">05</span>Projects &amp; Clients</a>
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
 
-<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 6px">06</span>About</a>
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
 
 </nav>
-<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
 </div>
 </div>
 </header>
@@ -2602,7 +2691,440 @@ summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--muted);min-hei
 <div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
 <div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
-<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
+</div>
+<div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
+</div>
+</footer>
+</section><section class="pg" id="p-microgrid" hidden="">
+
+<header style="font-family: IBM Plex Sans, system-ui, sans-serif; width: 100%">
+<div style="background: #0E2133; color: #C3D2DF; font-family: IBM Plex Mono, monospace; font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase">
+<div style="max-width: 1240px; margin: 0 auto; padding: 9px 40px; box-sizing: border-box; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<span><span style="color: #4A90C8">■</span>&nbsp; Integrated Energy Concepts Engineering, P.C.</span>
+<span class="hstrip-r">Rochester · Brooklyn · Since 1999</span>
+</div>
+</div>
+<div style="background: #F3F7FA; border-bottom: 1px solid #0E2133">
+<div style="max-width: 1240px; margin: 0 auto; padding: 0 40px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 80px; flex-wrap: wrap">
+<a href="#p-home"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts home" style="height: 50px; width: auto; display: block; mix-blend-mode: multiply"></a>
+<nav class="hnav" style="display: flex; gap: 18px; font-size: 13.5px; font-weight: 500; color: #0E2133; flex-wrap: wrap">
+
+<a href="#p-services" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">01</span>Services</a>
+
+<a href="#p-cogen" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">02</span>Cogeneration</a>
+
+<a href="#p-microgrid" style="color: #236FA1; font-weight: 600; box-shadow: inset 0 -3px 0 #4A90C8; padding: 29px 0 27px"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">03</span>Microgrids</a>
+
+<a href="#p-datacenters" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">04</span>Data Centers</a>
+
+<a href="#p-compliance" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">05</span>Energy Compliance</a>
+
+<a href="#p-projects" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">06</span>Projects &amp; Clients</a>
+
+<a href="#p-about" style="padding: 29px 0"><span style="font-family: IBM Plex Mono, monospace; font-size: 10.5px; color: #6F8498; margin-right: 5px">07</span>About</a>
+
+</nav>
+<a class="hcta" href="#p-contact" style="background: #0E2133; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 18px; white-space: nowrap; border-radius: 2px; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 10px">Contact Us <span aria-hidden="true">→</span></a>
+</div>
+</div>
+</header>
+<iframe title="Microgrid Simulator" id="mg-frame" style="display: block; width: 100%; height: 2100px; border: 0" srcdoc="<!doctype html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;utf-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<title>Microgrids · Energy Concepts</title>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+:root{--ink:#0E2133;--text:#4A5A69;--muted:#6B7A88;--bg:#F3F7FA;--card:#fff;--bd:#E3E9EF;--acc:#236FA1;--acc2:#497BAA;--r:14px;--rb:99px;--head:Sora,sans-serif;--body:Inter,system-ui,sans-serif;--lbl:Inter,sans-serif;--lblT:none;--lblS:0;--sky1:#DDEEFB;--sky2:#F4FAFF}
+html[data-t=b]{--ink:#16191D;--text:#4A4E54;--muted:#6A6E73;--bg:#F5F2EA;--card:#FFFDF8;--bd:#D8D1C3;--acc:#C2410C;--acc2:#F06A1F;--r:2px;--rb:2px;--head:&quot;Space Grotesk&quot;,sans-serif;--body:&quot;IBM Plex Sans&quot;,system-ui,sans-serif;--lbl:&quot;IBM Plex Mono&quot;,monospace;--lblT:uppercase;--lblS:.08em}
+html[data-t=c]{--ink:#0E2133;--text:#4A5A69;--muted:#6B7A88;--bg:#F3F7FA;--card:#fff;--bd:#DDE6EE;--acc:#236FA1;--acc2:#4A90C8;--r:2px;--rb:2px;--head:&quot;Space Grotesk&quot;,sans-serif;--body:&quot;IBM Plex Sans&quot;,system-ui,sans-serif;--lbl:&quot;IBM Plex Mono&quot;,monospace;--lblT:uppercase;--lblS:.08em}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding:72px 40px 80px}
+.lbl{font-family:var(--lbl);text-transform:var(--lblT);letter-spacing:var(--lblS);font-size:12.5px;font-weight:600;color:var(--acc);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+html[data-t=b] .lbl::before,html[data-t=c] .lbl::before{content:&quot;&quot;;width:9px;height:9px;background:var(--acc2)}
+h1{font-family:var(--head);font-size:48px;line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:700;max-width:760px}
+html[data-t=b] h1,html[data-t=c] h1{font-weight:600;letter-spacing:-.035em}
+.lead{font-size:17px;line-height:1.65;color:var(--text);margin:0 0 36px;max-width:720px}
+.controls{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-bottom:16px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+html[data-t=b] .panel,html[data-t=c] .panel{border-color:var(--ink)}
+.ptitle{font-family:var(--lbl);text-transform:var(--lblT);letter-spacing:var(--lblS);font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.bldg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--bd);border-radius:var(--r);background:var(--card);font-family:var(--body)}
+.opt svg{flex:0 0 auto}
+.opt b{display:block;font-size:15px;color:var(--ink)}
+.opt span{font-size:12.5px;color:var(--muted)}
+.opt[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.opt:focus-visible,.seg button:focus-visible,.play:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:11px 6px;border:1.5px solid var(--bd);border-radius:var(--rb);font-weight:600;font-size:14px;color:var(--ink);font-family:var(--body)}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.time{display:flex;align-items:center;gap:14px;margin-top:14px}
+.play{all:unset;cursor:pointer;width:42px;height:42px;border-radius:var(--rb);background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+html[data-t=a] .play{border-radius:50%}
+input[type=range]{flex:1;accent-color:var(--acc);height:28px}
+.clock{font-family:var(--lbl);font-weight:600;font-size:15px;min-width:86px;text-align:right}
+.main{display:grid;grid-template-columns:1fr 300px;gap:16px}
+.dia{padding:10px}
+.dia svg{display:block;width:100%;height:auto}
+.flow{fill:none;stroke-linecap:round}
+.vl{font-family:var(--lbl);font-size:12px;font-weight:600}
+.fadeT{transition:opacity .9s ease}
+.win{transition:fill 1.4s ease}
+.intro{margin-bottom:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+.btns .cta{margin-top:0;border:0;cursor:pointer;font:600 15px var(--body)}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.alert{background:var(--ink);color:#fff;border-radius:var(--r);padding:32px;margin-bottom:56px}
+.alert .lbl{color:#F5B97A}
+html[data-t=a] .alert .lbl,html[data-t=c] .alert .lbl{color:#8CC4EE}
+.alert-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.alert .src{font-family:var(--lbl);font-size:11.5px;letter-spacing:var(--lblS);text-transform:var(--lblT);color:#A9B6C3}
+.alert h2{font-family:var(--head);font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;font-weight:600;max-width:820px}
+.alert p{color:#C9D4DE;font-size:16px;line-height:1.65;margin:0 0 22px;max-width:820px}
+.alert p.small{font-size:14px;margin:22px 0 0}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.18);border-radius:var(--r)}
+.figs div{padding:18px 20px;border-right:1px solid rgba(255,255,255,.18)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-family:var(--head);font-size:30px;letter-spacing:-.02em;color:#fff}
+.figs span{font-size:13px;color:#A9B6C3}
+.h2{font-family:var(--head);font-size:32px;letter-spacing:-.02em;margin:0 0 20px;font-weight:600}
+.h1b{font-family:var(--head);font-size:40px;line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;font-weight:600}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:56px}
+.why h3,.steps h3{font-family:var(--head);font-size:18px;margin:6px 0 8px;font-weight:600}
+.why p,.steps p{font-size:14.5px;line-height:1.6;color:var(--text);margin:0}
+.num{font-family:var(--lbl);font-size:12px;font-weight:700;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.steps>div{padding:18px 18px 0 0}
+.steps span{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:700;border-radius:var(--rb);font-size:14px}
+html[data-t=a] .steps span{border-radius:50%}
+.simtop{padding-top:56px;border-top:1px solid var(--bd)}
+@media (max-width:900px){.figs,.why,.steps{grid-template-columns:1fr 1fr}.figs div:nth-child(2){border-right:0}.figs div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.18)}.alert{padding:22px}.alert h2{font-size:23px}.h1b{font-size:30px}}
+#ctl:focus{outline:none}#ctl:focus-visible .beat circle:nth-child(2){stroke:var(--ink);stroke-width:3}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(1)}42%{transform:scale(1.12)}70%{transform:scale(1)}100%{transform:scale(1)}}
+.beat-ring{transform-box:fill-box;transform-origin:center;animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.55}14%{opacity:.55}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.beat,.beat-ring{animation:none}.beat-ring{opacity:0}}
+.stats{display:flex;flex-direction:column;gap:8px}
+.st{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card)}
+.st .k{font-size:13px;color:var(--text);display:flex;align-items:center;gap:8px}
+.st .k i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.st .v{font-family:var(--head);font-weight:700;font-size:19px}
+.soc{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin-top:6px}
+.soc div{height:100%;background:#2E9E6A;transition:width .4s}
+.chart{margin-top:16px}
+.chart svg{display:block;width:100%;height:auto;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.sum .panel b{display:block;font-family:var(--head);font-size:28px;letter-spacing:-.02em;margin-top:4px}
+.sum .panel span{font-size:13px;color:var(--text)}
+.ass{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ass dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14px}
+.ass dt{color:var(--muted)}
+.ass dd{margin:0;font-weight:600;color:var(--ink)}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+.cta{display:inline-block;margin-top:14px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:var(--rb)}
+@media (max-width:900px){.wrap{padding:48px 20px 60px}h1{font-size:34px}.controls,.main,.ass{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.bldg{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class=&quot;wrap&quot;>
+<section class=&quot;intro&quot;>
+<div class=&quot;lbl&quot;>Microgrids</div>
+<h1>Keep the lights on when the grid can't.</h1>
+<p class=&quot;lead&quot;>A microgrid is a building's own power system: on-site CHP, solar, batteries and other DERs working together under one controller, connected to the utility but able to run without it. We have designed CHP plants and microgrids across New York since 1999, and our MicroGrid Operation Center watches them around the clock.</p>
+<div class=&quot;btns&quot;><button class=&quot;cta&quot; type=&quot;button&quot; data-go=&quot;sim&quot;>Try the microgrid simulator ↓</button><a class=&quot;cta ghost&quot; id=&quot;cta2&quot; href=&quot;mailto:info@nrg-concepts.com&quot;>Talk to an engineer</a></div>
+
+<div class=&quot;alert&quot;>
+<div class=&quot;alert-h&quot;><div class=&quot;lbl&quot; style=&quot;margin:0&quot;>Why now</div><span class=&quot;src&quot;>NYISO 2026 Reliability Needs Assessment · Nov. 2026</span></div>
+<h2>New York's grid operator has found its first-ever statewide power shortfall.</h2>
+<p>NYISO projects that planned supply will not reliably meet demand starting in 2033. New York City and the Lower Hudson Valley show local needs even sooner, starting in 2032.</p>
+<div class=&quot;figs&quot;>
+<div><b>225 MW</b><span>statewide shortfall in 2033</span></div>
+<div><b>1,850+ MW</b><span>statewide shortfall by 2036</span></div>
+<div><b>~400 MW</b><span>New York City shortfall in 2032</span></div>
+<div><b>21 days</b><span>a year on emergency measures by 2036, up from about 3.5</span></div>
+</div>
+<p class=&quot;small&quot;>The drivers: about 2,700 MW of new data center and manufacturing load and about 4,000 MW of aging plants retiring. Winter is the weak spot: the new 1,250 MW Champlain Hudson line bringing Hydro-Québec hydropower into New York City is contracted for summer capacity, with no firm obligation to deliver in winter, when Québec needs its own power. NYISO says new resources must include energy storage, dependable demand reductions and flexible loads, and that the needs &quot;must be addressed today.&quot;</p>
+</div>
+
+<h2 class=&quot;h2&quot;>Why microgrids and distributed energy matter</h2>
+<div class=&quot;why&quot;>
+<div class=&quot;panel&quot;><div class=&quot;num&quot;>01</div><h3>Resilience</h3><p>When the grid goes down, a microgrid separates from it and keeps critical loads running: elevators, pumps, heat, refrigeration, servers.</p></div>
+<div class=&quot;panel&quot;><div class=&quot;num&quot;>02</div><h3>Lower, steadier costs</h3><p>On-site CHP and solar cut what you buy from the utility, and the battery shaves the expensive afternoon and evening peaks.</p></div>
+<div class=&quot;panel&quot;><div class=&quot;num&quot;>03</div><h3>Capacity where the city needs it</h3><p>Distributed energy resources (DERs) add supply right where demand is, inside New York City's load pocket, without waiting years for new transmission.</p></div>
+<div class=&quot;panel&quot;><div class=&quot;num&quot;>04</div><h3>Ready for what's next</h3><p>A controller that already balances CHP, solar and storage can join demand response programs and add EV charging or electrification without a rebuild.</p></div>
+</div>
+
+<h2 class=&quot;h2&quot;>The Energy Concepts approach</h2>
+<div class=&quot;steps&quot;>
+<div><span>1</span><h3>Feasibility</h3><p>We start from 12 months of your utility bills and real Con Edison or National Grid rates, then size each piece honestly.</p></div>
+<div><span>2</span><h3>Design</h3><p>CHP, solar, battery storage, switchgear and controls engineered as one system, with the heat put to work.</p></div>
+<div><span>3</span><h3>Build and commission</h3><p>Permits, utility interconnection, construction administration and testing, through to a plant that runs as designed.</p></div>
+<div><span>4</span><h3>Operate</h3><p>Our MicroGrid Operation Center monitors every plant 24/7 with real-time data and utility rates.</p></div>
+</div>
+</section>
+<div id=&quot;sim&quot; class=&quot;simtop&quot;>
+<div class=&quot;lbl&quot;>Microgrid simulator</div>
+<h2 class=&quot;h1b&quot;>Watch a microgrid run, hour by hour.</h2>
+<p class=&quot;lead&quot;>Pick a building and a season, then press play (or tap the microgrid controller) to run the day. The building's demand, the CHP plant, the solar array, the battery and the utility grid all respond, the same way our MicroGrid Operation Center sees them.</p>
+
+<div class=&quot;controls&quot;>
+<div class=&quot;panel&quot;>
+<div class=&quot;ptitle&quot;>1. Choose a building</div>
+<div class=&quot;bldg&quot;>
+<button class=&quot;opt&quot; data-b=&quot;res&quot; aria-pressed=&quot;true&quot;><svg width=&quot;42&quot; height=&quot;40&quot; viewBox=&quot;0 0 42 40&quot; aria-hidden=&quot;true&quot;><path d=&quot;M3 38V24h7v14M32 38V20h7v18&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot;/><rect x=&quot;13&quot; y=&quot;10&quot; width=&quot;16&quot; height=&quot;28&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/><path d=&quot;M17 15h2M23 15h2M17 20h2M23 20h2M17 25h2M23 25h2M17 30h2M23 30h2&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/><path d=&quot;M18 10V7h6v3M17 7l4-3 4 3&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linejoin=&quot;round&quot;/><path d=&quot;M1 38h40&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/></svg><div><b>Residential high-rise</b><span>20 stories · New York City</span></div></button>
+<button class=&quot;opt&quot; data-b=&quot;ind&quot; aria-pressed=&quot;false&quot;><svg width=&quot;40&quot; height=&quot;40&quot; viewBox=&quot;0 0 40 40&quot; aria-hidden=&quot;true&quot;><path d=&quot;M2 38V18l10 6v-6l10 6v-6l10 6V6h6v32z&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/><path d=&quot;M8 31h4M16 31h4M24 31h4&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;2&quot;/></svg><div><b>Industrial facility</b><span>Runs 24/7 · three shifts</span></div></button>
+</div>
+</div>
+<div class=&quot;panel&quot;>
+<div class=&quot;ptitle&quot;>2. Season and time of day</div>
+<div class=&quot;seg&quot; role=&quot;group&quot; aria-label=&quot;Season&quot;>
+<button data-s=&quot;0&quot; aria-pressed=&quot;true&quot;>Winter</button><button data-s=&quot;1&quot; aria-pressed=&quot;false&quot;>Spring</button><button data-s=&quot;2&quot; aria-pressed=&quot;false&quot;>Summer</button><button data-s=&quot;3&quot; aria-pressed=&quot;false&quot;>Fall</button>
+</div>
+<div class=&quot;time&quot;>
+<button class=&quot;play&quot; id=&quot;play&quot; aria-label=&quot;Play the day&quot;><svg id=&quot;pi&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 14 14&quot;><path d=&quot;M3 1.5v11l9-5.5z&quot; fill=&quot;#fff&quot;/></svg></button>
+<input type=&quot;range&quot; id=&quot;hr&quot; min=&quot;0&quot; max=&quot;23.99&quot; step=&quot;0.01&quot; value=&quot;13&quot; aria-label=&quot;Time of day&quot;>
+<div class=&quot;clock&quot; id=&quot;clock&quot;>1:00 PM</div>
+</div>
+</div>
+</div>
+
+<div class=&quot;main&quot;>
+<div class=&quot;panel dia&quot;>
+<svg viewBox=&quot;0 0 760 476&quot; role=&quot;img&quot; aria-labelledby=&quot;dtitle&quot;><title id=&quot;dtitle&quot;>Live microgrid diagram</title>
+<defs>
+<linearGradient id=&quot;skyD&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;><stop offset=&quot;0&quot; stop-color=&quot;#BFE0F7&quot;/><stop offset=&quot;1&quot; stop-color=&quot;#EEF7FD&quot;/></linearGradient>
+<linearGradient id=&quot;skyN&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;><stop offset=&quot;0&quot; stop-color=&quot;#0E2133&quot;/><stop offset=&quot;1&quot; stop-color=&quot;#2B4560&quot;/></linearGradient>
+</defs>
+<!-- flows -->
+<path id=&quot;fSolar&quot; class=&quot;flow&quot; d=&quot;M170 62 H318 V200&quot;/>
+<path id=&quot;fGrid&quot; class=&quot;flow&quot; d=&quot;M450 98 V160 H346 V201&quot;/>
+<path id=&quot;fBatt&quot; class=&quot;flow&quot; d=&quot;M170 218 H301&quot;/>
+<path id=&quot;fChp&quot; class=&quot;flow&quot; d=&quot;M170 392 H272 V256 H314&quot;/>
+<path id=&quot;fNg&quot; class=&quot;flow&quot; d=&quot;M95 322 V350&quot;/>
+<path id=&quot;fBld&quot; class=&quot;flow&quot; d=&quot;M368 230 H520&quot;/>
+<path id=&quot;fHeat&quot; class=&quot;flow&quot; d=&quot;M170 432 H560 V424&quot;/>
+<!-- nodes -->
+<g><rect x=&quot;20&quot; y=&quot;18&quot; width=&quot;150&quot; height=&quot;88&quot; rx=&quot;10&quot; fill=&quot;var(--card)&quot; stroke=&quot;var(--bd)&quot;/><circle cx=&quot;140&quot; cy=&quot;36&quot; r=&quot;7&quot; fill=&quot;#F2A33A&quot;/><polygon points=&quot;48,72 98,72 108,46 58,46&quot; fill=&quot;#FFF4D6&quot; stroke=&quot;#C98A00&quot; stroke-width=&quot;2&quot; stroke-linejoin=&quot;round&quot;/><path d=&quot;M74.7 46 L64.7 72 M91.3 46 L81.3 72 M53 59 H103&quot; stroke=&quot;#C98A00&quot; stroke-width=&quot;1.6&quot;/><text x=&quot;95&quot; y=&quot;96&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--ink)&quot;>Solar PV</text></g>
+<g><rect x=&quot;400&quot; y=&quot;10&quot; width=&quot;100&quot; height=&quot;88&quot; rx=&quot;10&quot; fill=&quot;var(--card)&quot; stroke=&quot;var(--bd)&quot;/><path d=&quot;M440 66 L447 30 L453 30 L460 66 M434 38 H466 M439 47 H461 M443 56 L455 38 M457 56 L445 38&quot; stroke=&quot;#6B7A88&quot; stroke-width=&quot;1.8&quot; fill=&quot;none&quot; stroke-linejoin=&quot;round&quot;/><text x=&quot;450&quot; y=&quot;88&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--ink)&quot;>Utility Grid</text></g>
+<g><rect x=&quot;20&quot; y=&quot;174&quot; width=&quot;150&quot; height=&quot;88&quot; rx=&quot;10&quot; fill=&quot;var(--card)&quot; stroke=&quot;var(--bd)&quot;/><rect x=&quot;56&quot; y=&quot;194&quot; width=&quot;70&quot; height=&quot;30&quot; rx=&quot;4&quot; fill=&quot;none&quot; stroke=&quot;#2E9E6A&quot; stroke-width=&quot;2&quot;/><rect x=&quot;126&quot; y=&quot;202&quot; width=&quot;5&quot; height=&quot;14&quot; rx=&quot;1&quot; fill=&quot;#2E9E6A&quot;/><rect id=&quot;socFill&quot; x=&quot;60&quot; y=&quot;198&quot; width=&quot;62&quot; height=&quot;22&quot; rx=&quot;2&quot; fill=&quot;#2E9E6A&quot;/><text id=&quot;socTxt&quot; x=&quot;91&quot; y=&quot;214&quot; text-anchor=&quot;middle&quot; font-family=&quot;var(--lbl)&quot; font-size=&quot;11&quot; font-weight=&quot;700&quot; fill=&quot;#fff&quot;>50%</text><text x=&quot;95&quot; y=&quot;250&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--ink)&quot;>Battery (BESS)</text></g>
+<g><rect x=&quot;35&quot; y=&quot;298&quot; width=&quot;120&quot; height=&quot;26&quot; rx=&quot;13&quot; fill=&quot;var(--card)&quot; stroke=&quot;var(--bd)&quot;/><path d=&quot;M53 317 c-5 -3 -5 -9 0 -13 c0 4 3 5 4 4 c1 -3 0 -6 -2 -8 c6 2 9 8 6 13 c-1 3 -4 4 -8 4 z&quot; fill=&quot;#F2A33A&quot;/><text x=&quot;103&quot; y=&quot;315&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; style=&quot;font-size:11px&quot; fill=&quot;var(--ink)&quot;>Natural Gas</text></g>
+<g><rect x=&quot;20&quot; y=&quot;350&quot; width=&quot;150&quot; height=&quot;88&quot; rx=&quot;10&quot; fill=&quot;var(--card)&quot; stroke=&quot;var(--bd)&quot;/><circle cx=&quot;95&quot; cy=&quot;385&quot; r=&quot;18&quot; fill=&quot;none&quot; stroke=&quot;var(--acc)&quot; stroke-width=&quot;2&quot;/><path d=&quot;M84 385 q5.5 -11 11 0 t11 0&quot; stroke=&quot;var(--acc)&quot; stroke-width=&quot;2.2&quot; fill=&quot;none&quot; stroke-linecap=&quot;round&quot;/><text x=&quot;95&quot; y=&quot;426&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--ink)&quot;>CHP Engine</text></g>
+<g id=&quot;ctl&quot; role=&quot;button&quot; tabindex=&quot;0&quot; aria-label=&quot;Play the day&quot; style=&quot;cursor:pointer&quot;><title>Click to play or pause</title><circle class=&quot;beat-ring&quot; cx=&quot;330&quot; cy=&quot;230&quot; r=&quot;30&quot; fill=&quot;none&quot; stroke=&quot;var(--acc)&quot; stroke-width=&quot;2&quot;/><g class=&quot;beat&quot;><circle cx=&quot;330&quot; cy=&quot;230&quot; r=&quot;38&quot; fill=&quot;var(--acc)&quot; opacity=&quot;.14&quot;/><circle cx=&quot;330&quot; cy=&quot;230&quot; r=&quot;30&quot; fill=&quot;var(--acc)&quot;/><path d=&quot;M335 212 L321 234 H331 L326 250 L341 226 H331 Z&quot; fill=&quot;#fff&quot;/></g><circle cx=&quot;353&quot; cy=&quot;253&quot; r=&quot;10&quot; fill=&quot;var(--ink)&quot; stroke=&quot;var(--card)&quot; stroke-width=&quot;2&quot;/><g id=&quot;cpi&quot;><path d=&quot;M349.5 248 v10 l8 -5 z&quot; fill=&quot;#fff&quot;/></g></g>
+<rect x=&quot;290&quot; y=&quot;273&quot; width=&quot;80&quot; height=&quot;34&quot; rx=&quot;4&quot; fill=&quot;var(--card)&quot; opacity=&quot;.92&quot;/><text x=&quot;330&quot; y=&quot;287&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--ink)&quot;>Microgrid</text><text x=&quot;330&quot; y=&quot;302&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--ink)&quot;>Controller</text></g>
+<!-- building scene -->
+<g><rect x=&quot;520&quot; y=&quot;40&quot; width=&quot;220&quot; height=&quot;384&quot; rx=&quot;10&quot; fill=&quot;url(#skyD)&quot; stroke=&quot;var(--bd)&quot;/><rect id=&quot;night&quot; x=&quot;520&quot; y=&quot;40&quot; width=&quot;220&quot; height=&quot;384&quot; rx=&quot;10&quot; fill=&quot;url(#skyN)&quot; opacity=&quot;0&quot; style=&quot;transition:opacity .6s&quot;/>
+<circle id=&quot;sun&quot; cx=&quot;630&quot; cy=&quot;90&quot; r=&quot;13&quot; fill=&quot;#F2A33A&quot; style=&quot;transition:all .6s&quot;/><circle id=&quot;moon&quot; cx=&quot;700&quot; cy=&quot;70&quot; r=&quot;10&quot; fill=&quot;#E6EEF5&quot; opacity=&quot;0&quot; style=&quot;transition:opacity .6s&quot;/>
+<g id=&quot;bRes&quot;></g><g id=&quot;bInd&quot;></g>
+<text id=&quot;bName&quot; x=&quot;630&quot; y=&quot;458&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--ink)&quot;></text>
+</g>
+<!-- value labels -->
+<text id=&quot;vSolar&quot; x=&quot;244&quot; y=&quot;54&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;#B57800&quot;></text>
+<text id=&quot;vGridT&quot; x=&quot;462&quot; y=&quot;122&quot; class=&quot;vl fadeT&quot;></text><text id=&quot;vGrid&quot; x=&quot;462&quot; y=&quot;138&quot; class=&quot;vl&quot;></text>
+<text id=&quot;vBattT&quot; x=&quot;235&quot; y=&quot;204&quot; text-anchor=&quot;middle&quot; class=&quot;vl fadeT&quot;></text><text id=&quot;vBatt&quot; x=&quot;235&quot; y=&quot;240&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot;></text>
+<text id=&quot;vChp&quot; x=&quot;236&quot; y=&quot;384&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--acc)&quot;></text>
+<text id=&quot;vBld&quot; x=&quot;444&quot; y=&quot;222&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;var(--ink)&quot;></text>
+<text id=&quot;vHeat&quot; x=&quot;360&quot; y=&quot;451&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;#B5651D&quot;></text><text id=&quot;vHeat2&quot; x=&quot;360&quot; y=&quot;466&quot; text-anchor=&quot;middle&quot; class=&quot;vl&quot; fill=&quot;#B5651D&quot;></text>
+</svg>
+</div>
+<div class=&quot;stats&quot; aria-live=&quot;polite&quot;>
+<div class=&quot;st&quot;><span class=&quot;k&quot;><i style=&quot;background:var(--ink)&quot;></i>Building demand</span><span class=&quot;v&quot; id=&quot;sLoad&quot;></span></div>
+<div class=&quot;st&quot;><span class=&quot;k&quot;><i style=&quot;background:var(--acc)&quot;></i>CHP plant</span><span class=&quot;v&quot; id=&quot;sChp&quot;></span></div>
+<div class=&quot;st&quot;><span class=&quot;k&quot;><i style=&quot;background:#E0A21B&quot;></i>Solar PV</span><span class=&quot;v&quot; id=&quot;sSol&quot;></span></div>
+<div class=&quot;st&quot; style=&quot;display:block&quot;><div style=&quot;display:flex;justify-content:space-between;align-items:baseline&quot;><span class=&quot;k&quot;><i style=&quot;background:#2E9E6A&quot;></i><span id=&quot;sBattK&quot;>Battery</span></span><span class=&quot;v&quot; id=&quot;sBatt&quot;></span></div><div class=&quot;soc&quot;><div id=&quot;socBar&quot;></div></div></div>
+<div class=&quot;st&quot;><span class=&quot;k&quot;><i style=&quot;background:#8A96A3&quot;></i><span id=&quot;sGridK&quot;>Utility grid</span></span><span class=&quot;v&quot; id=&quot;sGrid&quot;></span></div>
+<div class=&quot;st&quot;><span class=&quot;k&quot;><i style=&quot;background:#E8892B&quot;></i><span id=&quot;sHeatK&quot;>Recovered heat</span></span><span class=&quot;v&quot; id=&quot;sHeat&quot;></span></div>
+</div>
+</div>
+
+<div class=&quot;panel chart&quot;>
+<div class=&quot;ptitle&quot;>Where the power comes from, all day (click an hour)</div>
+<svg id=&quot;ch&quot; viewBox=&quot;0 0 760 230&quot; role=&quot;img&quot; aria-label=&quot;24-hour chart of building demand and supply by source&quot;></svg>
+<div class=&quot;legend&quot;><span><i style=&quot;background:var(--acc)&quot;></i>CHP</span><span><i style=&quot;background:#E0A21B&quot;></i>Solar</span><span><i style=&quot;background:#2E9E6A&quot;></i>Battery discharging</span><span><i style=&quot;background:#B8C2CC&quot;></i>Grid import</span><span><i style=&quot;background:#9FD3B5&quot;></i>Battery charging</span><span><i style=&quot;background:#F3C79A&quot;></i>Export</span><span><i style=&quot;background:var(--ink);height:3px;vertical-align:3px&quot;></i>Building demand</span></div>
+</div>
+
+<div class=&quot;sum&quot;>
+<div class=&quot;panel&quot;><div class=&quot;ptitle&quot;>Energy used today</div><b id=&quot;tUse&quot;></b><span>kWh</span></div>
+<div class=&quot;panel&quot;><div class=&quot;ptitle&quot;>Made on site</div><b id=&quot;tSite&quot;></b><span>of the day's demand</span></div>
+<div class=&quot;panel&quot;><div class=&quot;ptitle&quot;>Peak grid demand</div><b id=&quot;tPeak&quot;></b><span id=&quot;tPeakS&quot;></span></div>
+<div class=&quot;panel&quot;><div class=&quot;ptitle&quot;>Grid import / export</div><b id=&quot;tIE&quot;></b><span>kWh in / kWh out</span></div>
+</div>
+
+<div class=&quot;ass&quot;>
+<div class=&quot;panel&quot;><div class=&quot;ptitle&quot;>Behind the numbers</div><dl id=&quot;assume&quot;></dl></div>
+<div class=&quot;panel&quot;><div class=&quot;ptitle&quot;>How the controller decides</div>
+<p class=&quot;note&quot; style=&quot;margin-top:0;color:var(--text);font-size:14px&quot;>The CHP plant runs to meet the building's heat demand, so it runs hardest in winter. Solar comes first whenever the sun is up. Surplus power charges the battery, and anything left is exported. During the afternoon and evening peak the battery discharges to cut grid demand, and overnight it tops up from cheaper grid power.</p>
+<p class=&quot;note&quot;>Illustrative model based on typical buildings, not a design. We size every system from 12 months of your utility bills.</p>
+<a class=&quot;cta&quot; id=&quot;cta&quot; href=&quot;mailto:info@nrg-concepts.com&quot;>Talk to an engineer about your building</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>window.MG_THEME=&quot;c&quot;;window.MG_CONTACT_HASH=&quot;#p-contact&quot;;</script>
+<script>
+(function(){
+var T=(window.MG_THEME||new URLSearchParams(location.search).get('theme')||'a').toLowerCase();
+document.documentElement.setAttribute('data-t',T);
+if(location.hash==='#sim'){setTimeout(function(){var el=document.getElementById('sim');if(el)el.scrollIntoView({block:'start'});},300);}
+document.querySelectorAll('[data-go]').forEach(function(bn){bn.addEventListener('click',function(){var el=document.getElementById(bn.getAttribute('data-go'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});});
+['cta','cta2'].forEach(function(id){var cta=document.getElementById(id);if(cta&amp;&amp;window.MG_CONTACT_HASH){cta.setAttribute('href','#');cta.addEventListener('click',function(e){e.preventDefault();try{window.parent.location.hash=window.MG_CONTACT_HASH;}catch(err){}});}});
+var SEASONS=['Winter','Spring','Summer','Fall'];
+var SHAPE_RES=[.62,.57,.54,.53,.55,.62,.80,.98,1.0,.92,.88,.88,.90,.90,.92,.98,1.10,1.28,1.40,1.42,1.36,1.22,1.0,.78];
+var SHAPE_IND=[.95,.94,.93,.93,.94,.97,1.02,1.05,1.06,1.06,1.07,1.07,1.05,1.06,1.07,1.06,1.04,1.02,.99,.97,.96,.96,.95,.95];
+var SUN=[{rise:7,set:17,pk:.45},{rise:6,set:19,pk:.78},{rise:5,set:20,pk:.88},{rise:6,set:18,pk:.62}];
+var M={
+ res:{name:'Residential high-rise',short:'20-story residential · NYC',avg:[150,130,225,140],shape:SHAPE_RES,summerAfternoon:.12,
+  chp:{kw:130,run:function(s,h){var day=h>=5&amp;&amp;h<=22;return s===0?1:s===2?(day?1:.5):(day?1:.5)}},
+  pv:60,bess:{kw:100,kwh:300},peak:[16,21],heatPerKw:1.6,
+  ass:[['Building','20 stories, about 200 apartments, 200,000 sq ft'],['Electricity use','about 1.4 million kWh a year'],['CHP plant','130 kW (2 × 65 kW), heat for hot water and heating'],['Solar PV','60 kW on the roof'],['Battery','100 kW / 300 kWh'],['Utility','Con Edison, export where allowed']]},
+ ind:{name:'Industrial facility',short:'24/7 industrial',avg:[880,860,980,870],shape:SHAPE_IND,summerAfternoon:.05,
+  chp:{kw:800,run:function(s,h){return s===2?.9:1}},
+  pv:400,bess:{kw:500,kwh:1000},peak:[13,19],heatPerKw:1.5,
+  ass:[['Facility','150,000 sq ft plant, three shifts, 24/7'],['Electricity use','about 7.9 million kWh a year'],['CHP plant','800 kW (2 × 400 kW), process heat and hot water'],['Solar PV','400 kW on the roof and carports'],['Battery','500 kW / 1,000 kWh'],['Utility','grid connected, export where allowed']]}
+};
+var st={b:'res',s:0,h:13,day:null};
+function solar(m,s,h){var u=SUN[s];if(h<u.rise||h>u.set)return 0;var x=(h-u.rise)/(u.set-u.rise);return m.pv*u.pk*Math.pow(Math.sin(Math.PI*x),1.3)}
+function simulate(){
+ var m=M[st.b],s=st.s,out=[],cap=m.bess.kwh,P=m.bess.kw,eff=.92,soc=cap*.4;
+ for(var pass=0;pass<2;pass++){out=[];
+  for(var h=0;h<24;h++){
+   var L=m.avg[s]*m.shape[h]; if(s===2&amp;&amp;h>=12&amp;&amp;h<=19)L*=1+m.summerAfternoon;
+   var C=m.chp.kw*m.chp.run(s,h), S=solar(m,s,h), net=L-C-S, b=0, g=0;
+   if(net<0){var ch=Math.min(P,-net,(cap-soc)/eff);soc+=ch*eff;b=-ch;g=net+ch;}
+   else if(h>=m.peak[0]&amp;&amp;h<=m.peak[1]){var d=Math.min(P,net,(soc-cap*.1)/(m.peak[1]-h+1));d=Math.max(0,d);soc-=d;b=d;g=net-d;}
+   else if(h<=5&amp;&amp;soc<cap*.9){var c2=Math.min(P*.6,(cap*.9-soc)/eff);soc+=c2*eff;b=-c2;g=net+c2;}
+   else g=net;
+   out.push({L:L,C:C,S:S,B:b,G:g,soc:soc/cap,H:C*m.heatPerKw,noMG:L});
+  }}
+ st.day=out;
+}
+function kw(v){return Math.round(Math.abs(v)).toLocaleString('en-US')+' kW'}
+function th(v){var t=v/29.31;return (t<10?t.toFixed(1):Math.round(t).toLocaleString('en-US'))+' therms/hr'}
+function txt(id,t,c){var e=document.getElementById(id);if(e.textContent!==t)e.textContent=t;if(c)e.setAttribute('fill',c)}
+function clockLbl(t){var m=Math.round(t*60/5)*5,h=Math.floor(m/60)%24,mm=m%60,ap=h<12?'AM':'PM',x=h%12===0?12:h%12;return x+':'+(mm<10?'0':'')+mm+' '+ap}
+var HEATLBL=['Heat for heating','Available heat for cooling and heating','Heat for absorption cooling','Available heat for cooling and heating'];
+var FL=['fSolar','fGrid','fBatt','fChp','fNg','fBld','fHeat'],off={},reduce=window.matchMedia&amp;&amp;matchMedia('(prefers-reduced-motion: reduce)').matches;
+FL.forEach(function(k){off[k]=0});
+var flowSt={};
+function setFlow(id,p,max,color,dir){var e=document.getElementById(id),on=p>.5;e.setAttribute('stroke',on?color:'#C9D3DC');e.setAttribute('stroke-width',on?(2.5+3.5*Math.min(1,p/max)).toFixed(2):2);e.setAttribute('stroke-dasharray',on?'8 6':'3 6');flowSt[id]={v:on?(14+46*Math.min(1,p/max))*(dir||1):0};}
+function drawBuilding(){
+ var r=document.getElementById('bRes'),i=document.getElementById('bInd');
+ if(!r.childNodes.length){var s='';
+  s+='<path d=&quot;M536 424 V250 H544 V236 H548 V214 H551 V196 H553 V176 H555 V196 H557 V214 H560 V236 H564 V250 H572 V424 Z&quot; fill=&quot;#C9D6E2&quot;/>';
+  s+='<path d=&quot;M690 424 V262 H702 V250 H716 V262 H728 V424 Z&quot; fill=&quot;#D5E0EA&quot;/><path d=&quot;M574 424 V286 H584 V424 Z&quot; fill=&quot;#D5E0EA&quot;/>';
+  s+='<rect x=&quot;524&quot; y=&quot;312&quot; width=&quot;58&quot; height=&quot;112&quot; fill=&quot;#E2E8EE&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1.2&quot;/>';
+  for(var f2=0;f2<7;f2++)for(var c2=0;c2<3;c2++)s+='<rect class=&quot;win&quot; x=&quot;'+(531+c2*17)+'&quot; y=&quot;'+(320+f2*14.5)+'&quot; width=&quot;9&quot; height=&quot;7&quot; fill=&quot;#9EB4C8&quot;/>';
+  s+='<path d=&quot;M538 312 v-10 h10 v10 M536 302 l7 -6 l7 6&quot; fill=&quot;#B89A73&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1&quot;/>';
+  s+='<rect x=&quot;680&quot; y=&quot;348&quot; width=&quot;56&quot; height=&quot;76&quot; fill=&quot;#C98F6E&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1.2&quot;/><path d=&quot;M680 356 h56&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1&quot;/>';
+  for(var f3=0;f3<4;f3++)for(var c3=0;c3<3;c3++)s+='<rect class=&quot;win&quot; x=&quot;'+(687+c3*17)+'&quot; y=&quot;'+(362+f3*15)+'&quot; width=&quot;9&quot; height=&quot;8&quot; fill=&quot;#9EB4C8&quot;/>';
+  s+='<rect x=&quot;590&quot; y=&quot;140&quot; width=&quot;84&quot; height=&quot;284&quot; fill=&quot;#E9EEF3&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1.5&quot;/>';
+  for(var f=0;f<20;f++)for(var c=0;c<4;c++)s+='<rect class=&quot;win&quot; x=&quot;'+(597+c*19)+'&quot; y=&quot;'+(148+f*13.2)+'&quot; width=&quot;11&quot; height=&quot;7&quot; fill=&quot;#9EB4C8&quot;/>';
+  s+='<path d=&quot;M650 140 v-8 M664 140 v-8 M648 132 h18&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1.2&quot;/><path d=&quot;M647 132 v-14 h20 v14 z&quot; fill=&quot;#B89A73&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1.2&quot;/><path d=&quot;M645 118 l12 -9 l12 9 z&quot; fill=&quot;#8C6B4A&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1.2&quot;/><path d=&quot;M647 125 h20&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;.8&quot;/>';
+  s+='<rect x=&quot;622&quot; y=&quot;404&quot; width=&quot;20&quot; height=&quot;20&quot; fill=&quot;#0E2133&quot;/><path d=&quot;M520 424 h220&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1.5&quot;/>';
+  r.innerHTML=s;}
+ if(!i.childNodes.length){var t='<path d=&quot;M540 424 V300 L585 326 V300 L630 326 V300 L675 326 V270 H700 V424 Z&quot; fill=&quot;#E9EEF3&quot; stroke=&quot;#0E2133&quot; stroke-width=&quot;1.5&quot; stroke-linejoin=&quot;round&quot;/>';for(var k=0;k<6;k++)t+='<rect class=&quot;win&quot; x=&quot;'+(552+k*24)+'&quot; y=&quot;350&quot; width=&quot;14&quot; height=&quot;22&quot; fill=&quot;#9EB4C8&quot;/>';t+='<rect x=&quot;600&quot; y=&quot;392&quot; width=&quot;40&quot; height=&quot;32&quot; fill=&quot;#0E2133&quot;/><rect x=&quot;560&quot; y=&quot;392&quot; width=&quot;24&quot; height=&quot;32&quot; fill=&quot;#6B7A88&quot;/>';i.innerHTML=t;}
+ r.style.display=st.b==='res'?'':'none';i.style.display=st.b==='ind'?'':'none';
+}
+var KEYS=['L','C','S','B','G','soc','H'];
+function at(t){var D=st.day,i=Math.floor(t)%24,j=(i+1)%24,f=t-Math.floor(t),o={};KEYS.forEach(function(k){o[k]=D[i][k]*(1-f)+D[j][k]*f});return o}
+var blend=null,lastShown=null;
+function valuesNow(now){var v=at(st.t);if(blend){var k=Math.min(1,(now-blend.t0)/700);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;var o={};KEYS.forEach(function(x){o[x]=blend.from[x]*(1-k)+v[x]*k});if(k>=1)blend=null;return o}return v}
+var lastDark=null,lastHour=-1;
+function paint(now){
+ var m=M[st.b],d=valuesNow(now),t=st.t,u=SUN[st.s];lastShown=d;
+ txt('clock',clockLbl(t));
+ var x=(t-u.rise)/(u.set-u.rise),alt=Math.sin(Math.PI*Math.min(1,Math.max(0,x)));
+ var dusk=Math.min(1,Math.max(0,Math.min(t-(u.rise-.75),(u.set+.75)-t)/1.5));
+ document.getElementById('night').setAttribute('opacity',(0.92*(1-dusk)).toFixed(3));
+ var sun=document.getElementById('sun');sun.setAttribute('opacity',dusk.toFixed(3));sun.setAttribute('cx',(545+170*Math.min(1,Math.max(0,x))).toFixed(1));sun.setAttribute('cy',(112-46*alt).toFixed(1));
+ document.getElementById('moon').setAttribute('opacity',(1-dusk).toFixed(3));
+ var dark=dusk<.5;if(dark!==lastDark){lastDark=dark;document.querySelectorAll('.win').forEach(function(w,k){w.setAttribute('fill',dark?((k*7)%5<3?'#F6D365':'#3A5470'):'#9EB4C8')});txt('bName',(dark?'Night · ':'')+m.short,'var(--ink)');}
+ var max=Math.max(m.chp.kw,m.avg[2]*1.5);
+ setFlow('fSolar',d.S,max,'#E0A21B',1);setFlow('fChp',d.C,max,'var(--acc)',1);setFlow('fNg',d.C,max,'#8A96A3',1);setFlow('fBld',d.L,max,'var(--ink)',1);setFlow('fHeat',d.H,max*1.5,'#E8892B',1);
+ setFlow('fGrid',Math.abs(d.G),max,d.G>=0?'#6B7A88':'#D9822B',d.G>=0?1:-1);
+ setFlow('fBatt',Math.abs(d.B),max,'#2E9E6A',d.B>=0?1:-1);
+ txt('vSolar',d.S>.5?kw(d.S):'');txt('vChp',d.C>.5?kw(d.C):'');txt('vBld',kw(d.L));
+ txt('vHeat',d.H>.5?HEATLBL[st.s]:'');txt('vHeat2',d.H>.5?th(d.H):'');
+ var gOn=Math.abs(d.G)>.5;document.getElementById('vGridT').style.opacity=gOn?1:0;txt('vGridT',d.G>=0?'IMPORT':'EXPORT',d.G>=0?'#6B7A88':'#C46A12');txt('vGrid',gOn?kw(d.G):'',d.G>=0?'#6B7A88':'#C46A12');
+ var bOn=Math.abs(d.B)>.5;document.getElementById('vBattT').style.opacity=bOn?1:0;txt('vBattT',d.B<0?'CHARGING':'DISCHARGING','#2E9E6A');txt('vBatt',bOn?kw(d.B):'','#2E9E6A');
+ document.getElementById('socFill').setAttribute('width',(62*Math.max(.04,d.soc)).toFixed(1));txt('socTxt',Math.round(d.soc*100)+'%');
+ txt('sLoad',kw(d.L));txt('sChp',kw(d.C));txt('sSol',kw(d.S));txt('sHeat',th(d.H));txt('sHeatK',HEATLBL[st.s]);
+ txt('sBattK',!bOn?'Battery · idle':d.B<0?'Battery · charging':'Battery · discharging');txt('sBatt',kw(d.B));
+ document.getElementById('socBar').style.width=(d.soc*100).toFixed(1)+'%';
+ txt('sGridK',!gOn?'Utility grid':d.G>0?'Grid · importing':'Grid · exporting');txt('sGrid',kw(d.G));
+ var hh=Math.floor(t)%24;if(hh!==lastHour){lastHour=hh;chart();}
+}
+function chart(){
+ var ch=document.getElementById('ch'),D=st.day,W=760,H=230,l=46,r=10,t=12,b=34,mx=0,mn=0,cur=Math.floor(st.t)%24;
+ D.forEach(function(d){mx=Math.max(mx,d.L,d.C+d.S+Math.max(0,d.B)+Math.max(0,d.G));mn=Math.min(mn,Math.min(0,d.G)+Math.min(0,d.B))});
+ mx*=1.1;mn*=1.15;var sy=function(v){return t+(mx-v)/(mx-mn)*(H-t-b)},bw=(W-l-r)/24,s='';
+ var step=mx>800?250:mx>300?100:50;for(var v=0;v<=mx;v+=step)s+='<line x1=&quot;'+l+'&quot; x2=&quot;'+(W-r)+'&quot; y1=&quot;'+sy(v)+'&quot; y2=&quot;'+sy(v)+'&quot; stroke=&quot;#E3E9EF&quot;/><text x=&quot;'+(l-6)+'&quot; y=&quot;'+(sy(v)+4)+'&quot; text-anchor=&quot;end&quot; font-size=&quot;10&quot; fill=&quot;#6B7A88&quot;>'+v+'</text>';
+ s+='<line x1=&quot;'+l+'&quot; x2=&quot;'+(W-r)+'&quot; y1=&quot;'+sy(0)+'&quot; y2=&quot;'+sy(0)+'&quot; stroke=&quot;#8A96A3&quot;/>';
+ D.forEach(function(d,h){var x=l+h*bw+2,w=bw-4,y=0;
+  [[d.C,'var(--acc)'],[d.S,'#E0A21B'],[Math.max(0,d.B),'#2E9E6A'],[Math.max(0,d.G),'#B8C2CC']].forEach(function(p){if(p[0]>0){s+='<rect x=&quot;'+x+'&quot; y=&quot;'+sy(y+p[0])+'&quot; width=&quot;'+w+'&quot; height=&quot;'+(sy(y)-sy(y+p[0]))+'&quot; fill=&quot;'+p[1]+'&quot;/>';y+=p[0];}});
+  var z=0;[[Math.min(0,d.B),'#9FD3B5'],[Math.min(0,d.G),'#F3C79A']].forEach(function(p){if(p[0]<0){s+='<rect x=&quot;'+x+'&quot; y=&quot;'+sy(z)+'&quot; width=&quot;'+w+'&quot; height=&quot;'+(sy(z+p[0])-sy(z))+'&quot; fill=&quot;'+p[1]+'&quot;/>';z+=p[0];}});
+  s+='<rect data-h=&quot;'+h+'&quot; x=&quot;'+(l+h*bw)+'&quot; y=&quot;'+t+'&quot; width=&quot;'+bw+'&quot; height=&quot;'+(H-t-b)+'&quot; fill=&quot;'+(h===cur?'rgba(35,111,161,.10)':'transparent')+'&quot; stroke=&quot;'+(h===cur?'var(--acc)':'none')+'&quot;/>';
+  if(h%3===0)s+='<text x=&quot;'+(l+h*bw+bw/2)+'&quot; y=&quot;'+(H-14)+'&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#6B7A88&quot;>'+(h===0?'12a':h<12?h+'a':h===12?'12p':(h-12)+'p')+'</text>';});
+ var pts=D.map(function(d,h){return (l+h*bw+bw/2)+','+sy(d.L)}).join(' ');
+ s+='<polyline points=&quot;'+pts+'&quot; fill=&quot;none&quot; stroke=&quot;var(--ink)&quot; stroke-width=&quot;2.5&quot; stroke-linejoin=&quot;round&quot;/><text x=&quot;'+(l-34)+'&quot; y=&quot;'+(t+4)+'&quot; font-size=&quot;10&quot; fill=&quot;#6B7A88&quot;>kW</text>';
+ ch.innerHTML=s;
+}
+function totals(){
+ var D=st.day,use=0,imp=0,exp=0,pk=0,pk0=0,heat=0;
+ D.forEach(function(d){use+=d.L;imp+=Math.max(0,d.G);exp+=Math.max(0,-d.G);pk=Math.max(pk,d.G);pk0=Math.max(pk0,d.L);heat+=d.H});
+ txt('tUse',Math.round(use).toLocaleString('en-US'));txt('tSite',Math.round(Math.max(0,Math.min(1,(use-imp)/use))*100)+'%');
+ txt('tPeak',kw(Math.max(0,pk)));document.getElementById('tPeakS').textContent='vs '+kw(pk0)+' without the microgrid';
+ txt('tIE',Math.round(imp).toLocaleString('en-US')+' / '+Math.round(exp).toLocaleString('en-US'));
+ document.getElementById('assume').innerHTML=M[st.b].ass.map(function(a){return '<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>'}).join('')+'<dt>Recovered heat today</dt><dd>'+Math.round(heat/29.31).toLocaleString('en-US')+' therms</dd>';
+}
+st.t=st.h;st.target=null;
+function all(){var prev=lastShown;simulate();drawBuilding();totals();lastHour=-1;if(prev)blend={from:prev,t0:performance.now()};}
+document.querySelectorAll('.opt').forEach(function(o){o.onclick=function(){document.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===o)});st.b=o.dataset.b;lastDark=null;all();}});
+document.querySelectorAll('.seg button').forEach(function(o){o.onclick=function(){document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===o)});st.s=+o.dataset.s;lastDark=null;all();}});
+var hr=document.getElementById('hr'),dragging=false;
+hr.addEventListener('pointerdown',function(){dragging=true});window.addEventListener('pointerup',function(){dragging=false});
+hr.oninput=function(){st.target=+hr.value;if(playing)st.t=st.target;};
+document.getElementById('ch').addEventListener('click',function(e){var r=e.target.closest('[data-h]');if(r){st.target=+r.dataset.h;}});
+var playing=false,pi=document.getElementById('pi'),pb=document.getElementById('play');
+var cpi=document.getElementById('cpi'),ctl=document.getElementById('ctl');
+function togglePlay(){playing=!playing;st.target=null;pi.innerHTML=playing?'<rect x=&quot;3&quot; y=&quot;2&quot; width=&quot;3&quot; height=&quot;10&quot; fill=&quot;#fff&quot;/><rect x=&quot;8&quot; y=&quot;2&quot; width=&quot;3&quot; height=&quot;10&quot; fill=&quot;#fff&quot;/>':'<path d=&quot;M3 1.5v11l9-5.5z&quot; fill=&quot;#fff&quot;/>';cpi.innerHTML=playing?'<rect x=&quot;348.5&quot; y=&quot;248.5&quot; width=&quot;2.6&quot; height=&quot;9&quot; fill=&quot;#fff&quot;/><rect x=&quot;354.9&quot; y=&quot;248.5&quot; width=&quot;2.6&quot; height=&quot;9&quot; fill=&quot;#fff&quot;/>':'<path d=&quot;M349.5 248 v10 l8 -5 z&quot; fill=&quot;#fff&quot;/>';var l=playing?'Pause':'Play the day';pb.setAttribute('aria-label',l);ctl.setAttribute('aria-label',l);}
+pb.onclick=togglePlay;ctl.addEventListener('click',togglePlay);ctl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePlay();}});
+var HOUR_SEC=2.6,prevNow=null;
+function frame(now){
+ var dt=prevNow==null?0:Math.min(.1,(now-prevNow)/1000);prevNow=now;
+ if(playing){st.t=(st.t+dt/HOUR_SEC)%24;}
+ else if(st.target!=null){var dd=st.target-st.t;if(Math.abs(dd)<.005){st.t=st.target;st.target=null;}else st.t+=dd*Math.min(1,dt*3.2);}
+ if(!dragging||playing){if(Math.abs(+hr.value-st.t)>.004&amp;&amp;st.target==null)hr.value=st.t.toFixed(2);}
+ paint(now);
+ if(!reduce)FL.forEach(function(k){var f=flowSt[k];if(f&amp;&amp;f.v){off[k]=(off[k]-f.v*dt)%1400;document.getElementById(k).setAttribute('stroke-dashoffset',off[k].toFixed(1));}});
+ requestAnimationFrame(frame);
+}
+all();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
+"></iframe>
+
+<footer class="fl" style="font-family: IBM Plex Sans, system-ui, sans-serif; background-color: #0E2133; background-image: linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px); background-size: 32px 32px; color: #C3D2DF; width: 100%">
+<div style="max-width: 1240px; margin: 0 auto; padding: 80px 40px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 28px; padding-bottom: 56px">
+<div><div style="font-family: IBM Plex Mono, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 18px">■&nbsp; Let's talk</div><h2 style="font-family: Space Grotesk, sans-serif; font-size: 46px; line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 10px; color: #fff; font-weight: 600">People think it's magic.</h2><p style="font-size: 18px; margin: 0">We call it Engineering. Let's talk about your project.</p></div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap"><a href="#p-contact" style="background: #236FA1; color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 2px">Start a Project →</a><a href="tel:585-272-4650" style="border: 1px solid rgba(255,255,255,0.35); color: #fff; font-weight: 600; padding: 16px 26px; border-radius: 2px">585-272-4650</a></div>
+</div>
+<div class="tb" style="font-size: 14px">
+<div><div class="tbk">Firm</div><img src="assets/ed8cceacc852c5f7d3ce119442e29bde.png" alt="Energy Concepts" style="height: 46px; width: auto"><p style="line-height: 1.6; margin: 14px 0 0">Integrated Energy Concepts Engineering, P.C.<br>Rochester &amp; Brooklyn, New York</p><a href="https://www.linkedin.com/company/integrated-energy-concepts-engineering-pc/" aria-label="Energy Concepts on LinkedIn" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 600; color: #fff" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"></path></svg>LinkedIn</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Services</div><a href="#p-cogen">Cogeneration (CHP)</a><a href="#p-services">MEP Design</a><a href="#p-services">Microgrids</a><a href="#p-datacenters">Data Centers &amp; Plato5X</a><a href="#p-compliance">Energy Compliance</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Company</div><a href="#p-about">About &amp; Team</a><a href="#p-projects">Projects &amp; Clients</a><a href="#p-stories">Client Stories</a><a href="#p-contact">Contact</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div class="tbk" style="margin-bottom: 4px">Free tools</div><a href="https://nycenergy.watch" target="_blank" rel="noopener">NYC Energy Watch ↗</a><a href="#p-calculator">CHP Savings Calculator ↗</a><a href="#p-microgrid">Microgrid Simulator ↗</a></div>
 </div>
 <div class="tbr"><div>© 2026 Integrated Energy Concepts Engineering, P.C.</div><div>Est. Oct 1999</div><div>Scale: NTS</div><div>Sheet 1 of 1</div></div>
 </div>

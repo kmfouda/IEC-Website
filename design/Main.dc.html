@@ -25,6 +25,12 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 .beat-ring{transform-box:fill-box;transform-origin:center;animation:ring 1.2s ease-out infinite}
 @keyframes ring{0%{transform:scale(1);opacity:.55}14%{opacity:.55}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
 @media (prefers-reduced-motion: reduce){.beat,.beat-ring{animation:none}.beat-ring{opacity:0}}
+.mg-a,.mg-b{opacity:0;animation:mga 12s linear infinite}
+.mg-b{animation-name:mgb}
+@keyframes mga{0%{opacity:0}8%{opacity:1}42%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes mgb{0%{opacity:0}50%{opacity:0}58%{opacity:1}92%{opacity:1}100%{opacity:0}}
+.dash2.batt{animation-delay:-6s}
+@media (prefers-reduced-motion: reduce){.mg-a,.mg-b{animation:none;opacity:0}}
 @media (max-width:760px){.wrap{padding:0 20px}.hide-sm{display:none !important}}
 </style>
 </helmet>
@@ -35,7 +41,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px">
 <a href="#top" style="display: flex; align-items: center"><img src="assets/436171c31b550f77ccc10e8726b5905e.png" alt="Energy Concepts" style="height: 54px; width: auto"></a>
 <nav class="hide-sm" style="display: flex; gap: 22px; font-size: 14px; font-weight: 500; color: #4A5A69; flex-wrap: wrap">
-<a href="A-Services.dc.html">Services</a><a href="A-Cogeneration.dc.html">Cogeneration</a><a href="A-DataCenters.dc.html">Data Centers</a><a href="A-Compliance.dc.html">Energy Compliance</a><a href="A-Projects.dc.html">Projects &amp; Clients</a><a href="A-About.dc.html">About</a>
+<a href="A-Services.dc.html">Services</a><a href="A-Cogeneration.dc.html">Cogeneration</a><a href="https://claude.ai/artifact/M9zoEAeZrzzrUHVeTPJrb7">Microgrids</a><a href="A-DataCenters.dc.html">Data Centers</a><a href="A-Compliance.dc.html">Energy Compliance</a><a href="A-Projects.dc.html">Projects &amp; Clients</a><a href="A-About.dc.html">About</a>
 </nav>
 <div style="display: flex; align-items: center; gap: 18px">
 
@@ -56,12 +62,18 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <a href="A-Projects.dc.html" style="border: 1px solid #C9D6E2; color: #0E2133; font-weight: 600; font-size: 15px; padding: 16px 26px; border-radius: 6px">See Our Projects</a>
 </div>
 </div>
-<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
-<svg viewBox="0 0 480 440" style="width: 100%; max-width: 520px" role="img" aria-label="Microgrid diagram: solar panels, battery storage, a CHP engine and the utility grid connect to a microgrid controller that powers the building; power flows both ways with the grid and the battery, and recovered heat from the CHP engine heats and cools the building">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 16px">
+<svg viewBox="0 0 480 440" style="width: 100%; max-width: 520px" role="img" aria-label="Microgrid diagram: natural gas fuels a CHP engine; solar panels, battery storage, a CHP engine and the utility grid connect to a microgrid controller that powers the building; power is imported from or exported to the grid, and the battery charges or discharges, and recovered heat from the CHP engine heats and cools the building">
 <defs><linearGradient id="mgbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FAFF"/><stop offset="1" stop-color="#DDEEFB"/></linearGradient></defs>
 <rect x="0" y="0" width="480" height="440" rx="24" fill="url(#mgbg)" stroke="#CFE2F3"/>
 <g fill="none" stroke-width="2.5">
-<path class="dash" d="M130 68 H222 V188" stroke="#497BAA"/><path class="dash2" d="M350 68 H258 V188" stroke="#497BAA"/><path class="dash2" d="M130 220 H206" stroke="#497BAA"/><path class="dash" d="M274 220 H350" stroke="#497BAA"/><path class="dash" d="M130 362 H186 V236 H212" stroke="#497BAA"/><path class="dash" d="M130 398 H405 V264" stroke="#E8892B"/>
+<path class="dash" d="M130 68 H222 V188" stroke="#497BAA"/><path class="dash2" d="M350 68 H258 V188" stroke="#497BAA"/><path class="dash2 batt" d="M130 220 H206" stroke="#497BAA"/><path class="dash" d="M274 220 H350" stroke="#497BAA"/><path class="dash" d="M130 362 H186 V236 H212" stroke="#497BAA"/><path class="dash" d="M130 398 H405 V264" stroke="#E8892B"/>
+</g>
+<g class="ng"><rect x="30" y="281" width="90" height="26" rx="13" fill="#fff" stroke="#D5E3F0"/><path d="M46 300 c-5 -3 -5 -9 0 -13 c0 4 3 5 4 4 c1 -3 0 -6 -2 -8 c6 2 9 8 6 13 c-1 3 -4 4 -8 4 z" fill="#F2A33A"/><text x="88" y="298" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="600" fill="#0E2133">Natural Gas</text></g>
+<path class="dash" d="M75 307 V328" fill="none" stroke="#6F8498" stroke-width="2.5"/>
+<g font-family="Inter, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">
+<text class="mg-a" x="304" y="58" fill="#236FA1">Import</text><text class="mg-b" x="304" y="58" fill="#2E9E6A">Export</text>
+<text class="mg-a" x="163" y="208" fill="#2E9E6A">Charging</text><text class="mg-b" x="163" y="208" fill="#236FA1">Discharging</text>
 </g>
 <text x="300" y="388" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#B5651D">Heating &amp; Cooling</text>
 <g><rect x="20" y="24" width="110" height="88" rx="14" fill="#fff" stroke="#D5E3F0"/><circle cx="97" cy="42" r="6" fill="#F2A33A"/><polygon points="51,66 91,66 99,46 59,46" fill="#DCEBF8" stroke="#236FA1" stroke-width="2" stroke-linejoin="round"/><path d="M72.3 46 L64.3 66 M85.7 46 L77.7 66 M55 56 H95 M71 66 V74 M65 74 H77" stroke="#236FA1" stroke-width="1.6" fill="none"/><text x="75" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="600" fill="#0E2133">Solar PV</text></g>
@@ -79,6 +91,7 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 <text x="240" y="280" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0E2133">Microgrid</text>
 <text x="240" y="294" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="#0E2133">Controller</text>
 </svg>
+<a href="https://claude.ai/artifact/M9zoEAeZrzzrUHVeTPJrb7#sim" style="font-weight: 600; font-size: 15px; color: #236FA1; border-bottom: 1.5px solid #236FA1; padding-bottom: 2px">Try the interactive microgrid simulator →</a>
 </div>
 </div>
 </section>
