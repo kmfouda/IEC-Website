@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microgrids · Energy Concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0E2133;--text:#4A5A69;--muted:#6B7A88;--bg:#F3F7FA;--card:#fff;--bd:#E3E9EF;--acc:#236FA1;--acc2:#497BAA;--r:14px;--rb:99px;--head:Sora,sans-serif;--body:Inter,system-ui,sans-serif;--lbl:Inter,sans-serif;--lblT:none;--lblS:0;--sky1:#DDEEFB;--sky2:#F4FAFF}
+html[data-t=b]{--ink:#16191D;--text:#4A4E54;--muted:#6A6E73;--bg:#F5F2EA;--card:#FFFDF8;--bd:#D8D1C3;--acc:#C2410C;--acc2:#F06A1F;--r:2px;--rb:2px;--head:"Space Grotesk",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--lbl:"IBM Plex Mono",monospace;--lblT:uppercase;--lblS:.08em}
+html[data-t=c]{--ink:#0E2133;--text:#4A5A69;--muted:#6B7A88;--bg:#F3F7FA;--card:#fff;--bd:#DDE6EE;--acc:#236FA1;--acc2:#4A90C8;--r:2px;--rb:2px;--head:"Space Grotesk",sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--lbl:"IBM Plex Mono",monospace;--lblT:uppercase;--lblS:.08em}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body)}
+.wrap{max-width:1240px;margin:0 auto;padding:72px 40px 80px}
+.lbl{font-family:var(--lbl);text-transform:var(--lblT);letter-spacing:var(--lblS);font-size:12.5px;font-weight:600;color:var(--acc);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+html[data-t=b] .lbl::before,html[data-t=c] .lbl::before{content:"";width:9px;height:9px;background:var(--acc2)}
+h1{font-family:var(--head);font-size:48px;line-height:1.06;letter-spacing:-.03em;margin:0 0 14px;font-weight:700;max-width:760px}
+html[data-t=b] h1,html[data-t=c] h1{font-weight:600;letter-spacing:-.035em}
+.lead{font-size:17px;line-height:1.65;color:var(--text);margin:0 0 36px;max-width:720px}
+.controls{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin-bottom:16px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);padding:18px}
+html[data-t=b] .panel,html[data-t=c] .panel{border-color:var(--ink)}
+.ptitle{font-family:var(--lbl);text-transform:var(--lblT);letter-spacing:var(--lblS);font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.bldg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{all:unset;cursor:pointer;display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--bd);border-radius:var(--r);background:var(--card);font-family:var(--body)}
+.opt svg{flex:0 0 auto}
+.opt b{display:block;font-size:15px;color:var(--ink)}
+.opt span{font-size:12.5px;color:var(--muted)}
+.opt[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.opt:focus-visible,.seg button:focus-visible,.play:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{all:unset;cursor:pointer;text-align:center;padding:11px 6px;border:1.5px solid var(--bd);border-radius:var(--rb);font-weight:600;font-size:14px;color:var(--ink);font-family:var(--body)}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.time{display:flex;align-items:center;gap:14px;margin-top:14px}
+.play{all:unset;cursor:pointer;width:42px;height:42px;border-radius:var(--rb);background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+html[data-t=a] .play{border-radius:50%}
+input[type=range]{flex:1;accent-color:var(--acc);height:28px}
+.clock{font-family:var(--lbl);font-weight:600;font-size:15px;min-width:86px;text-align:right}
+.main{display:grid;grid-template-columns:1fr 300px;gap:16px}
+.dia{padding:10px}
+.dia svg{display:block;width:100%;height:auto}
+.flow{fill:none;stroke-linecap:round}
+.vl{font-family:var(--lbl);font-size:12px;font-weight:600}
+.fadeT{transition:opacity .9s ease}
+.win{transition:fill 1.4s ease}
+.intro{margin-bottom:72px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:48px}
+.btns .cta{margin-top:0;border:0;cursor:pointer;font:600 15px var(--body)}
+.cta.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.alert{background:var(--ink);color:#fff;border-radius:var(--r);padding:32px;margin-bottom:56px}
+.alert .lbl{color:#F5B97A}
+html[data-t=a] .alert .lbl,html[data-t=c] .alert .lbl{color:#8CC4EE}
+.alert-h{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.alert .src{font-family:var(--lbl);font-size:11.5px;letter-spacing:var(--lblS);text-transform:var(--lblT);color:#A9B6C3}
+.alert h2{font-family:var(--head);font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px;font-weight:600;max-width:820px}
+.alert p{color:#C9D4DE;font-size:16px;line-height:1.65;margin:0 0 22px;max-width:820px}
+.alert p.small{font-size:14px;margin:22px 0 0}
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.18);border-radius:var(--r)}
+.figs div{padding:18px 20px;border-right:1px solid rgba(255,255,255,.18)}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-family:var(--head);font-size:30px;letter-spacing:-.02em;color:#fff}
+.figs span{font-size:13px;color:#A9B6C3}
+.h2{font-family:var(--head);font-size:32px;letter-spacing:-.02em;margin:0 0 20px;font-weight:600}
+.h1b{font-family:var(--head);font-size:40px;line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;font-weight:600}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:56px}
+.why h3,.steps h3{font-family:var(--head);font-size:18px;margin:6px 0 8px;font-weight:600}
+.why p,.steps p{font-size:14.5px;line-height:1.6;color:var(--text);margin:0}
+.num{font-family:var(--lbl);font-size:12px;font-weight:700;color:var(--acc)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.steps>div{padding:18px 18px 0 0}
+.steps span{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;background:var(--acc);color:#fff;font-weight:700;border-radius:var(--rb);font-size:14px}
+html[data-t=a] .steps span{border-radius:50%}
+.simtop{padding-top:56px;border-top:1px solid var(--bd)}
+@media (max-width:900px){.figs,.why,.steps{grid-template-columns:1fr 1fr}.figs div:nth-child(2){border-right:0}.figs div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.18)}.alert{padding:22px}.alert h2{font-size:23px}.h1b{font-size:30px}}
+#ctl:focus{outline:none}#ctl:focus-visible .beat circle:nth-child(2){stroke:var(--ink);stroke-width:3}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{0%{transform:scale(1)}14%{transform:scale(1.16)}28%{transform:scale(1)}42%{transform:scale(1.12)}70%{transform:scale(1)}100%{transform:scale(1)}}
+.beat-ring{transform-box:fill-box;transform-origin:center;animation:ring 1.2s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.55}14%{opacity:.55}70%{transform:scale(1.9);opacity:0}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.beat,.beat-ring{animation:none}.beat-ring{opacity:0}}
+.stats{display:flex;flex-direction:column;gap:8px}
+.st{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card)}
+.st .k{font-size:13px;color:var(--text);display:flex;align-items:center;gap:8px}
+.st .k i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.st .v{font-family:var(--head);font-weight:700;font-size:19px}
+.soc{height:8px;border-radius:99px;background:var(--bd);overflow:hidden;margin-top:6px}
+.soc div{height:100%;background:#2E9E6A;transition:width .4s}
+.chart{margin-top:16px}
+.chart svg{display:block;width:100%;height:auto;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--text);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-2px}
+.sum{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.sum .panel b{display:block;font-family:var(--head);font-size:28px;letter-spacing:-.02em;margin-top:4px}
+.sum .panel span{font-size:13px;color:var(--text)}
+.ass{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ass dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:14px}
+.ass dt{color:var(--muted)}
+.ass dd{margin:0;font-weight:600;color:var(--ink)}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin:12px 0 0}
+.cta{display:inline-block;margin-top:14px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:13px 20px;border-radius:var(--rb)}
+@media (max-width:900px){.wrap{padding:48px 20px 60px}h1{font-size:34px}.controls,.main,.ass{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.bldg{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="intro">
+<div class="lbl">Microgrids</div>
+<h1>Keep the lights on when the grid can't.</h1>
+<p class="lead">A microgrid is a building's own power system: on-site CHP, solar, batteries and other DERs working together under one controller, connected to the utility but able to run without it. We have designed CHP plants and microgrids across New York since 1999, and our MicroGrid Operation Center watches them around the clock.</p>
+<div class="btns"><button class="cta" type="button" data-go="sim">Try the microgrid simulator ↓</button><a class="cta ghost" id="cta2" href="mailto:info@nrg-concepts.com">Talk to an engineer</a></div>
+
+<div class="alert">
+<div class="alert-h"><div class="lbl" style="margin:0">Why now</div><span class="src">NYISO 2026 Reliability Needs Assessment · Nov. 2026</span></div>
+<h2>New York's grid operator has found its first-ever statewide power shortfall.</h2>
+<p>NYISO projects that planned supply will not reliably meet demand starting in 2033. New York City and the Lower Hudson Valley show local needs even sooner, starting in 2032.</p>
+<div class="figs">
+<div><b>225 MW</b><span>statewide shortfall in 2033</span></div>
+<div><b>1,850+ MW</b><span>statewide shortfall by 2036</span></div>
+<div><b>~400 MW</b><span>New York City shortfall in 2032</span></div>
+<div><b>21 days</b><span>a year on emergency measures by 2036, up from about 3.5</span></div>
+</div>
+<p class="small">The drivers: about 2,700 MW of new data center and manufacturing load and about 4,000 MW of aging plants retiring. Winter is the weak spot: the new 1,250 MW Champlain Hudson line bringing Hydro-Québec hydropower into New York City is contracted for summer capacity, with no firm obligation to deliver in winter, when Québec needs its own power. NYISO says new resources must include energy storage, dependable demand reductions and flexible loads, and that the needs "must be addressed today."</p>
+</div>
+
+<h2 class="h2">Why microgrids and distributed energy matter</h2>
+<div class="why">
+<div class="panel"><div class="num">01</div><h3>Resilience</h3><p>When the grid goes down, a microgrid separates from it and keeps critical loads running: elevators, pumps, heat, refrigeration, servers.</p></div>
+<div class="panel"><div class="num">02</div><h3>Lower, steadier costs</h3><p>On-site CHP and solar cut what you buy from the utility, and the battery shaves the expensive afternoon and evening peaks.</p></div>
+<div class="panel"><div class="num">03</div><h3>Capacity where the city needs it</h3><p>Distributed energy resources (DERs) add supply right where demand is, inside New York City's load pocket, without waiting years for new transmission.</p></div>
+<div class="panel"><div class="num">04</div><h3>Ready for what's next</h3><p>A controller that already balances CHP, solar and storage can join demand response programs and add EV charging or electrification without a rebuild.</p></div>
+</div>
+
+<h2 class="h2">The Energy Concepts approach</h2>
+<div class="steps">
+<div><span>1</span><h3>Feasibility</h3><p>We start from 12 months of your utility bills and real Con Edison or National Grid rates, then size each piece honestly.</p></div>
+<div><span>2</span><h3>Design</h3><p>CHP, solar, battery storage, switchgear and controls engineered as one system, with the heat put to work.</p></div>
+<div><span>3</span><h3>Build and commission</h3><p>Permits, utility interconnection, construction administration and testing, through to a plant that runs as designed.</p></div>
+<div><span>4</span><h3>Operate</h3><p>Our MicroGrid Operation Center monitors every plant 24/7 with real-time data and utility rates.</p></div>
+</div>
+</section>
+<div id="sim" class="simtop">
+<div class="lbl">Microgrid simulator</div>
+<h2 class="h1b">Watch a microgrid run, hour by hour.</h2>
+<p class="lead">Pick a building and a season, then press play (or tap the microgrid controller) to run the day. The building's demand, the CHP plant, the solar array, the battery and the utility grid all respond, the same way our MicroGrid Operation Center sees them.</p>
+
+<div class="controls">
+<div class="panel">
+<div class="ptitle">1. Choose a building</div>
+<div class="bldg">
+<button class="opt" data-b="res" aria-pressed="true"><svg width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><path d="M3 38V24h7v14M32 38V20h7v18" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="10" width="16" height="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 15h2M23 15h2M17 20h2M23 20h2M17 25h2M23 25h2M17 30h2M23 30h2" stroke="currentColor" stroke-width="2"/><path d="M18 10V7h6v3M17 7l4-3 4 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 38h40" stroke="currentColor" stroke-width="2"/></svg><div><b>Residential high-rise</b><span>20 stories · New York City</span></div></button>
+<button class="opt" data-b="ind" aria-pressed="false"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V18l10 6v-6l10 6v-6l10 6V6h6v32z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 31h4M16 31h4M24 31h4" stroke="currentColor" stroke-width="2"/></svg><div><b>Industrial facility</b><span>Runs 24/7 · three shifts</span></div></button>
+</div>
+</div>
+<div class="panel">
+<div class="ptitle">2. Season and time of day</div>
+<div class="seg" role="group" aria-label="Season">
+<button data-s="0" aria-pressed="true">Winter</button><button data-s="1" aria-pressed="false">Spring</button><button data-s="2" aria-pressed="false">Summer</button><button data-s="3" aria-pressed="false">Fall</button>
+</div>
+<div class="time">
+<button class="play" id="play" aria-label="Play the day"><svg id="pi" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg></button>
+<input type="range" id="hr" min="0" max="23.99" step="0.01" value="13" aria-label="Time of day">
+<div class="clock" id="clock">1:00 PM</div>
+</div>
+</div>
+</div>
+
+<div class="main">
+<div class="panel dia">
+<svg viewBox="0 0 760 476" role="img" aria-labelledby="dtitle"><title id="dtitle">Live microgrid diagram</title>
+<defs>
+<linearGradient id="skyD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFE0F7"/><stop offset="1" stop-color="#EEF7FD"/></linearGradient>
+<linearGradient id="skyN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E2133"/><stop offset="1" stop-color="#2B4560"/></linearGradient>
+</defs>
+<!-- flows -->
+<path id="fSolar" class="flow" d="M170 62 H318 V200"/>
+<path id="fGrid" class="flow" d="M450 98 V160 H346 V201"/>
+<path id="fBatt" class="flow" d="M170 218 H301"/>
+<path id="fChp" class="flow" d="M170 392 H272 V256 H314"/>
+<path id="fNg" class="flow" d="M95 322 V350"/>
+<path id="fBld" class="flow" d="M368 230 H520"/>
+<path id="fHeat" class="flow" d="M170 432 H560 V424"/>
+<!-- nodes -->
+<g><rect x="20" y="18" width="150" height="88" rx="10" fill="var(--card)" stroke="var(--bd)"/><circle cx="140" cy="36" r="7" fill="#F2A33A"/><polygon points="48,72 98,72 108,46 58,46" fill="#FFF4D6" stroke="#C98A00" stroke-width="2" stroke-linejoin="round"/><path d="M74.7 46 L64.7 72 M91.3 46 L81.3 72 M53 59 H103" stroke="#C98A00" stroke-width="1.6"/><text x="95" y="96" text-anchor="middle" class="vl" fill="var(--ink)">Solar PV</text></g>
+<g><rect x="400" y="10" width="100" height="88" rx="10" fill="var(--card)" stroke="var(--bd)"/><path d="M440 66 L447 30 L453 30 L460 66 M434 38 H466 M439 47 H461 M443 56 L455 38 M457 56 L445 38" stroke="#6B7A88" stroke-width="1.8" fill="none" stroke-linejoin="round"/><text x="450" y="88" text-anchor="middle" class="vl" fill="var(--ink)">Utility Grid</text></g>
+<g><rect x="20" y="174" width="150" height="88" rx="10" fill="var(--card)" stroke="var(--bd)"/><rect x="56" y="194" width="70" height="30" rx="4" fill="none" stroke="#2E9E6A" stroke-width="2"/><rect x="126" y="202" width="5" height="14" rx="1" fill="#2E9E6A"/><rect id="socFill" x="60" y="198" width="62" height="22" rx="2" fill="#2E9E6A"/><text id="socTxt" x="91" y="214" text-anchor="middle" font-family="var(--lbl)" font-size="11" font-weight="700" fill="#fff">50%</text><text x="95" y="250" text-anchor="middle" class="vl" fill="var(--ink)">Battery (BESS)</text></g>
+<g><rect x="35" y="298" width="120" height="26" rx="13" fill="var(--card)" stroke="var(--bd)"/><path d="M53 317 c-5 -3 -5 -9 0 -13 c0 4 3 5 4 4 c1 -3 0 -6 -2 -8 c6 2 9 8 6 13 c-1 3 -4 4 -8 4 z" fill="#F2A33A"/><text x="103" y="315" text-anchor="middle" class="vl" style="font-size:11px" fill="var(--ink)">Natural Gas</text></g>
+<g><rect x="20" y="350" width="150" height="88" rx="10" fill="var(--card)" stroke="var(--bd)"/><circle cx="95" cy="385" r="18" fill="none" stroke="var(--acc)" stroke-width="2"/><path d="M84 385 q5.5 -11 11 0 t11 0" stroke="var(--acc)" stroke-width="2.2" fill="none" stroke-linecap="round"/><text x="95" y="426" text-anchor="middle" class="vl" fill="var(--ink)">CHP Engine</text></g>
+<g id="ctl" role="button" tabindex="0" aria-label="Play the day" style="cursor:pointer"><title>Click to play or pause</title><circle class="beat-ring" cx="330" cy="230" r="30" fill="none" stroke="var(--acc)" stroke-width="2"/><g class="beat"><circle cx="330" cy="230" r="38" fill="var(--acc)" opacity=".14"/><circle cx="330" cy="230" r="30" fill="var(--acc)"/><path d="M335 212 L321 234 H331 L326 250 L341 226 H331 Z" fill="#fff"/></g><circle cx="353" cy="253" r="10" fill="var(--ink)" stroke="var(--card)" stroke-width="2"/><g id="cpi"><path d="M349.5 248 v10 l8 -5 z" fill="#fff"/></g></g>
+<rect x="290" y="273" width="80" height="34" rx="4" fill="var(--card)" opacity=".92"/><text x="330" y="287" text-anchor="middle" class="vl" fill="var(--ink)">Microgrid</text><text x="330" y="302" text-anchor="middle" class="vl" fill="var(--ink)">Controller</text></g>
+<!-- building scene -->
+<g><rect x="520" y="40" width="220" height="384" rx="10" fill="url(#skyD)" stroke="var(--bd)"/><rect id="night" x="520" y="40" width="220" height="384" rx="10" fill="url(#skyN)" opacity="0" style="transition:opacity .6s"/>
+<circle id="sun" cx="630" cy="90" r="13" fill="#F2A33A" style="transition:all .6s"/><circle id="moon" cx="700" cy="70" r="10" fill="#E6EEF5" opacity="0" style="transition:opacity .6s"/>
+<g id="bRes"></g><g id="bInd"></g>
+<text id="bName" x="630" y="458" text-anchor="middle" class="vl" fill="var(--ink)"></text>
+</g>
+<!-- value labels -->
+<text id="vSolar" x="244" y="54" text-anchor="middle" class="vl" fill="#B57800"></text>
+<text id="vGridT" x="462" y="122" class="vl fadeT"></text><text id="vGrid" x="462" y="138" class="vl"></text>
+<text id="vBattT" x="235" y="204" text-anchor="middle" class="vl fadeT"></text><text id="vBatt" x="235" y="240" text-anchor="middle" class="vl"></text>
+<text id="vChp" x="236" y="384" text-anchor="middle" class="vl" fill="var(--acc)"></text>
+<text id="vBld" x="444" y="222" text-anchor="middle" class="vl" fill="var(--ink)"></text>
+<text id="vHeat" x="360" y="451" text-anchor="middle" class="vl" fill="#B5651D"></text><text id="vHeat2" x="360" y="466" text-anchor="middle" class="vl" fill="#B5651D"></text>
+</svg>
+</div>
+<div class="stats" aria-live="polite">
+<div class="st"><span class="k"><i style="background:var(--ink)"></i>Building demand</span><span class="v" id="sLoad"></span></div>
+<div class="st"><span class="k"><i style="background:var(--acc)"></i>CHP plant</span><span class="v" id="sChp"></span></div>
+<div class="st"><span class="k"><i style="background:#E0A21B"></i>Solar PV</span><span class="v" id="sSol"></span></div>
+<div class="st" style="display:block"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="k"><i style="background:#2E9E6A"></i><span id="sBattK">Battery</span></span><span class="v" id="sBatt"></span></div><div class="soc"><div id="socBar"></div></div></div>
+<div class="st"><span class="k"><i style="background:#8A96A3"></i><span id="sGridK">Utility grid</span></span><span class="v" id="sGrid"></span></div>
+<div class="st"><span class="k"><i style="background:#E8892B"></i><span id="sHeatK">Recovered heat</span></span><span class="v" id="sHeat"></span></div>
+</div>
+</div>
+
+<div class="panel chart">
+<div class="ptitle">Where the power comes from, all day (click an hour)</div>
+<svg id="ch" viewBox="0 0 760 230" role="img" aria-label="24-hour chart of building demand and supply by source"></svg>
+<div class="legend"><span><i style="background:var(--acc)"></i>CHP</span><span><i style="background:#E0A21B"></i>Solar</span><span><i style="background:#2E9E6A"></i>Battery discharging</span><span><i style="background:#B8C2CC"></i>Grid import</span><span><i style="background:#9FD3B5"></i>Battery charging</span><span><i style="background:#F3C79A"></i>Export</span><span><i style="background:var(--ink);height:3px;vertical-align:3px"></i>Building demand</span></div>
+</div>
+
+<div class="sum">
+<div class="panel"><div class="ptitle">Energy used today</div><b id="tUse"></b><span>kWh</span></div>
+<div class="panel"><div class="ptitle">Made on site</div><b id="tSite"></b><span>of the day's demand</span></div>
+<div class="panel"><div class="ptitle">Peak grid demand</div><b id="tPeak"></b><span id="tPeakS"></span></div>
+<div class="panel"><div class="ptitle">Grid import / export</div><b id="tIE"></b><span>kWh in / kWh out</span></div>
+</div>
+
+<div class="ass">
+<div class="panel"><div class="ptitle">Behind the numbers</div><dl id="assume"></dl></div>
+<div class="panel"><div class="ptitle">How the controller decides</div>
+<p class="note" style="margin-top:0;color:var(--text);font-size:14px">The CHP plant runs to meet the building's heat demand, so it runs hardest in winter. Solar comes first whenever the sun is up. Surplus power charges the battery, and anything left is exported. During the afternoon and evening peak the battery discharges to cut grid demand, and overnight it tops up from cheaper grid power.</p>
+<p class="note">Illustrative model based on typical buildings, not a design. We size every system from 12 months of your utility bills.</p>
+<a class="cta" id="cta" href="mailto:info@nrg-concepts.com">Talk to an engineer about your building</a>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+var T=(window.MG_THEME||new URLSearchParams(location.search).get('theme')||'a').toLowerCase();
+document.documentElement.setAttribute('data-t',T);
+if(location.hash==='#sim'){setTimeout(function(){var el=document.getElementById('sim');if(el)el.scrollIntoView({block:'start'});},300);}
+document.querySelectorAll('[data-go]').forEach(function(bn){bn.addEventListener('click',function(){var el=document.getElementById(bn.getAttribute('data-go'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});});});
+['cta','cta2'].forEach(function(id){var cta=document.getElementById(id);if(cta&&window.MG_CONTACT_HASH){cta.setAttribute('href','#');cta.addEventListener('click',function(e){e.preventDefault();try{window.parent.location.hash=window.MG_CONTACT_HASH;}catch(err){}});}});
+var SEASONS=['Winter','Spring','Summer','Fall'];
+var SHAPE_RES=[.62,.57,.54,.53,.55,.62,.80,.98,1.0,.92,.88,.88,.90,.90,.92,.98,1.10,1.28,1.40,1.42,1.36,1.22,1.0,.78];
+var SHAPE_IND=[.95,.94,.93,.93,.94,.97,1.02,1.05,1.06,1.06,1.07,1.07,1.05,1.06,1.07,1.06,1.04,1.02,.99,.97,.96,.96,.95,.95];
+var SUN=[{rise:7,set:17,pk:.45},{rise:6,set:19,pk:.78},{rise:5,set:20,pk:.88},{rise:6,set:18,pk:.62}];
+var M={
+ res:{name:'Residential high-rise',short:'20-story residential · NYC',avg:[150,130,225,140],shape:SHAPE_RES,summerAfternoon:.12,
+  chp:{kw:130,run:function(s,h){var day=h>=5&&h<=22;return s===0?1:s===2?(day?1:.5):(day?1:.5)}},
+  pv:60,bess:{kw:100,kwh:300},peak:[16,21],heatPerKw:1.6,
+  ass:[['Building','20 stories, about 200 apartments, 200,000 sq ft'],['Electricity use','about 1.4 million kWh a year'],['CHP plant','130 kW (2 × 65 kW), heat for hot water and heating'],['Solar PV','60 kW on the roof'],['Battery','100 kW / 300 kWh'],['Utility','Con Edison, export where allowed']]},
+ ind:{name:'Industrial facility',short:'24/7 industrial',avg:[880,860,980,870],shape:SHAPE_IND,summerAfternoon:.05,
+  chp:{kw:800,run:function(s,h){return s===2?.9:1}},
+  pv:400,bess:{kw:500,kwh:1000},peak:[13,19],heatPerKw:1.5,
+  ass:[['Facility','150,000 sq ft plant, three shifts, 24/7'],['Electricity use','about 7.9 million kWh a year'],['CHP plant','800 kW (2 × 400 kW), process heat and hot water'],['Solar PV','400 kW on the roof and carports'],['Battery','500 kW / 1,000 kWh'],['Utility','grid connected, export where allowed']]}
+};
+var st={b:'res',s:0,h:13,day:null};
+function solar(m,s,h){var u=SUN[s];if(h<u.rise||h>u.set)return 0;var x=(h-u.rise)/(u.set-u.rise);return m.pv*u.pk*Math.pow(Math.sin(Math.PI*x),1.3)}
+function simulate(){
+ var m=M[st.b],s=st.s,out=[],cap=m.bess.kwh,P=m.bess.kw,eff=.92,soc=cap*.4;
+ for(var pass=0;pass<2;pass++){out=[];
+  for(var h=0;h<24;h++){
+   var L=m.avg[s]*m.shape[h]; if(s===2&&h>=12&&h<=19)L*=1+m.summerAfternoon;
+   var C=m.chp.kw*m.chp.run(s,h), S=solar(m,s,h), net=L-C-S, b=0, g=0;
+   if(net<0){var ch=Math.min(P,-net,(cap-soc)/eff);soc+=ch*eff;b=-ch;g=net+ch;}
+   else if(h>=m.peak[0]&&h<=m.peak[1]){var d=Math.min(P,net,(soc-cap*.1)/(m.peak[1]-h+1));d=Math.max(0,d);soc-=d;b=d;g=net-d;}
+   else if(h<=5&&soc<cap*.9){var c2=Math.min(P*.6,(cap*.9-soc)/eff);soc+=c2*eff;b=-c2;g=net+c2;}
+   else g=net;
+   out.push({L:L,C:C,S:S,B:b,G:g,soc:soc/cap,H:C*m.heatPerKw,noMG:L});
+  }}
+ st.day=out;
+}
+function kw(v){return Math.round(Math.abs(v)).toLocaleString('en-US')+' kW'}
+function th(v){var t=v/29.31;return (t<10?t.toFixed(1):Math.round(t).toLocaleString('en-US'))+' therms/hr'}
+function txt(id,t,c){var e=document.getElementById(id);if(e.textContent!==t)e.textContent=t;if(c)e.setAttribute('fill',c)}
+function clockLbl(t){var m=Math.round(t*60/5)*5,h=Math.floor(m/60)%24,mm=m%60,ap=h<12?'AM':'PM',x=h%12===0?12:h%12;return x+':'+(mm<10?'0':'')+mm+' '+ap}
+var HEATLBL=['Heat for heating','Available heat for cooling and heating','Heat for absorption cooling','Available heat for cooling and heating'];
+var FL=['fSolar','fGrid','fBatt','fChp','fNg','fBld','fHeat'],off={},reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+FL.forEach(function(k){off[k]=0});
+var flowSt={};
+function setFlow(id,p,max,color,dir){var e=document.getElementById(id),on=p>.5;e.setAttribute('stroke',on?color:'#C9D3DC');e.setAttribute('stroke-width',on?(2.5+3.5*Math.min(1,p/max)).toFixed(2):2);e.setAttribute('stroke-dasharray',on?'8 6':'3 6');flowSt[id]={v:on?(14+46*Math.min(1,p/max))*(dir||1):0};}
+function drawBuilding(){
+ var r=document.getElementById('bRes'),i=document.getElementById('bInd');
+ if(!r.childNodes.length){var s='';
+  s+='<path d="M536 424 V250 H544 V236 H548 V214 H551 V196 H553 V176 H555 V196 H557 V214 H560 V236 H564 V250 H572 V424 Z" fill="#C9D6E2"/>';
+  s+='<path d="M690 424 V262 H702 V250 H716 V262 H728 V424 Z" fill="#D5E0EA"/><path d="M574 424 V286 H584 V424 Z" fill="#D5E0EA"/>';
+  s+='<rect x="524" y="312" width="58" height="112" fill="#E2E8EE" stroke="#0E2133" stroke-width="1.2"/>';
+  for(var f2=0;f2<7;f2++)for(var c2=0;c2<3;c2++)s+='<rect class="win" x="'+(531+c2*17)+'" y="'+(320+f2*14.5)+'" width="9" height="7" fill="#9EB4C8"/>';
+  s+='<path d="M538 312 v-10 h10 v10 M536 302 l7 -6 l7 6" fill="#B89A73" stroke="#0E2133" stroke-width="1"/>';
+  s+='<rect x="680" y="348" width="56" height="76" fill="#C98F6E" stroke="#0E2133" stroke-width="1.2"/><path d="M680 356 h56" stroke="#0E2133" stroke-width="1"/>';
+  for(var f3=0;f3<4;f3++)for(var c3=0;c3<3;c3++)s+='<rect class="win" x="'+(687+c3*17)+'" y="'+(362+f3*15)+'" width="9" height="8" fill="#9EB4C8"/>';
+  s+='<rect x="590" y="140" width="84" height="284" fill="#E9EEF3" stroke="#0E2133" stroke-width="1.5"/>';
+  for(var f=0;f<20;f++)for(var c=0;c<4;c++)s+='<rect class="win" x="'+(597+c*19)+'" y="'+(148+f*13.2)+'" width="11" height="7" fill="#9EB4C8"/>';
+  s+='<path d="M650 140 v-8 M664 140 v-8 M648 132 h18" stroke="#0E2133" stroke-width="1.2"/><path d="M647 132 v-14 h20 v14 z" fill="#B89A73" stroke="#0E2133" stroke-width="1.2"/><path d="M645 118 l12 -9 l12 9 z" fill="#8C6B4A" stroke="#0E2133" stroke-width="1.2"/><path d="M647 125 h20" stroke="#0E2133" stroke-width=".8"/>';
+  s+='<rect x="622" y="404" width="20" height="20" fill="#0E2133"/><path d="M520 424 h220" stroke="#0E2133" stroke-width="1.5"/>';
+  r.innerHTML=s;}
+ if(!i.childNodes.length){var t='<path d="M540 424 V300 L585 326 V300 L630 326 V300 L675 326 V270 H700 V424 Z" fill="#E9EEF3" stroke="#0E2133" stroke-width="1.5" stroke-linejoin="round"/>';for(var k=0;k<6;k++)t+='<rect class="win" x="'+(552+k*24)+'" y="350" width="14" height="22" fill="#9EB4C8"/>';t+='<rect x="600" y="392" width="40" height="32" fill="#0E2133"/><rect x="560" y="392" width="24" height="32" fill="#6B7A88"/>';i.innerHTML=t;}
+ r.style.display=st.b==='res'?'':'none';i.style.display=st.b==='ind'?'':'none';
+}
+var KEYS=['L','C','S','B','G','soc','H'];
+function at(t){var D=st.day,i=Math.floor(t)%24,j=(i+1)%24,f=t-Math.floor(t),o={};KEYS.forEach(function(k){o[k]=D[i][k]*(1-f)+D[j][k]*f});return o}
+var blend=null,lastShown=null;
+function valuesNow(now){var v=at(st.t);if(blend){var k=Math.min(1,(now-blend.t0)/700);k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;var o={};KEYS.forEach(function(x){o[x]=blend.from[x]*(1-k)+v[x]*k});if(k>=1)blend=null;return o}return v}
+var lastDark=null,lastHour=-1;
+function paint(now){
+ var m=M[st.b],d=valuesNow(now),t=st.t,u=SUN[st.s];lastShown=d;
+ txt('clock',clockLbl(t));
+ var x=(t-u.rise)/(u.set-u.rise),alt=Math.sin(Math.PI*Math.min(1,Math.max(0,x)));
+ var dusk=Math.min(1,Math.max(0,Math.min(t-(u.rise-.75),(u.set+.75)-t)/1.5));
+ document.getElementById('night').setAttribute('opacity',(0.92*(1-dusk)).toFixed(3));
+ var sun=document.getElementById('sun');sun.setAttribute('opacity',dusk.toFixed(3));sun.setAttribute('cx',(545+170*Math.min(1,Math.max(0,x))).toFixed(1));sun.setAttribute('cy',(112-46*alt).toFixed(1));
+ document.getElementById('moon').setAttribute('opacity',(1-dusk).toFixed(3));
+ var dark=dusk<.5;if(dark!==lastDark){lastDark=dark;document.querySelectorAll('.win').forEach(function(w,k){w.setAttribute('fill',dark?((k*7)%5<3?'#F6D365':'#3A5470'):'#9EB4C8')});txt('bName',(dark?'Night · ':'')+m.short,'var(--ink)');}
+ var max=Math.max(m.chp.kw,m.avg[2]*1.5);
+ setFlow('fSolar',d.S,max,'#E0A21B',1);setFlow('fChp',d.C,max,'var(--acc)',1);setFlow('fNg',d.C,max,'#8A96A3',1);setFlow('fBld',d.L,max,'var(--ink)',1);setFlow('fHeat',d.H,max*1.5,'#E8892B',1);
+ setFlow('fGrid',Math.abs(d.G),max,d.G>=0?'#6B7A88':'#D9822B',d.G>=0?1:-1);
+ setFlow('fBatt',Math.abs(d.B),max,'#2E9E6A',d.B>=0?1:-1);
+ txt('vSolar',d.S>.5?kw(d.S):'');txt('vChp',d.C>.5?kw(d.C):'');txt('vBld',kw(d.L));
+ txt('vHeat',d.H>.5?HEATLBL[st.s]:'');txt('vHeat2',d.H>.5?th(d.H):'');
+ var gOn=Math.abs(d.G)>.5;document.getElementById('vGridT').style.opacity=gOn?1:0;txt('vGridT',d.G>=0?'IMPORT':'EXPORT',d.G>=0?'#6B7A88':'#C46A12');txt('vGrid',gOn?kw(d.G):'',d.G>=0?'#6B7A88':'#C46A12');
+ var bOn=Math.abs(d.B)>.5;document.getElementById('vBattT').style.opacity=bOn?1:0;txt('vBattT',d.B<0?'CHARGING':'DISCHARGING','#2E9E6A');txt('vBatt',bOn?kw(d.B):'','#2E9E6A');
+ document.getElementById('socFill').setAttribute('width',(62*Math.max(.04,d.soc)).toFixed(1));txt('socTxt',Math.round(d.soc*100)+'%');
+ txt('sLoad',kw(d.L));txt('sChp',kw(d.C));txt('sSol',kw(d.S));txt('sHeat',th(d.H));txt('sHeatK',HEATLBL[st.s]);
+ txt('sBattK',!bOn?'Battery · idle':d.B<0?'Battery · charging':'Battery · discharging');txt('sBatt',kw(d.B));
+ document.getElementById('socBar').style.width=(d.soc*100).toFixed(1)+'%';
+ txt('sGridK',!gOn?'Utility grid':d.G>0?'Grid · importing':'Grid · exporting');txt('sGrid',kw(d.G));
+ var hh=Math.floor(t)%24;if(hh!==lastHour){lastHour=hh;chart();}
+}
+function chart(){
+ var ch=document.getElementById('ch'),D=st.day,W=760,H=230,l=46,r=10,t=12,b=34,mx=0,mn=0,cur=Math.floor(st.t)%24;
+ D.forEach(function(d){mx=Math.max(mx,d.L,d.C+d.S+Math.max(0,d.B)+Math.max(0,d.G));mn=Math.min(mn,Math.min(0,d.G)+Math.min(0,d.B))});
+ mx*=1.1;mn*=1.15;var sy=function(v){return t+(mx-v)/(mx-mn)*(H-t-b)},bw=(W-l-r)/24,s='';
+ var step=mx>800?250:mx>300?100:50;for(var v=0;v<=mx;v+=step)s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+sy(v)+'" y2="'+sy(v)+'" stroke="#E3E9EF"/><text x="'+(l-6)+'" y="'+(sy(v)+4)+'" text-anchor="end" font-size="10" fill="#6B7A88">'+v+'</text>';
+ s+='<line x1="'+l+'" x2="'+(W-r)+'" y1="'+sy(0)+'" y2="'+sy(0)+'" stroke="#8A96A3"/>';
+ D.forEach(function(d,h){var x=l+h*bw+2,w=bw-4,y=0;
+  [[d.C,'var(--acc)'],[d.S,'#E0A21B'],[Math.max(0,d.B),'#2E9E6A'],[Math.max(0,d.G),'#B8C2CC']].forEach(function(p){if(p[0]>0){s+='<rect x="'+x+'" y="'+sy(y+p[0])+'" width="'+w+'" height="'+(sy(y)-sy(y+p[0]))+'" fill="'+p[1]+'"/>';y+=p[0];}});
+  var z=0;[[Math.min(0,d.B),'#9FD3B5'],[Math.min(0,d.G),'#F3C79A']].forEach(function(p){if(p[0]<0){s+='<rect x="'+x+'" y="'+sy(z)+'" width="'+w+'" height="'+(sy(z+p[0])-sy(z))+'" fill="'+p[1]+'"/>';z+=p[0];}});
+  s+='<rect data-h="'+h+'" x="'+(l+h*bw)+'" y="'+t+'" width="'+bw+'" height="'+(H-t-b)+'" fill="'+(h===cur?'rgba(35,111,161,.10)':'transparent')+'" stroke="'+(h===cur?'var(--acc)':'none')+'"/>';
+  if(h%3===0)s+='<text x="'+(l+h*bw+bw/2)+'" y="'+(H-14)+'" text-anchor="middle" font-size="10" fill="#6B7A88">'+(h===0?'12a':h<12?h+'a':h===12?'12p':(h-12)+'p')+'</text>';});
+ var pts=D.map(function(d,h){return (l+h*bw+bw/2)+','+sy(d.L)}).join(' ');
+ s+='<polyline points="'+pts+'" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><text x="'+(l-34)+'" y="'+(t+4)+'" font-size="10" fill="#6B7A88">kW</text>';
+ ch.innerHTML=s;
+}
+function totals(){
+ var D=st.day,use=0,imp=0,exp=0,pk=0,pk0=0,heat=0;
+ D.forEach(function(d){use+=d.L;imp+=Math.max(0,d.G);exp+=Math.max(0,-d.G);pk=Math.max(pk,d.G);pk0=Math.max(pk0,d.L);heat+=d.H});
+ txt('tUse',Math.round(use).toLocaleString('en-US'));txt('tSite',Math.round(Math.max(0,Math.min(1,(use-imp)/use))*100)+'%');
+ txt('tPeak',kw(Math.max(0,pk)));document.getElementById('tPeakS').textContent='vs '+kw(pk0)+' without the microgrid';
+ txt('tIE',Math.round(imp).toLocaleString('en-US')+' / '+Math.round(exp).toLocaleString('en-US'));
+ document.getElementById('assume').innerHTML=M[st.b].ass.map(function(a){return '<dt>'+a[0]+'</dt><dd>'+a[1]+'</dd>'}).join('')+'<dt>Recovered heat today</dt><dd>'+Math.round(heat/29.31).toLocaleString('en-US')+' therms</dd>';
+}
+st.t=st.h;st.target=null;
+function all(){var prev=lastShown;simulate();drawBuilding();totals();lastHour=-1;if(prev)blend={from:prev,t0:performance.now()};}
+document.querySelectorAll('.opt').forEach(function(o){o.onclick=function(){document.querySelectorAll('.opt').forEach(function(x){x.setAttribute('aria-pressed',x===o)});st.b=o.dataset.b;lastDark=null;all();}});
+document.querySelectorAll('.seg button').forEach(function(o){o.onclick=function(){document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===o)});st.s=+o.dataset.s;lastDark=null;all();}});
+var hr=document.getElementById('hr'),dragging=false;
+hr.addEventListener('pointerdown',function(){dragging=true});window.addEventListener('pointerup',function(){dragging=false});
+hr.oninput=function(){st.target=+hr.value;if(playing)st.t=st.target;};
+document.getElementById('ch').addEventListener('click',function(e){var r=e.target.closest('[data-h]');if(r){st.target=+r.dataset.h;}});
+var playing=false,pi=document.getElementById('pi'),pb=document.getElementById('play');
+var cpi=document.getElementById('cpi'),ctl=document.getElementById('ctl');
+function togglePlay(){playing=!playing;st.target=null;pi.innerHTML=playing?'<rect x="3" y="2" width="3" height="10" fill="#fff"/><rect x="8" y="2" width="3" height="10" fill="#fff"/>':'<path d="M3 1.5v11l9-5.5z" fill="#fff"/>';cpi.innerHTML=playing?'<rect x="348.5" y="248.5" width="2.6" height="9" fill="#fff"/><rect x="354.9" y="248.5" width="2.6" height="9" fill="#fff"/>':'<path d="M349.5 248 v10 l8 -5 z" fill="#fff"/>';var l=playing?'Pause':'Play the day';pb.setAttribute('aria-label',l);ctl.setAttribute('aria-label',l);}
+pb.onclick=togglePlay;ctl.addEventListener('click',togglePlay);ctl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePlay();}});
+var HOUR_SEC=2.6,prevNow=null;
+function frame(now){
+ var dt=prevNow==null?0:Math.min(.1,(now-prevNow)/1000);prevNow=now;
+ if(playing){st.t=(st.t+dt/HOUR_SEC)%24;}
+ else if(st.target!=null){var dd=st.target-st.t;if(Math.abs(dd)<.005){st.t=st.target;st.target=null;}else st.t+=dd*Math.min(1,dt*3.2);}
+ if(!dragging||playing){if(Math.abs(+hr.value-st.t)>.004&&st.target==null)hr.value=st.t.toFixed(2);}
+ paint(now);
+ if(!reduce)FL.forEach(function(k){var f=flowSt[k];if(f&&f.v){off[k]=(off[k]-f.v*dt)%1400;document.getElementById(k).setAttribute('stroke-dashoffset',off[k].toFixed(1));}});
+ requestAnimationFrame(frame);
+}
+all();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

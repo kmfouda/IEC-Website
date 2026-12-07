@@ -34,11 +34,11 @@ a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
 </div>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","cogen","datacenters","compliance","projects","calc","clients","stories","about","contact"],"default":"home"},"$preview":{"width":1440,"height":84}}'>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","services","cogen","microgrid","datacenters","compliance","projects","calc","clients","stories","about","contact"],"default":"home"},"$preview":{"width":1440,"height":84}}'>
 class Component extends DCLogic {
 renderVals() {
 const a = this.props.active ?? 'home';
-const L = [['services','Services','A-Services.dc.html'],['cogen','Cogeneration','A-Cogeneration.dc.html'],['datacenters','Data Centers','A-DataCenters.dc.html'],['compliance','Energy Compliance','A-Compliance.dc.html'],['projects','Projects & Clients','A-Projects.dc.html'],['about','About','A-About.dc.html'],];
+const L = [['services','Services','A-Services.dc.html'],['cogen','Cogeneration','A-Cogeneration.dc.html'],['microgrid','Microgrids','https://claude.ai/artifact/M9zoEAeZrzzrUHVeTPJrb7'],['datacenters','Data Centers','A-DataCenters.dc.html'],['compliance','Energy Compliance','A-Compliance.dc.html'],['projects','Projects & Clients','A-Projects.dc.html'],['about','About','A-About.dc.html'],];
 return { links: L.map(([k, label, href]) => ({ label, href, style: k === a ? 'color: #236FA1; font-weight: 600' : '' })) };
 }
 }
