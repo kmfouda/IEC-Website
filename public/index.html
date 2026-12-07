@@ -8,10 +8,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 body{margin:0;font-family:Inter,system-ui,sans-serif;background:#F3F7FA;color:#1B2733}
-.wrap{max-width:960px;margin:0 auto;padding:72px 24px}
+.wrap{max-width:1140px;margin:0 auto;padding:72px 24px}
 h1{font-family:Sora,sans-serif;font-size:40px;line-height:1.1;margin:0 0 12px;color:#0E2133}
 p{font-size:17px;line-height:1.6;color:#4A5A69;margin:0 0 40px;max-width:620px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #E3E9EF;border-radius:16px;padding:32px;transition:border-color .2s,transform .2s}
 a.card:hover{border-color:#236FA1;transform:translateY(-2px)}
 .tag{font-size:13px;font-weight:600;color:#497BAA;margin-bottom:10px}
@@ -26,16 +26,26 @@ a.card.b::after{bottom:-7px;right:-7px;border-right:2px solid #F06A1F;border-bot
 .card.b .tag::before{content:"";width:9px;height:9px;background:#F06A1F}
 .card.b h2{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.03em;color:#16191D}
 .card.b span{background:#C2410C;color:#fff;padding:10px 16px;border-radius:2px}
+a.card.c{font-family:"IBM Plex Sans",system-ui,sans-serif;background-color:#F3F7FA;background-image:linear-gradient(rgba(14,33,51,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,33,51,0.07) 1px,transparent 1px);background-size:24px 24px;border:1px solid #0E2133;border-radius:2px;position:relative;color:#0E2133}
+a.card.c:hover{border-color:#236FA1}
+a.card.c::before,a.card.c::after{content:"";position:absolute;width:14px;height:14px}
+a.card.c::before{top:-7px;left:-7px;border-left:2px solid #4A90C8;border-top:2px solid #4A90C8}
+a.card.c::after{bottom:-7px;right:-7px;border-right:2px solid #4A90C8;border-bottom:2px solid #4A90C8}
+.card.c .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:#236FA1;display:flex;align-items:center;gap:10px}
+.card.c .tag::before{content:"";width:9px;height:9px;background:#4A90C8}
+.card.c h2{font-family:"Space Grotesk",sans-serif;font-weight:600;letter-spacing:-0.03em;color:#0E2133}
+.card.c span{background:#236FA1;color:#fff;padding:10px 16px;border-radius:2px}
 .foot{margin-top:40px;font-size:14px;color:#6B7A88}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>Energy Concepts website redesign</h1>
-<p>Two design directions for nrg-concepts.com. Open each one, click around, and send us your feedback.</p>
+<p>Three design directions for nrg-concepts.com. Open each one, click around, and send us your feedback.</p>
 <div class="grid">
 <a class="card" href="direction-a.html"><div class="tag">Direction A</div><h2>Bold &amp; technical</h2><div style="color:#4A5A69">Animated microgrid, grid-line hero, uppercase section labels.</div><span>Open Direction A →</span></a>
 <a class="card b" href="direction-b.html"><div class="tag">Direction B</div><h2>Drafting table</h2><div style="color:#4A4E54">Paper and ink, safety-orange accents, drafting grids and technical type.</div><span>Open Direction B →</span></a>
+<a class="card c" href="direction-c.html"><div class="tag">Direction C</div><h2>Blueprint</h2><div style="color:#4A5A69">Direction B's drafting-table layout in Direction A's brand blues.</div><span>Open Direction C →</span></a>
 </div>
 <div class="foot">Preview for internal review · Integrated Energy Concepts Engineering, P.C.</div>
 </div>

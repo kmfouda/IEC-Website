@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy Concepts (C) | Projects and Clients</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:24px}
+body{margin:0;background:#F3F7FA}
+a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+@media (max-width:760px){.wrap{padding:0 20px}.sec-img{flex-basis:100%!important;width:100%!important;height:200px!important}}
+
+.lbl{font-family:IBM Plex Mono,monospace !important;text-transform:uppercase;letter-spacing:0.1em;font-size:12px !important;font-weight:500 !important;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:9px;height:9px;background:#4A90C8;flex:0 0 auto}
+.grid-paper{background-image:linear-gradient(rgba(14,33,51,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,33,51,0.07) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.grid-ink{background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{letter-spacing:-0.02em}
+@media (max-width:760px){h1{font-size:44px !important;line-height:1.04 !important}}
+a[style*="background: #236FA1"]:hover{background:#1A5680 !important;color:#fff !important}
+</style>
+</helmet>
+<div style="font-family: IBM Plex Sans, system-ui, sans-serif; color: #0E2133; background: #F3F7FA; width: 100%">
+<dc-import name="HeaderC" active="projects" hint-size="100%,84px"></dc-import>
+
+<section class="grid-paper" style="background-color: #E8EFF5">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 1 1 600px; min-width: 0">
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 16px">Projects &amp; Clients</div>
+<h1 style="font-family: Space Grotesk, sans-serif; font-size: 56px; line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 20px; color: #0E2133; font-weight: 700">Plants that run 24/7, for clients who make money with them.</h1>
+<p style="font-size: 18px; line-height: 1.65; color: #4A5A69; margin: 0; max-width: 680px">A sampling of the cogeneration plants and building systems we have designed, and the owners behind them. Our CHP plants with LEED-oriented MEP design regularly help clients reach LEED Gold and Silver.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 20px; margin-top: 28px; padding: 18px 20px; background: #FFFFFF; border: 1px solid #DDE6EE; border-radius: 2px; max-width: 680px">
+<div style="flex: 1 1 260px; font-size: 15px; line-height: 1.5; color: #4A5A69"><strong style="color: #0E2133">Hear it from our clients.</strong> Facility managers and owners walk through their plants on video.</div>
+<a href="C-Stories.dc.html" style="display: inline-flex; align-items: center; gap: 10px; background: #236FA1; color: #fff; font-weight: 700; padding: 14px 22px; border-radius: 2px; white-space: nowrap"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg>Watch client stories &amp; testimonials</a>
+</div>
+</div>
+<div style="display: flex; gap: 40px; flex-wrap: wrap">
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700; color: #236FA1">$60M+</div><div style="font-size: 14px; color: #4A5A69">saved by our clients each year</div></div>
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 44px; font-weight: 700; color: #236FA1">100+</div><div style="font-size: 14px; color: #4A5A69">on-site power generation plants designed &amp; operating</div></div>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 56px; padding-bottom: 72px">
+<div role="group" aria-label="Filter projects and clients" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+<button type="button" data-filter="{{f.label}}" onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+</sc-for>
+</div>
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 30px; margin: 0 0 24px; color: #0E2133; font-weight: 700">Featured projects</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px">
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="12">
+<div data-cat="{{p.c}}" style="display: flex; flex-direction: column; border: 1px solid #DDE6EE; border-radius: 2px; overflow: hidden; background: #FFFFFF">
+<sc-if value="{{p.img}}" hint-placeholder-val="{{ true }}"><img src="{{p.img}}" alt="{{p.t}}" style="width: 100%; height: 200px; object-fit: cover; display: block"></sc-if>
+<sc-if value="{{p.noimg}}" hint-placeholder-val="{{ false }}"><div style="height: 200px; background: #E8F0F7; display: flex; align-items: flex-end; padding: 20px; box-sizing: border-box"><span style="font-family: Space Grotesk, sans-serif; font-size: 40px; font-weight: 700; color: #497BAA">{{p.kw}}</span></div></sc-if>
+<div style="padding: 22px 24px 26px">
+<div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #236FA1">{{p.tag}}</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 19px; margin: 8px 0 8px; color: #0E2133; font-weight: 600">{{p.t}}</h3>
+<p style="font-size: 14px; line-height: 1.6; color: #4A5A69; margin: 0">{{p.d}}</p>
+</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+<h2 data-more-head="1" style="font-family: Space Grotesk, sans-serif; font-size: 30px; margin: 64px 0 24px; color: #0E2133; font-weight: 700">More of our clients</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 16px">
+<sc-for list="{{more}}" as="c" hint-placeholder-count="8">
+<div data-cat="{{c.c}}" data-more="1" style="border-radius: 2px; overflow: hidden; border: 1px solid #DDE6EE; background: #FFFFFF">
+<img src="{{c.img}}" alt="{{c.n}}" style="width: 100%; aspect-ratio: 1; object-fit: cover; display: block">
+<div style="padding: 14px 16px 16px"><div style="font-size: 11px; font-weight: 600; letter-spacing: 0.08em; color: #236FA1">{{c.tag}}</div><h3 style="font-family: Space Grotesk, sans-serif; font-size: 16px; margin: 6px 0 0; color: #0E2133; font-weight: 600">{{c.n}}</h3></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</section>
+
+<section style="background: #E8EFF5; padding: 96px 0">
+<div class="wrap">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 12px; color: #0E2133; font-weight: 700">How you can make money with a cogeneration plant</h2>
+<p style="font-size: 17px; color: #4A5A69; margin: 0 0 48px; max-width: 720px; line-height: 1.6">Every type of owner benefits differently. Here is how it works for each.</p>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{sectors}}" as="s" hint-placeholder-count="6">
+<div style="display: flex; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #DDE6EE; border-radius: 2px; overflow: hidden">
+<img class="sec-img" src="{{s.img}}" alt="{{s.alt}}" style="flex: 0 0 320px; width: 320px; height: 260px; max-width: 100%; object-fit: cover; display: block">
+<div style="flex: 3 1 480px; min-width: 0; padding: 34px 38px">
+<div style="font-family: Space Grotesk, sans-serif; font-size: 14px; font-weight: 700; color: #497BAA; margin-bottom: 10px">{{s.n}}</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 24px; margin: 0 0 12px; color: #0E2133; font-weight: 700">{{s.t}}</h3>
+<p style="font-size: 16px; line-height: 1.7; color: #4A5A69; margin: 0 0 14px">{{s.d}}</p>
+<div style="font-size: 14px; font-weight: 600; color: #236FA1">{{s.ex}}</div>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 80px; padding-bottom: 80px">
+<div style="background: #0E2133; border-radius: 2px; padding: 48px 56px; color: #fff; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<div><h2 style="font-family: Space Grotesk, sans-serif; font-size: 30px; margin: 0 0 8px; font-weight: 700">Hear it from them</h2><p style="font-size: 16px; color: #D6E6F3; margin: 0">Facility managers walk you through the plants we designed, on video.</p></div>
+<a href="C-Stories.dc.html" style="background: #FFFFFF; color: #0E2133; font-weight: 700; padding: 16px 26px; border-radius: 2px">Watch Client Stories</a>
+</div>
+</section>
+
+<dc-import name="FooterC" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":6650}}'>
+class Component extends DCLogic {
+renderVals() {
+const sel = (this.state && this.state.f) || 'All';
+const P = [
+{ c: 'Residential', img: 'assets/8bfac87e4923587ddf77fe72b68c6e45.jpg', tag: 'CHP + MEP · BROOKLYN', t: 'The Toren Condominium Tower', d: '37 stories and 240 units. With BFC Partnership and SOM, we integrated a CHP plant with the building HVAC.' },
+{ c: 'Health Care', img: 'assets/96b8b8141ed4f02325c3234ddc3a3f3a.jpg', tag: 'CHP · BROOKLYN', t: 'Wartburg Nursing Home', d: 'A 230-bed campus whose antiquated boiler rooms were replaced from a clean slate.' },
+{ c: 'Health Care', img: 'assets/7fa0634332432cfc9ae81e2c0b46b8fc.jpg', tag: 'CHP · UTICA', t: "Faxton St. Luke's Healthcare", d: 'Gas-fired cogeneration supplying a regional hospital, nursing facility and clinics.' },
+{ c: 'Health Care', img: 'assets/dfd415649716472bf77ef4309bfe9b5a.jpg', tag: 'CHP · CLIFTON SPRINGS', t: 'Clifton Springs Hospital', d: 'In continuous 24/7 operation since it was first commissioned in 1994.' },
+{ c: 'Commercial', img: 'assets/17363df6d92cae670d1d1b558bb333f4.jpg', tag: 'CHP · RED HOOK', t: 'Red Hook Stores', d: 'A 400,000 SF pre–Civil War granary, renovated over four years on the waterfront.' },
+{ c: 'Education', img: 'assets/daf54a26a74defb59bbc5b67e5acde40.jpg', tag: 'CHP · FONDA, NY', t: 'Fonda-Fultonville Schools', d: "New York State's first grid-independent cogeneration project, powering a 300,000 SF campus with 1.3 MW." },
+{ c: 'Education', img: 'assets/fe984122feb73c03beba519d12922e30.jpg', tag: 'CHP · TROY, NY', t: 'Hudson Valley Community College', d: 'A 90-acre SUNY campus serving 13,500 students, including a sports complex and ice rink.' },
+{ c: 'Industrial', img: 'assets/868eda010fa09301a4dd18fa5b251610.jpg', tag: '380 kW CHP · BROOKLYN', t: '4C Foods', d: 'Cogeneration for a national food manufacturer facing some of the highest energy prices in the US.' },
+{ c: 'Industrial', img: 'assets/d85cc56bd3a8321170e3d8cbe3c10c32.jpg', tag: '300 kW CHP · BROOKLYN', t: 'Arrow Linen Supply', d: 'A commercial laundry for New York hotels and restaurants, cutting its operating cost.' },
+{ c: 'Industrial', img: '', kw: '25 × 30 kW', tag: 'MICRO-TURBINES', t: 'Harbec Plastics', d: 'An array of 25 ultra-low-emission Capstone micro-turbines, the first of its kind in NY State.' },
+{ c: 'Commercial', img: '', kw: 'MEP', tag: 'MEP · LONG ISLAND', t: 'Great Neck Park', d: 'A year-round municipal center with an ice rink, pools and food service.' },
+{ c: 'Commercial', img: '', kw: 'MEP', tag: 'MEP · NEW YORK CITY', t: 'City Ice Pavilion', d: 'An ultra-efficient cooling plant for an NHL-size rink under an air dome.' }
+];
+const C = [
+{ c: 'Residential', n: 'The Americana', tag: 'CO-OP · BAYSIDE', img: 'assets/328c2b036210b95b9ac2edaad5398829.jpg' },
+{ c: 'Residential', n: 'The Brevoort', tag: 'CO-OP · 20 STORIES', img: 'assets/b0c713bd4a121ebe87dce6390a79eb28.jpg' },
+{ c: 'Residential', n: 'Lane Towers', tag: 'MULTIFAMILY', img: 'assets/9088d77baf7667edabdc4d7443a901cd.jpg' },
+{ c: 'Education', n: "Saint Peter's University", tag: 'UNIVERSITY', img: 'assets/895cbe2c43fbbc9bdd5f5972465dfc30.jpg' },
+{ c: 'Education', n: 'Rondout', tag: 'SCHOOLS', img: 'assets/bca798c304bee9d083ede01fc0465c3c.jpg' },
+{ c: 'Education', n: 'Penfield', tag: 'SCHOOLS', img: 'assets/6711de3e32b1c21683870eb872ba9282.jpg' },
+{ c: 'Other', n: 'VBC', tag: 'CHP PLANT', img: 'assets/ae18ae0416c4531d451bdfa75f26c3f1.jpg' },
+{ c: 'Other', n: 'Geneva', tag: 'CHP PLANT', img: 'assets/530ab089ef4318a59ae22c8e305c1d21.jpg' }
+];
+const cats = ['All', 'Residential', 'Health Care', 'Education', 'Industrial', 'Commercial'];
+const on = 'background: #0E2133; color: #fff; border: 1px solid #236FA1; border-radius: 2px; padding: 11px 20px; font: 500 14px IBM Plex Sans, sans-serif; cursor: pointer; min-height: 44px';
+const off = 'background: #FFFFFF; color: #0E2133; border: 1px solid #C9D6E2; border-radius: 2px; padding: 11px 20px; font: 500 14px IBM Plex Sans, sans-serif; cursor: pointer; min-height: 44px';
+return {
+filters: cats.map((c) => ({ label: c, style: c === sel ? on : off, pick: () => this.setState({ f: c }) })),
+projects: P.filter((x) => sel === 'All' || x.c === sel).map((p) => ({ ...p, noimg: !p.img })),
+more: C.filter((x) => sel === 'All' || x.c === sel),
+hasMore: C.some((x) => sel === 'All' || x.c === sel),
+sectors: [
+{ n: '01', t: 'Real estate developers', img: 'assets/b6251fe50754b05164c68d608a80a805.jpg', alt: 'The Aurum in Harlem and the Toren tower in Brooklyn', d: 'Think your revenue per site is capped by the building area or floor area ratio? Think again. Install a CHP plant and bill your tenants for electricity, cooling and heat, raising net profit per square foot by up to 50% or more. Grant funding may also help pay for the plant.', ex: 'Examples: The Aurum, Harlem · The Toren, Brooklyn' },
+{ n: '02', t: 'Industrial & commercial businesses', img: 'assets/868eda010fa09301a4dd18fa5b251610.jpg', alt: '4C Foods products', d: 'Manufacturers must produce competitively while controlling energy cost. A CHP plant can cut energy cost significantly. In the five boroughs, special NYC grants and tax abatements can make the plant even more attractive.', ex: 'Examples: 4C Foods · Arrow Linen Supply' },
+{ n: '03', t: 'Co-ops & condominiums', img: 'assets/328c2b036210b95b9ac2edaad5398829.jpg', alt: 'The Americana co-op', d: 'Boards struggle to control costs while upgrading critical infrastructure. We do both at once: CHP installed together with boiler and chiller replacements. The annual savings can often cover the loan payment for the entire upgrade (boilers, chillers, even roofs) while increasing reliability and property value.', ex: 'Examples: The Americana · The Brevoort · Lane Towers' },
+{ n: '04', t: 'Colleges & universities', img: 'assets/fe984122feb73c03beba519d12922e30.jpg', alt: 'Hudson Valley Community College', d: 'Campuses have large energy footprints from sophisticated facilities and 24/7 operation. CHP and conservation measures deliver reliable savings and a cleaner campus that sets an example for students.', ex: "Examples: Hudson Valley Community College · Saint Peter's University" },
+{ n: '05', t: 'Public schools', img: 'assets/daf54a26a74defb59bbc5b67e5acde40.jpg', alt: 'Fonda-Fultonville school campus', d: 'Consolidation, longer hours and larger energy profiles make schools strong candidates. Special grants, NYS aid and attractive bond rates let districts build CHP plants economically.', ex: 'Example: Fonda-Fultonville, the first grid-independent cogeneration project in New York State' },
+{ n: '06', t: 'Health care facilities', img: 'assets/dfd415649716472bf77ef4309bfe9b5a.jpg', alt: 'Clifton Springs Hospital', d: 'Hospitals often have the highest energy use per square foot, with 24/7 operation and specialized HVAC. That steady load is an ideal technical fit for CHP heat recovery, and grants and state aid help with funding, so returns are often strong.', ex: "Examples: Clifton Springs Hospital · Faxton St. Luke's · Wartburg" }
+]
+};
+}
+}
+</script>
+</body>
+</html>

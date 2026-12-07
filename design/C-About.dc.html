@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Energy Concepts (C) | About and Team</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+[id]{scroll-margin-top:24px}
+body{margin:0;background:#F3F7FA}
+a{color:inherit;text-decoration:none}a:hover{color:#236FA1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 40px;box-sizing:border-box}
+@media (max-width:760px){.wrap{padding:0 20px}}
+
+.lbl{font-family:IBM Plex Mono,monospace !important;text-transform:uppercase;letter-spacing:0.1em;font-size:12px !important;font-weight:500 !important;display:flex;align-items:center;gap:10px}
+.lbl::before{content:"";width:9px;height:9px;background:#4A90C8;flex:0 0 auto}
+.grid-paper{background-image:linear-gradient(rgba(14,33,51,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(14,33,51,0.07) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.grid-ink{background-image:linear-gradient(rgba(255,255,255,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.06) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,h3{letter-spacing:-0.02em}
+@media (max-width:760px){h1{font-size:44px !important;line-height:1.04 !important}}
+a[style*="background: #236FA1"]:hover{background:#1A5680 !important;color:#fff !important}
+</style>
+</helmet>
+<div style="font-family: IBM Plex Sans, system-ui, sans-serif; color: #0E2133; background: #F3F7FA; width: 100%">
+<dc-import name="HeaderC" active="about" hint-size="100%,84px"></dc-import>
+
+<section class="grid-paper" style="background-color: #E8EFF5">
+<div class="wrap" style="padding-top: 80px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1.2 1 520px; min-width: 0">
+<div class="lbl" style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 16px">About Energy Concepts</div>
+<h1 style="font-family: Space Grotesk, sans-serif; font-size: 56px; line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 20px; color: #0E2133; font-weight: 700">Engineers who lead, not just design.</h1>
+<p style="font-family: Space Grotesk, sans-serif; font-size: 21px; line-height: 1.55; color: #236FA1; font-weight: 400; margin: 0 0 24px; max-width: 900px">Winston Churchill once said <em>“If the human race wishes to have a prolonged and indefinite period of material prosperity, they have only got to behave in a peaceful and helpful way toward one another”</em>… and science will do for them all they can desire and more they can dream.</p>
+<p style="font-size: 18px; line-height: 1.65; color: #4A5A69; margin: 0">We founded Energy Concepts in October 1999 because the old model of engineering services was outdated. Engineers had to be more innovative, better leaders, and more active in shaping how technology is used, with client relationships built on candor and trust.</p>
+</div>
+<div style="flex: 1 1 380px; min-width: 0">
+<img src="assets/8bfac87e4923587ddf77fe72b68c6e45.jpg" alt="The Toren tower in downtown Brooklyn and its CHP plant" style="width: 100%; height: auto; border-radius: 2px; display: block">
+<p style="font-size: 13px; color: #5E6E7D; margin: 10px 0 0">The Toren, downtown Brooklyn: full MEP design with an integrated CHP plant.</p>
+</div>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 360px; min-width: 0">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 34px; line-height: 1.2; margin: 0; color: #0E2133; font-weight: 700">Alternative energy and building design belong together.</h2>
+</div>
+<div style="flex: 1.3 1 480px; min-width: 0">
+<p style="font-size: 17px; line-height: 1.75; color: #4A5A69; margin: 0 0 18px">The technologies we bring to clients address the pressing needs of our time: energy shortages and independence, the environment, economics, and getting real value from new technology. From hospitals and schools to multifamily, commercial and industrial buildings, we design systems that are both superior in function and energy efficient.</p>
+<p style="font-size: 17px; line-height: 1.75; color: #4A5A69; margin: 0">Today there are over 100 CHP plants and specialized systems running 24/7, including geothermal heat recovery, cogeneration and renewable fuel, automated, and performing as required.</p>
+</div>
+</section>
+
+<section style="background: #0E2133; color: #fff">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; padding-top: 48px; padding-bottom: 48px">
+<sc-for list="{{values}}" as="v" hint-placeholder-count="5">
+<div><div style="font-family: Space Grotesk, sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 6px">{{v.t}}</div><div style="font-size: 14px; line-height: 1.5; color: #D6E6F3">{{v.d}}</div></div>
+</sc-for>
+</div>
+</section>
+
+<section class="wrap" style="padding-top: 96px; padding-bottom: 96px">
+<h2 style="font-family: Space Grotesk, sans-serif; font-size: 38px; margin: 0 0 44px; color: #0E2133; font-weight: 700">Who we are</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 20px">
+<sc-for list="{{team}}" as="m" hint-placeholder-count="3">
+<div style="border: 1px solid #DDE6EE; border-radius: 2px; padding: 30px">
+<div style="width: 64px; height: 64px; border-radius: 50%; background: #E8F0F7; color: #236FA1; font-family: Space Grotesk, sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center">{{m.i}}</div>
+<h3 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 20px 0 4px; color: #0E2133; font-weight: 600">{{m.n}} <span style="font-family: IBM Plex Sans, sans-serif; font-size: 13px; font-weight: 500; color: #5E6E7D; letter-spacing: 0.02em">{{m.c}}</span></h3>
+<div style="font-size: 14px; font-weight: 600; color: #236FA1; margin-bottom: 14px">{{m.r}}</div>
+<p style="font-size: 15px; line-height: 1.65; color: #4A5A69; margin: 0 0 18px">{{m.pre}}<span data-since="{{m.s}}">{{m.y}}</span>{{m.d}}</p>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<a href="mailto:{{m.e}}" style="font-size: 14px; font-weight: 600; color: #236FA1">{{m.e}}</a>
+<a href="{{m.li}}" aria-label="{{m.n}} on LinkedIn" style="display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path d="M7 10h2.6v7.5H7zM8.3 6.2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.3 10h2.5v1.1c.4-.7 1.3-1.3 2.6-1.3 2.6 0 3.1 1.7 3.1 3.9v3.8h-2.6v-3.4c0-.8 0-1.9-1.2-1.9s-1.4.9-1.4 1.8v3.5h-2.6z" fill="#fff"/></svg></a>
+</div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #E8EFF5; padding: 80px 0">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+<div style="background: #FFFFFF; border-radius: 2px; padding: 30px; border: 1px solid #DDE6EE"><div class="lbl" style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 8px">Office</div><h3 style="font-family: Space Grotesk, sans-serif; font-size: 24px; margin: 0; color: #0E2133">Rochester, New York</h3></div>
+<div style="background: #FFFFFF; border-radius: 2px; padding: 30px; border: 1px solid #DDE6EE"><div class="lbl" style="font-size: 13px; font-weight: 600; color: #236FA1; margin-bottom: 8px">Office</div><h3 style="font-family: Space Grotesk, sans-serif; font-size: 24px; margin: 0; color: #0E2133">Brooklyn, New York</h3></div>
+</div>
+</section>
+
+<dc-import name="FooterC" hint-size="100%,440px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2750}}'>
+class Component extends DCLogic {
+renderVals() {
+const now = new Date().getFullYear();
+const withYears = (list) => list.map((m) => ({ ...m, y: m.s ? String(now - Number(m.s)) : '' }));
+return {
+values: [
+{ t: 'Innovation', d: 'New energy technology applied to real buildings.' },
+{ t: 'Integrity', d: 'Candid advice, even when it means a smaller job.' },
+{ t: 'Performance', d: 'Plants that run 24/7 and do what we said.' },
+{ t: 'Quality', d: 'Designs built to last decades. One has run since 1994.' },
+{ t: 'Client Loyalty', d: 'Our clients are our friends and our marketing department.' }
+],
+team: withYears([
+// s = year the person's career started; the years figure updates itself every January
+{ i: 'BC', n: 'William Cristofaro', c: 'PE', li: 'https://www.linkedin.com/in/william-cristofaro-22667483/', r: 'President · Lead Mechanical Engineer', e: 'bcristofaro@nrg-concepts.com', pre: 'As President at Integrated Energy Concepts Engineering, P.C., Mr. Cristofaro is responsible for mechanical engineering with emphasis on energy conservation, energy feasibility studies, cogeneration, HVAC/mechanical design and computer control systems. Mr. Cristofaro’s experience and capabilities includes mechanical design for central chiller and boiler plants, cogeneration plants, combined energy plants, a large variety of HVAC systems, small- to large-scale energy studies and extensive energy conservation design, EMS and DDC systems, fire protection systems, plumbing systems and high-tech industrial systems. Mr. Cristofaro has extensive experience with schools and NYSSED requirements, hospitals, health care and NYSDOH requirements, including NYSDOH certificate of need applications. Mr. Cristofaro is also a NYS certified asbestos abatement designer.', s: '', d: '' }, 
+{ i: 'JB', n: 'John Bailes', c: '', li: 'https://www.linkedin.com/in/john-bailes-b4aa9215/', r: 'Senior Mechanical Engineer', e: 'jbailes@nrg-concepts.com', pre: 'Mr. Bailes has ', s: '2007', d: ' years of experience in energy conservation and mechanical systems projects. His mechanical design experience includes design for new construction and renovation projects, as well as cost estimating and equipment specification. Mr. Bailes has significant experience with central plant and cogeneration system design and implementation. Mr. Bailes has extensive experience with energy feasibility studies including on-site cogeneration analysis, industrial process analysis and general energy conservation measures, as well as experience with the New York State Energy Research and Development Authority (NYSERDA) grant programs and funding opportunities.' }, 
+{ i: 'KF', n: 'Khaled Fouda', c: 'LEED AP, CEM', li: 'https://www.linkedin.com/in/kfouda/', r: 'Senior Energy Engineer', e: 'kfouda@nrg-concepts.com', pre: 'Mr. Fouda has ', s: '2011', d: ' years of experience as a Mechanical Engineer, two of those years overseas in the Construction field. Mr. Fouda’s experience includes designing HVAC systems, Cogeneration systems, Fire Alarm, Lighting and Low Voltage Power Distribution for New Construction and Renovation Projects. In addition, Mr. Fouda has experience in conducting Energy Feasibility studies for various projects including Microgrid studies and NYSERDA FlexTech Programs as well as Energy Modeling for LEED Certification.' }
+])
+};
+}
+}
+</script>
+</body>
+</html>
