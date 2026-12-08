@@ -60,9 +60,9 @@ a[data-deck]:hover{background:rgba(255,255,255,0.1);color:#fff}
 </div>
 <div style="flex: 1 1 400px; min-width: 0">
 <div style="display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: 0.22em; font-weight: 600; color: #497BAA; margin-bottom: 16px"><span style="width: 32px; height: 2px; background: #497BAA"></span>HOW IT WORKS</div>
-<h2 style="font-family: Sora, sans-serif; font-size: 36px; line-height: 1.15; margin: 0 0 14px; color: #0E2133; font-weight: 700">A 4-step closed loop</h2>
+<h2 style="font-family: Sora, sans-serif; font-size: 36px; line-height: 1.15; margin: 0 0 14px; color: #0E2133; font-weight: 700">A 5-step closed loop</h2>
 <p style="font-size: 16px; line-height: 1.65; color: #4A5A69; margin: 0 0 28px">Traditional waste streams become valuable products.</p>
-<sc-for list="{{loop}}" as="s" hint-placeholder-count="4">
+<sc-for list="{{loop}}" as="s" hint-placeholder-count="5">
 <div style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #DDE6EE">
 <div style="flex: 0 0 auto; width: 40px; height: 40px; border-radius: 10px; background: {{s.c}}; color: #fff; display: flex; align-items: center; justify-content: center; font-family: Sora, sans-serif; font-weight: 700">{{s.n}}</div>
 <div><h3 style="font-family: Sora, sans-serif; font-size: 17px; margin: 0 0 4px; color: #0E2133; font-weight: 600">{{s.t}}</h3><p style="font-size: 15px; line-height: 1.55; color: #4A5A69; margin: 0">{{s.d}}</p></div>
@@ -168,7 +168,8 @@ loop: [
 { n: '1', c: '#E8A33A', t: 'Generate power', d: 'High-efficiency cogeneration delivers reliable electricity directly to the white space.' },
 { n: '2', c: '#3E7CC4', t: 'Convert waste heat', d: 'Recovered heat drives absorption chillers, making chilled water without large electric loads.' },
 { n: '3', c: '#1FA9C9', t: 'Recover water', d: 'Water vapor from combustion is captured and treated into clean, usable water.' },
-{ n: '4', c: '#17775A', t: 'Capture carbon', d: 'About 90% of the CO₂ in the exhaust is converted into food-grade liquid CO₂ for sale.' }
+{ n: '4', c: '#17775A', t: 'Capture carbon', d: 'About 90% of the CO₂ in the exhaust is converted into food-grade liquid CO₂ for sale.' },
+{ n: '5', c: '#5B6B7C', t: 'Eliminate noise', d: 'Heat-driven absorption chillers replace noisy outdoor electric chillers and their condenser fans, and the engines sit behind masonry walls with double exhaust mufflers.' }
 ],
 daily: [
 { v: '12,000 gal', c: '#1FA9C9', t: 'of clean water, so the facility can be water-neutral or water-positive' },

@@ -115,7 +115,7 @@ html[data-t=a] .steps span{border-radius:50%}
 @media (max-width:900px){.wrap{padding:48px 20px 60px}h1{font-size:34px}.controls,.main,.ass{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.bldg{grid-template-columns:1fr}}
 
 </style>
-</head>
+<style>.controls{grid-template-columns:1fr!important}.srow{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.srow .seg{flex:0 1 460px}.srow .time{flex:1 1 360px;margin-top:0}.bpanel{margin-bottom:10px}.bpanel .bldg{grid-template-columns:1fr!important}.bpanel .opt{padding:10px 12px}.spd{all:unset;cursor:pointer;font-family:var(--lbl);font-weight:700;font-size:14px;padding:9px 14px;border:1.5px solid var(--bd);border-radius:var(--rb);color:var(--ink);flex:none}.spd:hover{border-color:var(--acc)}.spd[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.spd:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}@media (max-width:900px){.srow .time{flex-basis:100%}}</style></head>
 <body>
 <section class="hero"><div class="hero-in">
 <div class="lbl hl">Microgrids</div>
@@ -162,22 +162,16 @@ html[data-t=a] .steps span{border-radius:50%}
 
 <div class="controls">
 <div class="panel">
-<div class="ptitle">1. Choose a building</div>
-<div class="bldg">
-<button class="opt" data-b="res" aria-pressed="true"><svg width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><path d="M3 38V24h7v14M32 38V20h7v18" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="10" width="16" height="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 15h2M23 15h2M17 20h2M23 20h2M17 25h2M23 25h2M17 30h2M23 30h2" stroke="currentColor" stroke-width="2"/><path d="M18 10V7h6v3M17 7l4-3 4 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 38h40" stroke="currentColor" stroke-width="2"/></svg><div><b>Residential high-rise</b><span>20 stories · New York City</span></div></button>
-<button class="opt" data-b="ind" aria-pressed="false"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V18l10 6v-6l10 6v-6l10 6V6h6v32z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 31h4M16 31h4M24 31h4" stroke="currentColor" stroke-width="2"/></svg><div><b>Industrial facility</b><span>Runs 24/7 · three shifts</span></div></button>
-</div>
-</div>
-<div class="panel">
-<div class="ptitle">2. Season and time of day</div>
-<div class="seg" role="group" aria-label="Season">
+<div class="ptitle">Season and time of day</div>
+<div class="srow"><div class="seg" role="group" aria-label="Season">
 <button data-s="0" aria-pressed="true">Winter</button><button data-s="1" aria-pressed="false">Spring</button><button data-s="2" aria-pressed="false">Summer</button><button data-s="3" aria-pressed="false">Fall</button>
 </div>
 <div class="time">
 <button class="play" id="play" aria-label="Play the day"><svg id="pi" width="14" height="14" viewBox="0 0 14 14"><path d="M3 1.5v11l9-5.5z" fill="#fff"/></svg></button>
 <input type="range" id="hr" min="0" max="23.99" step="0.01" value="13" aria-label="Time of day">
 <div class="clock" id="clock">1:00 PM</div>
-</div>
+<button class="spd" id="spd" type="button" aria-pressed="false" title="Play at double speed">×2</button>
+</div></div>
 </div>
 </div>
 
@@ -220,6 +214,14 @@ html[data-t=a] .steps span{border-radius:50%}
 </svg>
 </div>
 <div class="stats" aria-live="polite">
+<div class="panel bpanel">
+<div class="ptitle">Choose a building</div>
+<div class="bldg">
+<button class="opt" data-b="res" aria-pressed="true"><svg width="42" height="40" viewBox="0 0 42 40" aria-hidden="true"><path d="M3 38V24h7v14M32 38V20h7v18" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="10" width="16" height="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 15h2M23 15h2M17 20h2M23 20h2M17 25h2M23 25h2M17 30h2M23 30h2" stroke="currentColor" stroke-width="2"/><path d="M18 10V7h6v3M17 7l4-3 4 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 38h40" stroke="currentColor" stroke-width="2"/></svg><div><b>Residential high-rise</b><span>20 stories · New York City</span></div></button>
+<button class="opt" data-b="ind" aria-pressed="false"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 38V18l10 6v-6l10 6v-6l10 6V6h6v32z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 31h4M16 31h4M24 31h4" stroke="currentColor" stroke-width="2"/></svg><div><b>Industrial facility</b><span>Runs 24/7 · three shifts</span></div></button>
+</div>
+</div>
+
 <div class="st"><span class="k"><i style="background:var(--ink)"></i>Building demand</span><span class="v" id="sLoad"></span></div>
 <div class="st"><span class="k"><i style="background:var(--acc)"></i>CHP plant</span><span class="v" id="sChp"></span></div>
 <div class="st"><span class="k"><i style="background:#E0A21B"></i>Solar PV</span><span class="v" id="sSol"></span></div>
@@ -381,7 +383,7 @@ var playing=false,pi=document.getElementById('pi'),pb=document.getElementById('p
 var cpi=document.getElementById('cpi'),ctl=document.getElementById('ctl');
 function togglePlay(){playing=!playing;st.target=null;pi.innerHTML=playing?'<rect x="3" y="2" width="3" height="10" fill="#fff"/><rect x="8" y="2" width="3" height="10" fill="#fff"/>':'<path d="M3 1.5v11l9-5.5z" fill="#fff"/>';cpi.innerHTML=playing?'<rect x="348.5" y="248.5" width="2.6" height="9" fill="#fff"/><rect x="354.9" y="248.5" width="2.6" height="9" fill="#fff"/>':'<path d="M349.5 248 v10 l8 -5 z" fill="#fff"/>';var l=playing?'Pause':'Play the day';pb.setAttribute('aria-label',l);ctl.setAttribute('aria-label',l);}
 pb.onclick=togglePlay;ctl.addEventListener('click',togglePlay);ctl.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();togglePlay();}});
-var HOUR_SEC=2.6,prevNow=null;
+var HOUR_SEC=2.6,prevNow=null;var spd=document.getElementById('spd');if(spd)spd.onclick=function(){var on=spd.getAttribute('aria-pressed')!=='true';spd.setAttribute('aria-pressed',on);HOUR_SEC=on?1.3:2.6;if(on&&!playing)togglePlay();};
 function frame(now){
  var dt=prevNow==null?0:Math.min(.1,(now-prevNow)/1000);prevNow=now;
  if(playing){st.t=(st.t+dt/HOUR_SEC)%24;}

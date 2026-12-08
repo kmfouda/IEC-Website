@@ -23,9 +23,15 @@ Source files for the Integrated Energy Concepts Engineering, P.C. website redesi
 
 Direction C (`C-*.dc.html`, `HeaderC.dc.html`, `FooterC.dc.html`) uses Direction B's drafting-table layout with Direction A's brand blues.
 
+## Direction D
+
+Direction D ("Arc", inspired by solenis.com) is `public/direction-d.html`: a navy hero panel over project photos, the logo's elliptical swoosh as a recurring arc, pillar cards, wave-cut case-study cards and market tabs. Inter Tight headings with Source Serif 4 body text, in the brand blues with small teal and amber accents. It reuses the same calculator, microgrid simulator, photos and Plato5X deck as the other directions. The new photo `assets/d3542c25d65e23f982f535d855d240c1.jpg` (The Aurum, Harlem) was copied from `design/assets/` for the hero.
+
+All four directions also share: a 5-step Plato5X closed loop (step 5, "Eliminate noise"), the reworked microgrid simulator (season and time across the top with a ×2 speed button, building choice stacked above the energy list), and a Plato5X "As featured in" logo strip on the Home and Data Centers pages (logos in `public/assets/feat-*.png`). Direction D also adds BRP residential projects, a NYISO source box on Microgrids, and a client-stories video tile.
+
 ## Netlify test site
 
-`public/` is the ready-to-host version of the site, and `netlify.toml` tells Netlify to publish it as-is (no build step). `public/index.html` is a landing page that links to `direction-a.html`, `direction-b.html` and `direction-c.html`. Images and the Plato5X deck load from `public/assets/`. The test site is marked `noindex` so search engines skip it.
+`public/` is the ready-to-host version of the site, and `netlify.toml` tells Netlify to publish it as-is (no build step). `public/index.html` is a landing page that links to `direction-a.html`, `direction-b.html`, `direction-c.html` and `direction-d.html`. Images and the Plato5X deck load from `public/assets/`. The test site is marked `noindex` so search engines skip it.
 
 ## Shareable previews
 
