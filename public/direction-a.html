@@ -2709,13 +2709,32 @@ html[data-t=a] .steps span{border-radius:50%}
 @media (max-width:900px){.wrap{padding:48px 20px 60px}h1{font-size:34px}.controls,.main,.ass{grid-template-columns:1fr}.sum{grid-template-columns:1fr 1fr}.bldg{grid-template-columns:1fr}}
 
 &lt;/style&gt;
-&lt;style&gt;.controls{grid-template-columns:1fr!important}.srow{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.srow .seg{flex:0 1 460px}.srow .time{flex:1 1 360px;margin-top:0}.bpanel{margin-bottom:10px}.bpanel .bldg{grid-template-columns:1fr!important}.bpanel .opt{padding:10px 12px}.spd{all:unset;cursor:pointer;font-family:var(--lbl);font-weight:700;font-size:14px;padding:9px 14px;border:1.5px solid var(--bd);border-radius:var(--rb);color:var(--ink);flex:none}.spd:hover{border-color:var(--acc)}.spd[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.spd:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}@media (max-width:900px){.srow .time{flex-basis:100%}}&lt;/style&gt;&lt;/head&gt;
+&lt;style&gt;.controls{grid-template-columns:1fr!important}.srow{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.srow .seg{flex:0 1 460px}.srow .time{flex:1 1 360px;margin-top:0}.bpanel{margin-bottom:10px}.bpanel .bldg{grid-template-columns:1fr!important}.bpanel .opt{padding:10px 12px}.spd{all:unset;cursor:pointer;font-family:var(--lbl);font-weight:700;font-size:14px;padding:9px 14px;border:1.5px solid var(--bd);border-radius:var(--rb);color:var(--ink);flex:none}.spd:hover{border-color:var(--acc)}.spd[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.spd:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}@media (max-width:900px){.srow .time{flex-basis:100%}}&lt;/style&gt;&lt;style&gt;
+.grid-now{margin:0 0 56px}
+.gn-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:20px}
+.gn-lead{font-size:16px;line-height:1.65;color:var(--text);margin:0;max-width:720px}
+.gn-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--lbl);font-size:12.5px;font-weight:600;color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:var(--rb);padding:8px 14px;white-space:nowrap}
+.gn-badge i{width:9px;height:9px;border-radius:50%;background:#F2A33A}
+.gn-badge.live i{background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.gn-grid{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:14px}.gn-grid&gt;*{min-width:0}
+.gn-card{display:flex;flex-direction:column;padding:22px!important}
+.gn-k{font-family:var(--lbl);text-transform:var(--lblT);letter-spacing:var(--lblS);font-size:12px;font-weight:600;color:var(--acc)}
+.gn-big{font-family:var(--head);font-weight:700;font-size:32px;color:var(--ink);margin-top:6px;letter-spacing:-.02em}
+.gn-big small{font-family:var(--body);font-size:13px;color:var(--muted);font-weight:500;letter-spacing:0}
+.gn-bar{display:flex;height:20px;border-radius:6px;overflow:hidden;margin-top:16px}.gn-bar&gt;div{height:100%}
+.gn-leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 14px;margin-top:14px;font-size:13px;color:var(--text)}
+.gn-leg div{display:flex;align-items:center;gap:8px}.gn-leg i{width:10px;height:10px;border-radius:2px;flex:none}.gn-leg b{margin-left:auto;color:var(--ink)}
+.gn-foot{font-size:13px;color:var(--muted);margin-top:auto;padding-top:12px}.gn-foot b{color:var(--ink)}
+.gn-svg{width:100%;height:auto;margin-top:10px}
+.gn-l1,.gn-l2{display:inline-block;width:16px;height:3px;vertical-align:middle;margin-left:6px}.gn-l1{background:var(--acc)}.gn-l2{height:0;border-top:3px dashed var(--acc2)}
+@media (max-width:900px){.gn-grid{grid-template-columns:1fr}.gn-badge{white-space:normal}}
+&lt;/style&gt;&lt;/head&gt;
 &lt;body&gt;
 &lt;section class=&quot;hero&quot;&gt;&lt;div class=&quot;hero-in&quot;&gt;
 &lt;div class=&quot;lbl hl&quot;&gt;Microgrids&lt;/div&gt;
 &lt;h1&gt;Keep the lights on when the grid can’t.&lt;/h1&gt;
 &lt;p class=&quot;lead&quot;&gt;A microgrid is a building&#x27;s own power system: on-site CHP, solar, batteries and other DERs working together under one controller, connected to the utility but able to run without it. We have designed CHP plants and microgrids across New York since 1999, and our MicroGrid Operation Center watches them around the clock.&lt;/p&gt;
-&lt;div class=&quot;btns&quot;&gt;&lt;button class=&quot;cta&quot; type=&quot;button&quot; data-go=&quot;sim&quot;&gt;Try the microgrid simulator ↓&lt;/button&gt;&lt;a class=&quot;cta ghost&quot; id=&quot;cta2&quot; href=&quot;mailto:info@nrg-concepts.com&quot;&gt;Talk to an engineer&lt;/a&gt;&lt;/div&gt;
+&lt;div class=&quot;btns&quot;&gt;&lt;button class=&quot;cta&quot; type=&quot;button&quot; data-go=&quot;sim&quot;&gt;Try the microgrid simulator ↓&lt;/button&gt;&lt;button class=&quot;cta ghost&quot; type=&quot;button&quot; data-go=&quot;grid-now&quot;&gt;NYISO today ↓&lt;/button&gt;&lt;/div&gt;
 &lt;/div&gt;&lt;/section&gt;
 &lt;div class=&quot;wrap&quot;&gt;
 &lt;section class=&quot;intro&quot;&gt;
@@ -2733,6 +2752,17 @@ html[data-t=a] .steps span{border-radius:50%}
 &lt;p class=&quot;small&quot;&gt;The drivers: about 2,700 MW of new data center and manufacturing load and about 4,000 MW of aging plants retiring. Winter is the weak spot: the new 1,250 MW Champlain Hudson line bringing Hydro-Québec hydropower into New York City is contracted for summer capacity, with no firm obligation to deliver in winter, when Québec needs its own power. NYISO says new resources must include energy storage, dependable demand reductions and flexible loads, and that the needs &quot;must be addressed today.&quot;&lt;/p&gt;
 &lt;/div&gt;
 
+&lt;section class=&quot;grid-now&quot; id=&quot;grid-now&quot;&gt;
+&lt;div class=&quot;gn-head&quot;&gt;&lt;div&gt;&lt;div class=&quot;lbl&quot;&gt;New York’s grid right now&lt;/div&gt;&lt;h2 class=&quot;h2&quot; style=&quot;margin-bottom:8px&quot;&gt;Today on the New York grid&lt;/h2&gt;
+&lt;p class=&quot;gn-lead&quot;&gt;Where New York’s power is coming from, how hard the grid is working, and what electricity costs in New York City, straight from NYISO.&lt;/p&gt;&lt;/div&gt;
+&lt;span class=&quot;gn-badge&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;span id=&quot;gn-asof&quot;&gt;&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class=&quot;gn-grid&quot;&gt;
+&lt;div class=&quot;panel gn-card gn-mix&quot;&gt;&lt;div class=&quot;gn-k&quot;&gt;Generation by fuel, now&lt;/div&gt;&lt;div class=&quot;gn-big&quot;&gt;&lt;span id=&quot;gn-total&quot;&gt;&lt;/span&gt;&lt;small&gt; MW&lt;/small&gt;&lt;/div&gt;&lt;div class=&quot;gn-bar&quot; id=&quot;gn-bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;gn-leg&quot; id=&quot;gn-leg&quot;&gt;&lt;/div&gt;&lt;div class=&quot;gn-foot&quot;&gt;&lt;b id=&quot;gn-zero&quot;&gt;&lt;/b&gt; from zero-carbon sources (nuclear, hydro, wind, other renewables)&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel gn-card&quot;&gt;&lt;div class=&quot;gn-k&quot;&gt;Statewide demand today&lt;/div&gt;&lt;div class=&quot;gn-big&quot;&gt;&lt;span id=&quot;gn-load&quot;&gt;&lt;/span&gt;&lt;small id=&quot;gn-loadat&quot;&gt;&lt;/small&gt;&lt;/div&gt;&lt;svg class=&quot;gn-svg&quot; id=&quot;gn-loadsvg&quot; viewBox=&quot;0 0 400 190&quot; role=&quot;img&quot; aria-label=&quot;Line chart of statewide load today against NYISO&#x27;s forecast&quot;&gt;&lt;/svg&gt;&lt;div class=&quot;gn-foot&quot;&gt;Forecast peak &lt;b id=&quot;gn-peak&quot;&gt;&lt;/b&gt; around &lt;span id=&quot;gn-peakh&quot;&gt;&lt;/span&gt;. &lt;span class=&quot;gn-l1&quot;&gt;&lt;/span&gt; Actual &lt;span class=&quot;gn-l2&quot;&gt;&lt;/span&gt; Forecast&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel gn-card&quot;&gt;&lt;div class=&quot;gn-k&quot;&gt;New York City real-time price&lt;/div&gt;&lt;div class=&quot;gn-big&quot;&gt;$&lt;span id=&quot;gn-price&quot;&gt;&lt;/span&gt;&lt;small id=&quot;gn-priceat&quot;&gt;&lt;/small&gt;&lt;/div&gt;&lt;svg class=&quot;gn-svg&quot; id=&quot;gn-pricesvg&quot; viewBox=&quot;0 0 400 190&quot; role=&quot;img&quot; aria-label=&quot;Bar chart of New York City hourly real-time electricity price today&quot;&gt;&lt;/svg&gt;&lt;div class=&quot;gn-foot&quot;&gt;Hourly average so far today. High &lt;b id=&quot;gn-hi&quot;&gt;&lt;/b&gt; at &lt;span id=&quot;gn-hih&quot;&gt;&lt;/span&gt;.&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;note&quot;&gt;Source: NYISO: real-time fuel mix, actual load, ISO load forecast and real-time zonal prices.&lt;/p&gt;
+&lt;/section&gt;
 &lt;h2 class=&quot;h2&quot;&gt;Why microgrids and distributed energy matter&lt;/h2&gt;
 &lt;div class=&quot;why&quot;&gt;
 &lt;div class=&quot;panel&quot;&gt;&lt;div class=&quot;num&quot;&gt;01&lt;/div&gt;&lt;h3&gt;Resilience&lt;/h3&gt;&lt;p&gt;When the grid goes down, a microgrid separates from it and keeps critical loads running: elevators, pumps, heat, refrigeration, servers.&lt;/p&gt;&lt;/div&gt;
@@ -2989,6 +3019,47 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 all();requestAnimationFrame(frame);
+})();
+&lt;/script&gt;
+&lt;script&gt;
+(function(){var $=function(i){return document.getElementById(i)};if(!$(&#x27;gn-bar&#x27;))return;
+var SNAP={&quot;live&quot;: false, &quot;date&quot;: &quot;12/08/2026&quot;, &quot;asof&quot;: &quot;2:55 PM&quot;, &quot;fm&quot;: [[&quot;Natural Gas&quot;, 3423], [&quot;Nuclear&quot;, 3348], [&quot;Hydro&quot;, 3321], [&quot;Dual Fuel&quot;, 2642], [&quot;Wind&quot;, 1098], [&quot;Other Renewables&quot;, 253], [&quot;Other Fossil Fuels&quot;, 0]], &quot;load&quot;: [[0, 14964], [1, 14513], [2, 14185], [3, 14076], [4, 14269], [5, 15073], [6, 16486], [7, 17610], [8, 17485], [9, 16580], [10, 15734], [11, 15503], [12, 15160], [13, 15168], [14, 15715]], &quot;loadNow&quot;: [&quot;2 PM&quot;, 15715], &quot;fc&quot;: [[0, 14695], [1, 14221], [2, 13935], [3, 13838], [4, 14069], [5, 14893], [6, 16311], [7, 17180], [8, 16856], [9, 16054], [10, 15478], [11, 15202], [12, 15132], [13, 15422], [14, 15956], [15, 17031], [16, 18325], [17, 19103], [18, 19012], [19, 18743], [20, 18315], [21, 17611], [22, 16636], [23, 15658]], &quot;nyc&quot;: [[0, 29.8], [1, 28.4], [2, 27.5], [3, 25.6], [4, 22.8], [5, 27.1], [6, 31.1], [7, 33.8], [8, 36.5], [9, 30.1], [10, 25.6], [11, 28.4], [12, 19.8], [13, 19.9], [14, 24.2]], &quot;nycNow&quot;: [&quot;2 PM&quot;, 24.2]},A1=&#x27;#236FA1&#x27;,A2=&#x27;#497BAA&#x27;;
+var C={&#x27;Natural Gas&#x27;:&#x27;#F2A33A&#x27;,&#x27;Dual Fuel&#x27;:&#x27;#E07B39&#x27;,&#x27;Nuclear&#x27;:&#x27;#7A5AF8&#x27;,&#x27;Hydro&#x27;:&#x27;#236FA1&#x27;,&#x27;Wind&#x27;:&#x27;#2BB3A3&#x27;,&#x27;Other Renewables&#x27;:&#x27;#8BC34A&#x27;,&#x27;Other Fossil Fuels&#x27;:&#x27;#8A96A3&#x27;};
+function hl(h){return h===0?&#x27;12 AM&#x27;:h&lt;12?h+&#x27; AM&#x27;:h===12?&#x27;12 PM&#x27;:(h-12)+&#x27; PM&#x27;}
+function nice(v,s){return Math.ceil(v/s)*s}
+function render(D){
+ var fm=D.fm.filter(function(x){return x[1]&gt;0}),tot=fm.reduce(function(a,x){return a+x[1]},0);
+ var b=document.querySelector(&#x27;.gn-badge&#x27;);b.classList.toggle(&#x27;live&#x27;,!!D.live);
+ $(&#x27;gn-asof&#x27;).textContent=(D.live?&#x27;Live · updated &#x27;:&#x27;Snapshot · &#x27;+D.date+&#x27;, &#x27;)+D.asof;
+ $(&#x27;gn-total&#x27;).textContent=tot.toLocaleString(&#x27;en-US&#x27;);
+ $(&#x27;gn-bar&#x27;).innerHTML=fm.map(function(x){return &#x27;&lt;div title=&quot;&#x27;+x[0]+&#x27; &#x27;+x[1].toLocaleString(&#x27;en-US&#x27;)+&#x27; MW&quot; style=&quot;width:&#x27;+(x[1]/tot*100).toFixed(2)+&#x27;%;background:&#x27;+C[x[0]]+&#x27;&quot;&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;);
+ $(&#x27;gn-leg&#x27;).innerHTML=fm.map(function(x){return &#x27;&lt;div&gt;&lt;i style=&quot;background:&#x27;+(C[x[0]]||&#x27;#8A96A3&#x27;)+&#x27;&quot;&gt;&lt;/i&gt;&#x27;+x[0]+&#x27;&lt;b&gt;&#x27;+Math.round(x[1]/tot*100)+&#x27;%&lt;/b&gt;&lt;/div&gt;&#x27;}).join(&#x27;&#x27;);
+ var zero=fm.filter(function(x){return /Nuclear|Hydro|Wind|Renew/.test(x[0])}).reduce(function(a,x){return a+x[1]},0);$(&#x27;gn-zero&#x27;).textContent=Math.round(zero/tot*100)+&#x27;%&#x27;;
+ var L=D.load,F=D.fc;if(D.loadNow){$(&#x27;gn-load&#x27;).textContent=D.loadNow[1].toLocaleString(&#x27;en-US&#x27;);$(&#x27;gn-loadat&#x27;).textContent=&#x27; MW at &#x27;+D.loadNow[0];}
+ var pk=F.reduce(function(a,x){return x[1]&gt;a[1]?x:a});$(&#x27;gn-peak&#x27;).textContent=pk[1].toLocaleString(&#x27;en-US&#x27;)+&#x27; MW&#x27;;$(&#x27;gn-peakh&#x27;).textContent=hl(pk[0]);
+ var all=L.map(function(x){return x[1]}).concat(F.map(function(x){return x[1]}));
+ var mn=Math.floor(Math.min.apply(null,all)/2000)*2000,mx=nice(Math.max.apply(null,all),2000);if(mx-mn&lt;4000)mx=mn+4000;
+ var W=400,H=190,l=40,r=8,t=10,bm=24,sx=function(h){return l+h*(W-l-r)/23},sy=function(v){return t+(mx-v)*(H-t-bm)/(mx-mn)},s=&#x27;&#x27;;
+ for(var v=mn;v&lt;=mx;v+=2000)s+=&#x27;&lt;line x1=&quot;&#x27;+l+&#x27;&quot; x2=&quot;&#x27;+(W-r)+&#x27;&quot; y1=&quot;&#x27;+sy(v)+&#x27;&quot; y2=&quot;&#x27;+sy(v)+&#x27;&quot; stroke=&quot;#E3E9EF&quot;/&gt;&lt;text x=&quot;&#x27;+(l-6)+&#x27;&quot; y=&quot;&#x27;+(sy(v)+4)+&#x27;&quot; text-anchor=&quot;end&quot; font-size=&quot;10&quot; fill=&quot;#6A7B8B&quot;&gt;&#x27;+(v/1000)+&#x27;k&lt;/text&gt;&#x27;;
+ [0,6,12,18,23].forEach(function(h){s+=&#x27;&lt;text x=&quot;&#x27;+sx(h)+&#x27;&quot; y=&quot;&#x27;+(H-6)+&#x27;&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#6A7B8B&quot;&gt;&#x27;+hl(h).replace(&#x27; &#x27;,&#x27;&#x27;)+&#x27;&lt;/text&gt;&#x27;});
+ s+=&#x27;&lt;polyline points=&quot;&#x27;+F.map(function(x){return sx(x[0])+&#x27;,&#x27;+sy(x[1])}).join(&#x27; &#x27;)+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27;+A2+&#x27;&quot; stroke-width=&quot;2&quot; stroke-dasharray=&quot;5 4&quot;/&gt;&#x27;;
+ if(L.length){var lastL=L[L.length-1];
+  s+=&#x27;&lt;polygon points=&quot;&#x27;+sx(L[0][0])+&#x27;,&#x27;+sy(mn)+&#x27; &#x27;+L.map(function(x){return sx(x[0])+&#x27;,&#x27;+sy(x[1])}).join(&#x27; &#x27;)+&#x27; &#x27;+sx(lastL[0])+&#x27;,&#x27;+sy(mn)+&#x27;&quot; fill=&quot;&#x27;+A1+&#x27;&quot; fill-opacity=&quot;.12&quot;/&gt;&#x27;;
+  s+=&#x27;&lt;polyline points=&quot;&#x27;+L.map(function(x){return sx(x[0])+&#x27;,&#x27;+sy(x[1])}).join(&#x27; &#x27;)+&#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27;+A1+&#x27;&quot; stroke-width=&quot;2.6&quot; stroke-linejoin=&quot;round&quot;/&gt;&#x27;;
+  s+=&#x27;&lt;circle cx=&quot;&#x27;+sx(lastL[0])+&#x27;&quot; cy=&quot;&#x27;+sy(lastL[1])+&#x27;&quot; r=&quot;4.5&quot; fill=&quot;&#x27;+A1+&#x27;&quot; stroke=&quot;#fff&quot; stroke-width=&quot;2&quot;/&gt;&#x27;;}
+ $(&#x27;gn-loadsvg&#x27;).innerHTML=s;
+ var P=D.nyc;if(D.nycNow){$(&#x27;gn-price&#x27;).textContent=D.nycNow[1].toFixed(2);$(&#x27;gn-priceat&#x27;).textContent=&#x27; /MWh at &#x27;+D.nycNow[0];}
+ if(P.length){var hi=P.reduce(function(a,x){return x[1]&gt;a[1]?x:a});$(&#x27;gn-hi&#x27;).textContent=&#x27;$&#x27;+hi[1].toFixed(2);$(&#x27;gn-hih&#x27;).textContent=hl(hi[0]);
+  var pmx=Math.max(50,nice(hi[1],25)),pmn=Math.min(0,Math.floor(Math.min.apply(null,P.map(function(x){return x[1]}))/25)*25),st=pmx-pmn&gt;150?50:pmx-pmn&gt;75?25:10;
+  var bw=(W-l-r)/24,sy2=function(v){return t+(pmx-v)*(H-t-bm)/(pmx-pmn)},s2=&#x27;&#x27;;
+  for(var q=pmn;q&lt;=pmx;q+=st)s2+=&#x27;&lt;line x1=&quot;&#x27;+l+&#x27;&quot; x2=&quot;&#x27;+(W-r)+&#x27;&quot; y1=&quot;&#x27;+sy2(q)+&#x27;&quot; y2=&quot;&#x27;+sy2(q)+&#x27;&quot; stroke=&quot;#E3E9EF&quot;/&gt;&lt;text x=&quot;&#x27;+(l-6)+&#x27;&quot; y=&quot;&#x27;+(sy2(q)+4)+&#x27;&quot; text-anchor=&quot;end&quot; font-size=&quot;10&quot; fill=&quot;#6A7B8B&quot;&gt;$&#x27;+q+&#x27;&lt;/text&gt;&#x27;;
+  P.forEach(function(x){var y0=sy2(Math.max(0,x[1])),y1=sy2(Math.min(0,x[1]));s2+=&#x27;&lt;rect x=&quot;&#x27;+(l+x[0]*bw+2)+&#x27;&quot; y=&quot;&#x27;+y0+&#x27;&quot; width=&quot;&#x27;+(bw-4)+&#x27;&quot; height=&quot;&#x27;+Math.max(1,y1-y0)+&#x27;&quot; rx=&quot;2&quot; fill=&quot;&#x27;+(x[0]===hi[0]?&#x27;#F2A33A&#x27;:A1)+&#x27;&quot;&gt;&lt;title&gt;&#x27;+hl(x[0])+&#x27;: $&#x27;+x[1].toFixed(2)+&#x27;/MWh&lt;/title&gt;&lt;/rect&gt;&#x27;});
+  [0,6,12,18,23].forEach(function(h){s2+=&#x27;&lt;text x=&quot;&#x27;+(l+h*bw+bw/2)+&#x27;&quot; y=&quot;&#x27;+(H-6)+&#x27;&quot; text-anchor=&quot;middle&quot; font-size=&quot;10&quot; fill=&quot;#6A7B8B&quot;&gt;&#x27;+hl(h).replace(&#x27; &#x27;,&#x27;&#x27;)+&#x27;&lt;/text&gt;&#x27;});
+  $(&#x27;gn-pricesvg&#x27;).innerHTML=s2;}
+}
+render(SNAP);
+function load(){if(!window.fetch)return;fetch(&#x27;/api/nyiso-grid&#x27;,{cache:&#x27;no-store&#x27;}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&amp;&amp;d.live&amp;&amp;d.fm&amp;&amp;d.fm.length)render(d)}).catch(function(){});}
+load();setInterval(load,5*60*1000);
 })();
 &lt;/script&gt;
 &lt;/body&gt;

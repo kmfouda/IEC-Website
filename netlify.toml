@@ -3,6 +3,10 @@
   publish = "public"
   command = ""
 
+# Serverless functions (live NYISO grid data for the Microgrids page)
+[functions]
+  directory = "netlify/functions"
+
 [[headers]]
   for = "/*"
   [headers.values]
