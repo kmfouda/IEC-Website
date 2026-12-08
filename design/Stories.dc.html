@@ -41,10 +41,11 @@ a[style*="background: #C2410C"]:hover{background:#9A3412 !important;color:#fff !
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 32px">
 <sc-for list="{{videos}}" as="v" hint-placeholder-count="8">
 <a href="{{v.u}}" style="display: block">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #16191D; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #16191D; background-image: url(https://i.ytimg.com/vi/{{v.id}}/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #F06A1F">{{v.kw}}</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFDF8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#C2410C"/></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C8C2B6">Watch on YouTube</div>
+<div style="position: relative; width: 64px; height: 64px; border-radius: 50%; box-shadow: 0 6px 24px rgba(0,0,0,0.35); background: #FFFDF8; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#C2410C"/></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Watch on YouTube</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #16191D; font-weight: 600">{{v.t}}</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A4E54; margin: 0">{{v.d}}</p>
@@ -61,14 +62,14 @@ class Component extends DCLogic {
 renderVals() {
 return {
 videos: [
-{ kw: '600 kW', t: 'Phoenix Beverage', u: 'https://www.youtube.com/watch?v=XoJ_oiiVYEY', d: 'Facility Manager Pat Simone gives a tour of the CHP plant.' },
-{ kw: '600 kW', t: 'Toren Condominiums', u: 'https://www.youtube.com/watch?v=ctxjZW6cgEk', d: 'Resident Manager Steven Vaughn on the tower’s CHP plant.' },
-{ kw: '380 kW', t: '4C Foods', u: 'https://www.youtube.com/watch?v=aPBXD_Zi9Is', d: 'Wayne Celauro, V.P. of 4C Foods, on cogeneration in Brooklyn.' },
-{ kw: '1,250 kW', t: 'Long Island Home', u: 'https://www.youtube.com/watch?v=U5vBkZu-5Os', d: 'Director of Engineering Bob Chester on the 1,250 kW plant.' },
-{ kw: '300 kW', t: 'Arrow Linen Supply', u: 'https://www.youtube.com/watch?v=CG1SmQWQfu0', d: 'Chief Engineer Frank Park on cutting laundry energy costs.' },
-{ kw: '3 × 100 kW', t: 'The Americana', u: 'https://www.youtube.com/watch?v=PPHFBzo3IPI', d: 'A 290-unit Bayside co-op that moved off #6 oil to three Tecogen InVerde units.' },
-{ kw: 'CHP', t: 'The Brevoort', u: 'https://www.youtube.com/watch?v=OzJJVL-aMhE', d: 'A 20-story co-op converted from oil heat to natural gas CHP in 2010.' },
-{ kw: '600 kW', t: 'Phoenix Beverage, part 2', u: 'https://www.youtube.com/watch?v=7hvXrbbA498', d: 'Pat Simone on running the plant day to day.' }
+{ kw: '600 kW', t: 'Phoenix Beverage', id: 'XoJ_oiiVYEY', u: 'https://www.youtube.com/watch?v=XoJ_oiiVYEY', d: 'Facility Manager Pat Simone gives a tour of the CHP plant.' },
+{ kw: '600 kW', t: 'Toren Condominiums', id: 'ctxjZW6cgEk', u: 'https://www.youtube.com/watch?v=ctxjZW6cgEk', d: 'Resident Manager Steven Vaughn on the tower’s CHP plant.' },
+{ kw: '380 kW', t: '4C Foods', id: 'aPBXD_Zi9Is', u: 'https://www.youtube.com/watch?v=aPBXD_Zi9Is', d: 'Wayne Celauro, V.P. of 4C Foods, on cogeneration in Brooklyn.' },
+{ kw: '1,250 kW', t: 'Long Island Home', id: 'U5vBkZu-5Os', u: 'https://www.youtube.com/watch?v=U5vBkZu-5Os', d: 'Director of Engineering Bob Chester on the 1,250 kW plant.' },
+{ kw: '300 kW', t: 'Arrow Linen Supply', id: 'CG1SmQWQfu0', u: 'https://www.youtube.com/watch?v=CG1SmQWQfu0', d: 'Chief Engineer Frank Park on cutting laundry energy costs.' },
+{ kw: '3 × 100 kW', t: 'The Americana', id: 'PPHFBzo3IPI', u: 'https://www.youtube.com/watch?v=PPHFBzo3IPI', d: 'A 290-unit Bayside co-op that moved off #6 oil to three Tecogen InVerde units.' },
+{ kw: 'CHP', t: 'The Brevoort', id: 'OzJJVL-aMhE', u: 'https://www.youtube.com/watch?v=OzJJVL-aMhE', d: 'A 20-story co-op converted from oil heat to natural gas CHP in 2010.' },
+{ kw: '600 kW', t: 'Phoenix Beverage, part 2', id: '7hvXrbbA498', u: 'https://www.youtube.com/watch?v=7hvXrbbA498', d: 'Pat Simone on running the plant day to day.' }
 ]
 };
 }

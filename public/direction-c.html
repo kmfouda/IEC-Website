@@ -139,6 +139,16 @@ body{margin:0}
 .pg[hidden]{display:none}
 </style>
 <script>
+(function(){var Y=new Date().getFullYear();var R=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function run(el){var t=el.getAttribute('data-final')||el.textContent.trim();el.setAttribute('data-final',t);var m=t.match(/^([^0-9]*?)([0-9][0-9,]*)([^0-9]*)$/);if(!m||/[0-9]/.test(m[3])||R){el.textContent=t;return;}
+var pre=m[1],n=parseInt(m[2].replace(/,/g,''),10),suf=m[3],yr=(n>=1900&&n<Y&&!pre&&!suf),from=yr?Y:0,dur=yr?1600:1500,t0=null;el._run=true;
+function fmt(v){var s=String(v);return pre+(m[2].indexOf(',')>-1?v.toLocaleString('en-US'):s)+suf;}
+function step(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(from+(n-from)*e));if(k<1)requestAnimationFrame(step);else{el.textContent=t;el._run=false;}}
+el.textContent=fmt(from);requestAnimationFrame(step);}
+function init(){var els=document.querySelectorAll('[data-count]');if(!els.length||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;if(e.isIntersecting){if(!el._seen&&!el._run){el._seen=true;run(el);}}else if(!el._run){el._seen=false;}});},{threshold:0.6});
+els.forEach(function(el){io.observe(el);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 var DEFAULT_PG='#p-home';
 function goSim(n){var f=document.getElementById('mg-frame');try{var s=f&&f.contentDocument&&f.contentDocument.getElementById('sim');if(s&&f.offsetHeight>900){var hd=document.querySelector('header');var off=(hd&&getComputedStyle(hd).position.match(/sticky|fixed/))?hd.offsetHeight+16:16;window.scrollTo({top:f.getBoundingClientRect().top+window.scrollY+s.getBoundingClientRect().top-off,behavior:'smooth'});return;}}catch(e){}if(n<40)setTimeout(function(){goSim(n+1)},150);}
 function route(){var h=location.hash||DEFAULT_PG;var wantSim=(h==='#p-microgrid-sim'||h==='#sim');if(wantSim)h='#p-microgrid';var pg=document.getElementById(h.slice(1));if(wantSim&&pg){document.querySelectorAll('.pg').forEach(function(s){s.hidden=s!==pg});fitCalc();goSim(0);return;}
@@ -244,13 +254,13 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <section class="grid-ink" style="background-color: #0E2133; color: #fff">
 <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding-top: 0; padding-bottom: 0">
 
-<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Plants</div><div style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600">100+</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">On-site power generation plants designed &amp; operating</div></div>
+<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Plants</div><div data-count="" style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600; font-variant-numeric: tabular-nums">100+</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">On-site power generation plants designed &amp; operating</div></div>
 
-<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Savings</div><div style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600">$60M+</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">Saved by our clients every year</div></div>
+<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Savings</div><div data-count="" style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600; font-variant-numeric: tabular-nums">$60M+</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">Saved by our clients every year</div></div>
 
-<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Monitoring</div><div style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600">24/7</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">MicroGrid Operation Center</div></div>
+<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Monitoring</div><div data-count="" style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600; font-variant-numeric: tabular-nums">24/7</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">MicroGrid Operation Center</div></div>
 
-<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Founded</div><div style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600">1999</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">Rochester &amp; Brooklyn, New York</div></div>
+<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">Founded</div><div data-count="" style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600; font-variant-numeric: tabular-nums">1999</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">Rochester &amp; Brooklyn, New York</div></div>
 
 </div>
 </section>
@@ -1933,80 +1943,88 @@ window.addEventListener('hashchange',route);document.addEventListener('DOMConten
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: 32px">
 
 <a href="https://www.youtube.com/watch?v=XoJ_oiiVYEY" style="display: block" target="_blank" rel="noopener">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #0E2133; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #0E2133; background-image: url(https://i.ytimg.com/vi/XoJ_oiiVYEY/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #4A90C8">600 kW</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C3D2DF">Play video</div>
+<div style="position: relative; width: 64px; height: 64px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Play video</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #0E2133; font-weight: 600">Phoenix Beverage</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">Facility Manager Pat Simone gives a tour of the CHP plant.</p>
 </a>
 
 <a href="https://www.youtube.com/watch?v=ctxjZW6cgEk" style="display: block" target="_blank" rel="noopener">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #0E2133; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #0E2133; background-image: url(https://i.ytimg.com/vi/ctxjZW6cgEk/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #4A90C8">600 kW</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C3D2DF">Play video</div>
+<div style="position: relative; width: 64px; height: 64px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Play video</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #0E2133; font-weight: 600">Toren Condominiums</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">Resident Manager Steven Vaughn on the tower’s CHP plant.</p>
 </a>
 
 <a href="https://www.youtube.com/watch?v=aPBXD_Zi9Is" style="display: block" target="_blank" rel="noopener">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #0E2133; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #0E2133; background-image: url(https://i.ytimg.com/vi/aPBXD_Zi9Is/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #4A90C8">380 kW</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C3D2DF">Play video</div>
+<div style="position: relative; width: 64px; height: 64px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Play video</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #0E2133; font-weight: 600">4C Foods</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">Wayne Celauro, V.P. of 4C Foods, on cogeneration in Brooklyn.</p>
 </a>
 
 <a href="https://www.youtube.com/watch?v=U5vBkZu-5Os" style="display: block" target="_blank" rel="noopener">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #0E2133; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #0E2133; background-image: url(https://i.ytimg.com/vi/U5vBkZu-5Os/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #4A90C8">1,250 kW</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C3D2DF">Play video</div>
+<div style="position: relative; width: 64px; height: 64px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Play video</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #0E2133; font-weight: 600">Long Island Home</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">Director of Engineering Bob Chester on the 1,250 kW plant.</p>
 </a>
 
 <a href="https://www.youtube.com/watch?v=CG1SmQWQfu0" style="display: block" target="_blank" rel="noopener">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #0E2133; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #0E2133; background-image: url(https://i.ytimg.com/vi/CG1SmQWQfu0/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #4A90C8">300 kW</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C3D2DF">Play video</div>
+<div style="position: relative; width: 64px; height: 64px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Play video</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #0E2133; font-weight: 600">Arrow Linen Supply</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">Chief Engineer Frank Park on cutting laundry energy costs.</p>
 </a>
 
 <a href="https://www.youtube.com/watch?v=PPHFBzo3IPI" style="display: block" target="_blank" rel="noopener">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #0E2133; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #0E2133; background-image: url(https://i.ytimg.com/vi/PPHFBzo3IPI/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #4A90C8">3 × 100 kW</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C3D2DF">Play video</div>
+<div style="position: relative; width: 64px; height: 64px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Play video</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #0E2133; font-weight: 600">The Americana</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">A 290-unit Bayside co-op that moved off #6 oil to three Tecogen InVerde units.</p>
 </a>
 
 <a href="https://www.youtube.com/watch?v=OzJJVL-aMhE" style="display: block" target="_blank" rel="noopener">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #0E2133; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #0E2133; background-image: url(https://i.ytimg.com/vi/OzJJVL-aMhE/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #4A90C8">CHP</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C3D2DF">Play video</div>
+<div style="position: relative; width: 64px; height: 64px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Play video</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #0E2133; font-weight: 600">The Brevoort</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">A 20-story co-op converted from oil heat to natural gas CHP in 2010.</p>
 </a>
 
 <a href="https://www.youtube.com/watch?v=7hvXrbbA498" style="display: block" target="_blank" rel="noopener">
-<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background: #0E2133; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 2px; background-color: #0E2133; background-image: url(https://i.ytimg.com/vi/7hvXrbbA498/hqdefault.jpg); background-size: cover; background-position: center; overflow: hidden; display: flex; align-items: center; justify-content: center">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 38%, rgba(0,0,0,0.05) 62%, rgba(0,0,0,0.6) 100%)"></div>
 <div style="position: absolute; left: 20px; top: 18px; font-family: Space Grotesk, sans-serif; font-size: 26px; font-weight: 700; color: #4A90C8">600 kW</div>
-<div style="width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
-<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #C3D2DF">Play video</div>
+<div style="position: relative; width: 64px; height: 64px; box-shadow: 0 6px 24px rgba(0,0,0,0.35); border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M7 4 L18 11 L7 18 Z" fill="#236FA1"></path></svg></div>
+<div style="position: absolute; left: 20px; bottom: 16px; font-size: 13px; color: #fff">Play video</div>
 </div>
 <h2 style="font-family: Space Grotesk, sans-serif; font-size: 20px; margin: 18px 0 6px; color: #0E2133; font-weight: 600">Phoenix Beverage, part 2</h2>
 <p style="font-size: 15px; line-height: 1.6; color: #4A5A69; margin: 0">Pat Simone on running the plant day to day.</p>

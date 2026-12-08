@@ -76,7 +76,7 @@ a[style*="background: #236FA1"]:hover{background:#1A5680 !important;color:#fff !
 <section class="grid-ink" style="background-color: #0E2133; color: #fff">
 <div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); padding-top: 0; padding-bottom: 0">
 <sc-for list="{{stats}}" as="t" hint-placeholder-count="4">
-<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">{{t.k}}</div><div style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600">{{t.v}}</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">{{t.d}}</div></div>
+<div style="padding: 34px 24px 34px 0; border-right: 1px solid rgba(255,255,255,0.14)"><div style="font-family: IBM Plex Mono, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #4A90C8; margin-bottom: 10px">{{t.k}}</div><div data-count style="font-family: Space Grotesk, sans-serif; font-size: 46px; letter-spacing: -0.03em; font-weight: 600; font-variant-numeric: tabular-nums">{{t.v}}</div><div style="font-size: 14px; color: #C3D2DF; margin-top: 4px">{{t.d}}</div></div>
 </sc-for>
 </div>
 </section>
